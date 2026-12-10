@@ -1,382 +1,506 @@
-<nav class="uk-navbar-container uk-visible@m">
-    <div class="uk-container">
-        <div uk-navbar>
+<!-- Desktop Floating Command Navbar (>= 1024px) -->
+<nav class="uk-navbar-container ac-navbar ac-desktop-nav" aria-label="Main navigation">
+    <div class="ac-navbar-inner"
+        uk-navbar="align: center; offset: 10; delay-hide: 260; boundary: false; animation: uk-animation-fade; duration: 180">
 
-            <div class="uk-navbar-left">
-
-                <ul class="uk-navbar-nav">
-                    <li class="uk-logo">
-                        <a href="#inicio" uk-scroll="offset: 100" class="texto">
-                            <img class="uk-border-rounded" style="height: auto; width: 180px;"
-                                src="/img/logo-acangolacables-2025-branco.png">
-                        </a>
-                    </li>
-                </ul>
-
-            </div>
-
-            <div class="uk-navbar-center">
-
-                <ul class="uk-navbar-nav">
-                    <li>
-                        <a href="#" uk-scroll>{{ 'menu-empresa' | translate }}</a>
-                        <div class="uk-navbar-dropdown uk-navbar-dropdown-width-2">
-                            <div class="uk-drop-grid uk-child-width-1-2" uk-grid>
-                                <div>
-                                    <ul class="uk-margin-medium-left uk-nav uk-navbar-dropdown-nav">
-                                        <li class="uk-margin-small-bottom uk-active"><a routerLink="/sobre"><b>{{
-                                                    'menu-conheca' | translate }}</b></a></li>
-                                        <li class="uk-margin-small-bottom uk-active"><a routerLink="/eventos"><b>{{
-                                                    'menu-eventos' | translate }}</b></a></li>
-                                        <li class="uk-margin-small-bottom uk-active"><a routerLink="/blog"><b>{{
-                                                    'menu-blog'
-                                                    | translate }}</b></a></li>
-                                        <li class="uk-margin-small-bottom uk-active"><a routerLink="/noticias"><b>{{
-                                                    'menu-noticias' | translate }}</b></a></li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <ul class="uk-margin-medium-right uk-nav uk-navbar-dropdown-nav">
-                                        <li class="uk-margin-small-bottom uk-active"><a routerLink="/trust-center"><b>{{
-                                                    'menu-trust' | translate }}</b></a></li>
-                                        <li class="uk-margin-small-bottom uk-active"><a routerLink="/recrutamento"><b>{{
-                                                    'menu-recrutamento' | translate }}</b></a></li>
-                                        <li class="uk-margin-small-bottom uk-active"><a
-                                                href="https://talents-seedz.ao/"><b>{{ 'menu-talent' | translate
-                                                    }}</b></a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-
-                    <li>
-                        <a href="#" uk-scroll>{{ 'menu-servicos' | translate }}</a>
-                        <div id="solutions-dropdown" class="uk-navbar-dropdown services-dropdown">
-                            <div class="uk-drop-grid uk-child-width-1-3@m" uk-grid>
-                                <div>
-                                    <ul class="uk-nav uk-navbar-dropdown-nav uk-margin-small-left uk-margin-small-right">
-                                        <li class="uk-nav-header"><b>{{ 'menu-conectividade' | translate }}</b></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/ip_transit">IP Transit</a></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/international_private_leased_circuit">IPLC</a></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/remote_peering">Remote Peering</a></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/direct_internet_access_dia">DIA</a></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/global_data_center_interconnection_gdi">Metro Connect / GDI</a></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/acloud_connect">ACloud Connect</a></li>
-                                    </ul>
-                                </div>
-
-                                <div>
-                                    <ul class="uk-nav uk-navbar-dropdown-nav uk-margin-small-left uk-margin-small-right">
-                                        <li class="uk-nav-header"><b>{{ 'menu-cloud' | translate }}</b></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/clouds2africa">Clouds2Africa</a></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/backup2africa">Backup2Africa</a></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/managed_kubernetes">Managed Kubernetes</a></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/storage-as-a-service">Storage-as-a-Service</a></li>
-
-                                        <li class="uk-nav-header uk-margin-small-top"><b>{{ 'menu-web-hosting-email' | translate }}</b></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a target="_blank" rel="noopener noreferrer" href="https://host2africa.com">Host2Africa</a></li>
-
-                                        <li class="uk-nav-header uk-margin-small-top"><b>{{ 'menu-erp' | translate }}</b></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a target="_blank" rel="noopener noreferrer" href="https://ecobizz.ao/">Ecobizz</a></li>
-                                    </ul>
-                                </div>
-
-                                <div>
-                                    <ul class="uk-nav uk-navbar-dropdown-nav uk-margin-small-left uk-margin-small-right">
-                                        <li class="uk-nav-header"><b>{{ 'menu-seguranca' | translate }}</b></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/cleanpipe_-_anti-ddos">Clean Pipe - Anti-DDoS</a></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/origin_protection_-_anti-ddos">Origin Protection</a></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/application_protection_service">Application Protection</a></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/dns_protection_service">DNS Protection</a></li>
-
-                                        <li class="uk-nav-header uk-margin-small-top"><b>{{ 'menu-datacenter' | translate }}</b></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/colocation">Co-Location</a></li>
-                                        <li class="uk-active uk-margin-small-bottom"><a routerLink="/product/managed_services">Managed Services</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-
-                    <li>
-                        <a target="_blank" href="https://partners.angolacables.co.ao/" uk-scroll>{{ 'menu-parceiros' | translate }}</a>
-                    </li>
-
-                    <li>
-                        <a target="_blank" href="https://acservices.atlanticconnect.com.br/latencies/round-trip/" uk-scroll>{{
-                            'menu-latencias'
-                            | translate }}</a>
-                    </li>
-                    
-                    <li>
-                        <a target="_blank" href="https://lg.angolacables.co.ao/" uk-scroll>{{
-                            'menu-looking-glass'
-                            | translate }}</a>
-                    </li>
-                </ul>
-
-            </div>
-
-            <div class="uk-navbar-right">
-
-                <ul class="uk-navbar-nav">
-                    <li class="uk-flex uk-flex-middle">
-                        <div class="uk-flex uk-flex-middle">
-                            <!-- 
-                             <a target="_blank" href="https://lg.angolacables.co.ao/" style="color:#fff" alt="Network"
-                                class="uk-icon-link uk-margin-small-right" uk-icon="icon:search; ratio: 1.5"></a>
-                            -->
-
-                            <a routerLink="/contacto" style="color:#fff" href=""
-                                class="uk-icon-link uk-margin-small-right" uk-icon="icon:mail; ratio: 1.5"></a>
-
-                            <a style="color:#fff" href="" class="uk-icon-link uk-margin-small-right"
-                                uk-icon="icon:world; ratio: 1.5"></a>
-                            <div class="uk-navbar-dropdown uk-navbar-dropdown-width-3" style="min-width: 700px;">
-                                <div class="uk-grid-collapse uk-text-center" uk-grid>
-                                    <div class="uk-width-expand uk-margin-medium-top">
-                                        <div class="uk-card   uk-padding">
-                                            <h2 style="font-weight: bold;" class="uk-text-left uk-margin-medium-left">{{
-                                                'menu-ac-title' | translate }}</h2>
-                                            <p class="uk-text-left uk-margin-medium-left">{{ 'menu-angolacables' |
-                                                translate
-                                                }}</p>
-                                        </div>
-                                    </div>
-                                    <div class="uk-width-1-3">
-                                        <div class="uk-height-1-1 uk-flex uk-flex-column">
-                                            <div
-                                                class="uk-card uk-card-body uk-margin-small-left uk-margin-small-right uk-margin-auto-top uk-padding">
-                                                <ul
-                                                    class="uk-margin-medium-right uk-nav uk-navbar-dropdown-nav uk-text-left">
-                                                    <li class="uk-margin-small-bottom"><b>{{ 'menu-escritorios' |
-                                                            translate
-                                                            }}</b></li>
-                                                    <li class="uk-margin-small-bottom"><a
-                                                            href="https://angolacables.co.ao/">Angola</a></li>
-                                                    <li class="uk-margin-small-bottom"><a
-                                                            href="https://telcables.co.za/">África do Sul</a></li>
-                                                    <li class="uk-margin-small-bottom"><a
-                                                            href="https://telcables.com.br/">Brasil</a></li>
-                                                    <li class="uk-margin-small-bottom"><a
-                                                            href="https://telcables.net/">EUA</a></li>
-                                                    <li class="uk-margin-small-bottom"><a
-                                                            href="https://telcables.ng/">Nigeria</a></li>
-                                                    <li class="uk-margin-small-bottom"><a
-                                                            href="https://telcables.pt/">Portugal</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </li>
-
-                    <li class="uk-navbar-item">
-                        <div class="uk-navbar-item">
-                            <form class="uk-form uk-margin-remove">
-                                <div uk-form-custom="target: > * > span:first-child" class="uk-form-custom">
-                                    <select aria-label="Custom controls" (change)="onLanguageChange($event)"
-                                        class="uk-select">
-                                        <option value="pt">PT</option>
-                                        <option value="en">EN</option>
-                                        <option value="fr">FR</option>
-                                    </select>
-                                    <button class="uk-button uk-button-default uk-button-small" type="button"
-                                        tabindex="-1" style="height: 40px; padding: 0 12px;">
-                                        <span class="uk-flex uk-flex-middle">
-                                            <img class="bandeiras" [src]="selectedFlag" id="selected-flag"
-                                                style="height: 16px; width: auto; margin-right: 8px;">
-                                            <span id="selected-language" style="font-size: 14px; font-weight: bold;">{{
-                                                selectedLanguage }}</span>
-                                            <span uk-icon="icon: chevron-down" style="margin-left: 4px;"></span>
-                                        </span>
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                    </li>
-                </ul>
-
-            </div>
-
+        <!-- Brand Logo -->
+        <div class="uk-navbar-left ac-brand">
+            <a routerLink="/" class="ac-logo-link" aria-label="Angola Cables">
+                <img class="ac-logo-img" src="/img/logo-acangolacables-2025-branco.png" alt="Angola Cables">
+            </a>
         </div>
+
+        <!-- Recessed Center Navigation Pill Track -->
+        <div class="ac-center">
+            <ul class="uk-navbar-nav ac-nav-track">
+                <!-- Company Bento Dropdown -->
+                <li class="ac-nav-item">
+                    <a href="javascript:void(0)" role="button" class="ac-nav-link">
+                        <span>{{ 'menu-empresa' | translate }}</span>
+                        <span class="ac-chevron" uk-icon="icon: chevron-down; ratio: 0.72" aria-hidden="true"></span>
+                    </a>
+                    <div class="uk-navbar-dropdown ac-dropdown ac-company-dropdown">
+                        <div class="ac-dropdown-header">
+                            <span class="ac-pill-dot" aria-hidden="true"></span>
+                            <span>{{ 'menu-empresa' | translate }}</span>
+                        </div>
+                        <div class="ac-company-grid">
+                            <a routerLink="/sobre" class="ac-bento-link">
+                                <span class="ac-item-icon" uk-icon="icon: info; ratio: 0.88" aria-hidden="true"></span>
+                                <span class="ac-item-label">{{ 'menu-conheca' | translate }}</span>
+                            </a>
+                            <a routerLink="/trust-center" class="ac-bento-link">
+                                <span class="ac-item-icon" uk-icon="icon: lock; ratio: 0.88" aria-hidden="true"></span>
+                                <span class="ac-item-label">{{ 'menu-trust' | translate }}</span>
+                            </a>
+                            <a routerLink="/eventos" class="ac-bento-link">
+                                <span class="ac-item-icon" uk-icon="icon: calendar; ratio: 0.88" aria-hidden="true"></span>
+                                <span class="ac-item-label">{{ 'menu-eventos' | translate }}</span>
+                            </a>
+                            <a routerLink="/recrutamento" class="ac-bento-link">
+                                <span class="ac-item-icon" uk-icon="icon: users; ratio: 0.88" aria-hidden="true"></span>
+                                <span class="ac-item-label">{{ 'menu-recrutamento' | translate }}</span>
+                            </a>
+                            <a routerLink="/blog" class="ac-bento-link">
+                                <span class="ac-item-icon" uk-icon="icon: file-text; ratio: 0.88" aria-hidden="true"></span>
+                                <span class="ac-item-label">{{ 'menu-blog' | translate }}</span>
+                            </a>
+                            <a href="https://talents-seedz.ao/" target="_blank" rel="noopener noreferrer"
+                                class="ac-bento-link ac-bento-ext">
+                                <span class="ac-item-icon" uk-icon="icon: star; ratio: 0.88" aria-hidden="true"></span>
+                                <span class="ac-item-label">{{ 'menu-talent' | translate }}</span>
+                                <span class="ac-ext-arrow" uk-icon="icon: arrow-right; ratio: 0.72" aria-hidden="true"></span>
+                            </a>
+                            <a routerLink="/noticias" class="ac-bento-link">
+                                <span class="ac-item-icon" uk-icon="icon: rss; ratio: 0.88" aria-hidden="true"></span>
+                                <span class="ac-item-label">{{ 'menu-noticias' | translate }}</span>
+                            </a>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Services Bento Mega-Menu -->
+                <li class="ac-nav-item">
+                    <a href="javascript:void(0)" role="button" class="ac-nav-link">
+                        <span>{{ 'menu-servicos' | translate }}</span>
+                        <span class="ac-chevron" uk-icon="icon: chevron-down; ratio: 0.72" aria-hidden="true"></span>
+                    </a>
+                    <div id="solutions-dropdown" class="uk-navbar-dropdown ac-dropdown services-dropdown">
+                        <div class="ac-services-grid">
+                            <!-- Pillar 1: Connectivity -->
+                            <div class="ac-bento-card">
+                                <div class="ac-cat-head">
+                                    <span class="ac-cat-badge" uk-icon="icon: link; ratio: 0.78" aria-hidden="true"></span>
+                                    <span>{{ 'menu-conectividade' | translate }}</span>
+                                </div>
+                                <ul class="uk-nav uk-navbar-dropdown-nav ac-service-list">
+                                    <li><a routerLink="/product/ip_transit" class="ac-drop-item">IP Transit</a></li>
+                                    <li><a routerLink="/product/international_private_leased_circuit" class="ac-drop-item">IPLC</a></li>
+                                    <li><a routerLink="/product/remote_peering" class="ac-drop-item">Remote Peering</a></li>
+                                    <li><a routerLink="/product/direct_internet_access_dia" class="ac-drop-item">DIA</a></li>
+                                    <li><a routerLink="/product/global_data_center_interconnection_gdi" class="ac-drop-item">Metro Connect / GDI</a></li>
+                                    <li><a routerLink="/product/acloud_connect" class="ac-drop-item">ACloud Connect</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Pillar 2: Cloud, Web Hosting & ERP -->
+                            <div class="ac-bento-col">
+                                <div class="ac-bento-card">
+                                    <div class="ac-cat-head">
+                                        <span class="ac-cat-badge" uk-icon="icon: cloud-upload; ratio: 0.78" aria-hidden="true"></span>
+                                        <span>{{ 'menu-cloud' | translate }}</span>
+                                    </div>
+                                    <ul class="uk-nav uk-navbar-dropdown-nav ac-service-list">
+                                        <li><a routerLink="/product/clouds2africa" class="ac-drop-item">Clouds2Africa</a></li>
+                                        <li><a routerLink="/product/backup2africa" class="ac-drop-item">Backup2Africa</a></li>
+                                        <li><a routerLink="/product/managed_kubernetes" class="ac-drop-item">Managed Kubernetes</a></li>
+                                        <li><a routerLink="/product/storage-as-a-service" class="ac-drop-item">Storage-as-a-Service</a></li>
+                                    </ul>
+                                </div>
+
+                                <div class="ac-bento-card ac-bento-split">
+                                    <div class="ac-mini-group">
+                                        <div class="ac-cat-head">
+                                            <span class="ac-cat-badge" uk-icon="icon: desktop; ratio: 0.75" aria-hidden="true"></span>
+                                            <span>{{ 'menu-web-hosting-email' | translate }}</span>
+                                        </div>
+                                        <ul class="uk-nav uk-navbar-dropdown-nav ac-service-list">
+                                            <li>
+                                                <a target="_blank" rel="noopener noreferrer" href="https://host2africa.com"
+                                                    class="ac-drop-item">
+                                                    <span>Host2Africa</span>
+                                                    <span class="ac-ext-arrow" uk-icon="icon: arrow-right; ratio: 0.72" aria-hidden="true"></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="ac-mini-group">
+                                        <div class="ac-cat-head">
+                                            <span class="ac-cat-badge" uk-icon="icon: grid; ratio: 0.75" aria-hidden="true"></span>
+                                            <span>{{ 'menu-erp' | translate }}</span>
+                                        </div>
+                                        <ul class="uk-nav uk-navbar-dropdown-nav ac-service-list">
+                                            <li>
+                                                <a target="_blank" rel="noopener noreferrer" href="https://ecobizz.ao/"
+                                                    class="ac-drop-item">
+                                                    <span>Ecobizz</span>
+                                                    <span class="ac-ext-arrow" uk-icon="icon: arrow-right; ratio: 0.72" aria-hidden="true"></span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pillar 3: Security & Data Center -->
+                            <div class="ac-bento-col">
+                                <div class="ac-bento-card">
+                                    <div class="ac-cat-head">
+                                        <span class="ac-cat-badge" uk-icon="icon: lock; ratio: 0.78" aria-hidden="true"></span>
+                                        <span>{{ 'menu-seguranca' | translate }}</span>
+                                    </div>
+                                    <ul class="uk-nav uk-navbar-dropdown-nav ac-service-list">
+                                        <li><a routerLink="/product/cleanpipe_-_anti-ddos" class="ac-drop-item">Clean Pipe - Anti-DDoS</a></li>
+                                        <li><a routerLink="/product/origin_protection_-_anti-ddos" class="ac-drop-item">Origin Protection</a></li>
+                                        <li><a routerLink="/product/application_protection_service" class="ac-drop-item">Application Protection</a></li>
+                                        <li><a routerLink="/product/dns_protection_service" class="ac-drop-item">DNS Protection</a></li>
+                                    </ul>
+                                </div>
+
+                                <div class="ac-bento-card">
+                                    <div class="ac-cat-head">
+                                        <span class="ac-cat-badge" uk-icon="icon: server; ratio: 0.78" aria-hidden="true"></span>
+                                        <span>{{ 'menu-datacenter' | translate }}</span>
+                                    </div>
+                                    <ul class="uk-nav uk-navbar-dropdown-nav ac-service-list">
+                                        <li><a routerLink="/product/colocation" class="ac-drop-item">Co-Location</a></li>
+                                        <li><a routerLink="/product/managed_services" class="ac-drop-item">Managed Services</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Quick-Utility Bar -->
+                        <div class="ac-mega-footer">
+                            <div class="ac-mega-tools">
+                                <a target="_blank" rel="noopener noreferrer"
+                                    href="https://acservices.atlanticconnect.com.br/latencies/round-trip/"
+                                    class="ac-tool-chip">
+                                    <span uk-icon="icon: bolt; ratio: 0.75" aria-hidden="true"></span>
+                                    <span>{{ 'menu-latencias' | translate }}</span>
+                                </a>
+                                <a target="_blank" rel="noopener noreferrer" href="https://lg.angolacables.co.ao/"
+                                    class="ac-tool-chip">
+                                    <span uk-icon="icon: world; ratio: 0.75" aria-hidden="true"></span>
+                                    <span>{{ 'menu-looking-glass' | translate }}</span>
+                                </a>
+                            </div>
+                            <a routerLink="/contacto" class="ac-mega-cta">
+                                <span>{{ 'contato' | translate }}</span>
+                                <span uk-icon="icon: arrow-right; ratio: 0.8" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- External Direct Nav Links -->
+                <li class="ac-nav-item">
+                    <a target="_blank" rel="noopener noreferrer" href="https://partners.angolacables.co.ao/"
+                        class="ac-nav-link">
+                        <span>{{ 'menu-parceiros' | translate }}</span>
+                    </a>
+                </li>
+
+                <li class="ac-nav-item">
+                    <a target="_blank" rel="noopener noreferrer"
+                        href="https://acservices.atlanticconnect.com.br/latencies/round-trip/"
+                        class="ac-nav-link">
+                        <span>{{ 'menu-latencias' | translate }}</span>
+                    </a>
+                </li>
+
+                <li class="ac-nav-item">
+                    <a target="_blank" rel="noopener noreferrer" href="https://lg.angolacables.co.ao/"
+                        class="ac-nav-link">
+                        <span>{{ 'menu-looking-glass' | translate }}</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Right Utility & Primary CTA Cluster -->
+        <div class="uk-navbar-right ac-actions">
+            <ul class="uk-navbar-nav ac-actions-list">
+                <!-- Global Presence Panel Trigger -->
+                <li class="ac-action-item">
+                    <a href="javascript:void(0)" role="button" class="ac-glass-circle"
+                        [attr.aria-label]="'menu-ac-title' | translate"
+                        [attr.title]="'menu-ac-title' | translate">
+                        <span uk-icon="icon: world; ratio: 1.05" aria-hidden="true"></span>
+                    </a>
+                    <div class="uk-navbar-dropdown ac-dropdown ac-presence-dropdown"
+                        uk-drop="pos: bottom-right; shift: true; flip: false; offset: 10; delay-hide: 260; animation: uk-animation-fade; duration: 180">
+                        <div class="ac-presence-grid">
+                            <div class="ac-presence-hero">
+                                <div class="ac-presence-badge">
+                                    <span class="ac-pulse-dot" aria-hidden="true"></span>
+                                    <span>{{ 'menu-escritorios' | translate }}</span>
+                                </div>
+                                <h2 class="ac-presence-title">{{ 'menu-ac-title' | translate }}</h2>
+                                <p class="ac-presence-desc">{{ 'menu-angolacables' | translate }}</p>
+                            </div>
+                            <div class="ac-presence-list-wrap">
+                                <div class="ac-offices-grid">
+                                    <a href="https://angolacables.co.ao/" target="_blank" rel="noopener noreferrer" class="ac-office-chip">
+                                        <span class="ac-office-pin" uk-icon="icon: location; ratio: 0.78" aria-hidden="true"></span>
+                                        <span>Angola</span>
+                                    </a>
+                                    <a href="https://telcables.co.za/" target="_blank" rel="noopener noreferrer" class="ac-office-chip">
+                                        <span class="ac-office-pin" uk-icon="icon: location; ratio: 0.78" aria-hidden="true"></span>
+                                        <span>África do Sul</span>
+                                    </a>
+                                    <a href="https://telcables.com.br/" target="_blank" rel="noopener noreferrer" class="ac-office-chip">
+                                        <span class="ac-office-pin" uk-icon="icon: location; ratio: 0.78" aria-hidden="true"></span>
+                                        <span>Brasil</span>
+                                    </a>
+                                    <a href="https://telcables.net/" target="_blank" rel="noopener noreferrer" class="ac-office-chip">
+                                        <span class="ac-office-pin" uk-icon="icon: location; ratio: 0.78" aria-hidden="true"></span>
+                                        <span>EUA</span>
+                                    </a>
+                                    <a href="https://telcables.ng/" target="_blank" rel="noopener noreferrer" class="ac-office-chip">
+                                        <span class="ac-office-pin" uk-icon="icon: location; ratio: 0.78" aria-hidden="true"></span>
+                                        <span>Nigéria</span>
+                                    </a>
+                                    <a href="https://telcables.pt/" target="_blank" rel="noopener noreferrer" class="ac-office-chip">
+                                        <span class="ac-office-pin" uk-icon="icon: location; ratio: 0.78" aria-hidden="true"></span>
+                                        <span>Portugal</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Language Switcher Pill -->
+                <li class="ac-action-item">
+                    <form class="ac-lang-form">
+                        <div uk-form-custom class="uk-form-custom ac-lang-wrap">
+                            <select aria-label="Language"
+                                [value]="selectedLanguage.toLowerCase()"
+                                (change)="onLanguageChange($event)"
+                                class="uk-select ac-lang-select">
+                                <option value="pt">PT</option>
+                                <option value="en">EN</option>
+                                <option value="fr">FR</option>
+                            </select>
+                            <button class="ac-lang-pill" type="button" tabindex="-1">
+                                <img class="bandeiras" [src]="selectedFlag" [alt]="selectedLanguage">
+                                <span class="ac-lang-code">{{ selectedLanguage }}</span>
+                                <span class="ac-lang-chevron" uk-icon="icon: chevron-down; ratio: 0.72" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </form>
+                </li>
+
+                <!-- Elevated Primary Contact CTA Pill -->
+                <li class="ac-action-item">
+                    <a routerLink="/contacto" class="ac-cta-pill">
+                        <span uk-icon="icon: mail; ratio: 0.82" aria-hidden="true"></span>
+                        <span>{{ 'contato' | translate }}</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
     </div>
 </nav>
 
 
+<!-- Mobile & Tablet Floating Navbar (< 1024px) -->
+<div class="ac-mobile-nav">
+    <nav class="uk-navbar-container ac-navbar ac-navbar-mobile" aria-label="Mobile navigation">
+        <div class="ac-navbar-inner">
+            <a routerLink="/" class="ac-logo-link" aria-label="Angola Cables">
+                <img class="ac-logo-img ac-logo-mobile" src="/img/logo-acangolacables-2025-branco.png" alt="Angola Cables">
+            </a>
 
-<!-- Mobile Navigation (hidden on medium+ screens) -->
-<div class="uk-hidden@m">
+            <div class="ac-mobile-actions">
+                <a routerLink="/contacto" class="ac-glass-circle ac-mobile-contact"
+                    [attr.aria-label]="'contato' | translate"
+                    [attr.title]="'contato' | translate">
+                    <span uk-icon="icon: mail; ratio: 0.95" aria-hidden="true"></span>
+                </a>
 
+                <form class="ac-lang-form">
+                    <div uk-form-custom class="uk-form-custom ac-lang-wrap">
+                        <select aria-label="Language"
+                            [value]="selectedLanguage.toLowerCase()"
+                            (change)="onLanguageChange($event)"
+                            class="uk-select ac-lang-select">
+                            <option value="pt">PT</option>
+                            <option value="en">EN</option>
+                            <option value="fr">FR</option>
+                        </select>
+                        <button class="ac-lang-pill ac-lang-pill-sm" type="button" tabindex="-1">
+                            <img class="bandeiras" [src]="selectedFlag" [alt]="selectedLanguage">
+                            <span class="ac-lang-code">{{ selectedLanguage }}</span>
+                            <span class="ac-lang-chevron" uk-icon="icon: chevron-down; ratio: 0.7" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </form>
 
-    <nav class="uk-navbar-container">
-        <div class="uk-container">
-            <div uk-navbar>
-
-                <div class="uk-navbar-left">
-
-                    <ul class="uk-navbar-nav">
-
-                        <li> <a href="#inicio" uk-scroll="offset: 100" class="texto">
-                                <img class="uk-border-rounded" style="height: auto; width: 100px;"
-                                    src="/img/logo-acangolacables-2025-branco.png">
-                            </a></li>
-                    </ul>
-
-                </div>
-
-                <div style="margin-right: 2px" class="uk-navbar-right">
-
-                    <ul class="uk-navbar-nav">
-
-                        <li class="uk-navbar-item">
-                            <div class="uk-navbar-item">
-                                <form class="uk-form uk-margin-remove">
-                                    <div uk-form-custom="target: > * > span:first-child" class="uk-form-custom">
-                                        <select aria-label="Custom controls" (change)="onLanguageChange($event)"
-                                            class="uk-select">
-                                            <option value="pt">PT</option>
-                                            <option value="en">EN</option>
-                                            <option value="fr">FR</option>
-                                        </select>
-                                        <button class="uk-button uk-button-default uk-button-small" type="button"
-                                            tabindex="-1" style="height: 40px; padding: 0 12px;">
-                                            <span class="uk-flex uk-flex-middle">
-                                                <img class="bandeiras" [src]="selectedFlag" id="selected-flag"
-                                                    style="height: 16px; width: auto; margin-right: 8px;">
-                                                <span id="selected-language"
-                                                    style="font-size: 14px; font-weight: bold;">{{
-                                                    selectedLanguage }}</span>
-                                                <span uk-icon="icon: chevron-down" style="margin-left: 4px;"></span>
-                                            </span>
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
-                        </li>
-
-
-                        <li>
-                            <div class="uk-container">
-                                <div class="uk-navbar-left">
-                                    <a class="uk-navbar-toggle" uk-navbar-toggle-icon href="#"
-                                        uk-toggle="target: #offcanvas-nav"></a>
-                                </div>
-
-                            </div>
-                        </li>
-
-                    </ul>
-
-                </div>
-
+                <a class="ac-menu-toggle" href="#" uk-toggle="target: #offcanvas-nav" aria-label="Open menu">
+                    <span class="ac-burger" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </a>
             </div>
         </div>
     </nav>
-    <!--  <nav class="uk-navbar-container uk-navbar">
+</div>
 
-              <div class="uk-container">
-            <div class="uk-navbar-left">
-                <a class="uk-navbar-toggle" uk-navbar-toggle-icon href="#" uk-toggle="target: #offcanvas-nav"></a>
-            </div>
-            <a  href="#inicio" uk-scroll="offset: 100" class="texto">
-                <img class="uk-border-rounded" style="height: auto; width: 100px;" src="/img/logo-acsa.png">
+
+<!-- Mobile & Tablet Obsidian Glass Drawer -->
+<div id="offcanvas-nav" uk-offcanvas="overlay: true; flip: true">
+    <div class="uk-offcanvas-bar ac-drawer">
+        <div class="ac-drawer-header">
+            <a routerLink="/" uk-toggle="target: #offcanvas-nav" class="ac-logo-link" aria-label="Angola Cables">
+                <img class="ac-drawer-logo" src="/img/logo-acangolacables-2025-branco.png" alt="Angola Cables">
+            </a>
+            <button class="uk-offcanvas-close ac-drawer-close" type="button" uk-close aria-label="Close menu"></button>
+        </div>
+
+        <div class="ac-drawer-body">
+            <ul class="uk-nav uk-nav-default ac-drawer-nav" uk-nav="multiple: false">
+                <!-- Company Accordion -->
+                <li class="uk-parent ac-drawer-card">
+                    <a href="javascript:void(0)" class="ac-drawer-trigger">
+                        <span class="ac-drawer-title">
+                            <span class="ac-drawer-icon" uk-icon="icon: info; ratio: 0.85" aria-hidden="true"></span>
+                            <span>{{ 'menu-empresa' | translate }}</span>
+                        </span>
+                        <span uk-nav-parent-icon></span>
+                    </a>
+                    <ul class="uk-nav-sub ac-drawer-sub">
+                        <li><a routerLink="/sobre" uk-toggle="target: #offcanvas-nav">{{ 'menu-conheca' | translate }}</a></li>
+                        <li><a routerLink="/eventos" uk-toggle="target: #offcanvas-nav">{{ 'menu-eventos' | translate }}</a></li>
+                        <li><a routerLink="/blog" uk-toggle="target: #offcanvas-nav">{{ 'menu-blog' | translate }}</a></li>
+                        <li><a routerLink="/noticias" uk-toggle="target: #offcanvas-nav">{{ 'menu-noticias' | translate }}</a></li>
+                        <li><a routerLink="/trust-center" uk-toggle="target: #offcanvas-nav">{{ 'menu-trust' | translate }}</a></li>
+                        <li><a routerLink="/recrutamento" uk-toggle="target: #offcanvas-nav">{{ 'menu-recrutamento' | translate }}</a></li>
+                        <li>
+                            <a target="_blank" rel="noopener noreferrer" href="https://talents-seedz.ao/">
+                                <span>{{ 'menu-talent' | translate }}</span>
+                                <span uk-icon="icon: arrow-right; ratio: 0.72" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Services Accordion -->
+                <li class="uk-parent ac-drawer-card">
+                    <a href="javascript:void(0)" class="ac-drawer-trigger">
+                        <span class="ac-drawer-title">
+                            <span class="ac-drawer-icon" uk-icon="icon: grid; ratio: 0.85" aria-hidden="true"></span>
+                            <span>{{ 'menu-servicos' | translate }}</span>
+                        </span>
+                        <span uk-nav-parent-icon></span>
+                    </a>
+                    <ul class="uk-nav-sub ac-drawer-sub">
+                        <li class="uk-nav-header ac-drawer-cat">{{ 'menu-conectividade' | translate }}</li>
+                        <li><a routerLink="/product/ip_transit" uk-toggle="target: #offcanvas-nav">IP Transit</a></li>
+                        <li><a routerLink="/product/international_private_leased_circuit" uk-toggle="target: #offcanvas-nav">IPLC</a></li>
+                        <li><a routerLink="/product/remote_peering" uk-toggle="target: #offcanvas-nav">Remote Peering</a></li>
+                        <li><a routerLink="/product/direct_internet_access_dia" uk-toggle="target: #offcanvas-nav">DIA</a></li>
+                        <li><a routerLink="/product/global_data_center_interconnection_gdi" uk-toggle="target: #offcanvas-nav">Metro Connect / GDI</a></li>
+                        <li><a routerLink="/product/acloud_connect" uk-toggle="target: #offcanvas-nav">ACloud Connect</a></li>
+
+                        <li class="uk-nav-header ac-drawer-cat">{{ 'menu-cloud' | translate }}</li>
+                        <li><a routerLink="/product/clouds2africa" uk-toggle="target: #offcanvas-nav">Clouds2Africa</a></li>
+                        <li><a routerLink="/product/backup2africa" uk-toggle="target: #offcanvas-nav">Backup2Africa</a></li>
+                        <li><a routerLink="/product/managed_kubernetes" uk-toggle="target: #offcanvas-nav">Managed Kubernetes</a></li>
+                        <li><a routerLink="/product/storage-as-a-service" uk-toggle="target: #offcanvas-nav">Storage-as-a-Service</a></li>
+
+                        <li class="uk-nav-header ac-drawer-cat">{{ 'menu-web-hosting-email' | translate }}</li>
+                        <li>
+                            <a target="_blank" rel="noopener noreferrer" href="https://host2africa.com">
+                                <span>Host2Africa</span>
+                                <span uk-icon="icon: arrow-right; ratio: 0.72" aria-hidden="true"></span>
+                            </a>
+                        </li>
+
+                        <li class="uk-nav-header ac-drawer-cat">{{ 'menu-erp' | translate }}</li>
+                        <li>
+                            <a target="_blank" rel="noopener noreferrer" href="https://ecobizz.ao/">
+                                <span>Ecobizz</span>
+                                <span uk-icon="icon: arrow-right; ratio: 0.72" aria-hidden="true"></span>
+                            </a>
+                        </li>
+
+                        <li class="uk-nav-header ac-drawer-cat">{{ 'menu-seguranca' | translate }}</li>
+                        <li><a routerLink="/product/cleanpipe_-_anti-ddos" uk-toggle="target: #offcanvas-nav">Clean Pipe - Anti-DDoS</a></li>
+                        <li><a routerLink="/product/origin_protection_-_anti-ddos" uk-toggle="target: #offcanvas-nav">Origin Protection</a></li>
+                        <li><a routerLink="/product/application_protection_service" uk-toggle="target: #offcanvas-nav">Application Protection</a></li>
+                        <li><a routerLink="/product/dns_protection_service" uk-toggle="target: #offcanvas-nav">DNS Protection</a></li>
+
+                        <li class="uk-nav-header ac-drawer-cat">{{ 'menu-datacenter' | translate }}</li>
+                        <li><a routerLink="/product/colocation" uk-toggle="target: #offcanvas-nav">Co-Location</a></li>
+                        <li><a routerLink="/product/managed_services" uk-toggle="target: #offcanvas-nav">Managed Services</a></li>
+                    </ul>
+                </li>
+
+                <!-- Global Offices Accordion -->
+                <li class="uk-parent ac-drawer-card">
+                    <a href="javascript:void(0)" class="ac-drawer-trigger">
+                        <span class="ac-drawer-title">
+                            <span class="ac-drawer-icon" uk-icon="icon: world; ratio: 0.85" aria-hidden="true"></span>
+                            <span>{{ 'escritorios' | translate }}</span>
+                        </span>
+                        <span uk-nav-parent-icon></span>
+                    </a>
+                    <ul class="uk-nav-sub ac-drawer-sub ac-drawer-offices">
+                        <li><a href="https://angolacables.co.ao/" target="_blank" rel="noopener noreferrer">Angola</a></li>
+                        <li><a href="https://telcables.co.za/" target="_blank" rel="noopener noreferrer">África do Sul</a></li>
+                        <li><a href="https://telcables.com.br/" target="_blank" rel="noopener noreferrer">Brasil</a></li>
+                        <li><a href="https://telcables.net/" target="_blank" rel="noopener noreferrer">EUA</a></li>
+                        <li><a href="https://telcables.ng/" target="_blank" rel="noopener noreferrer">Nigéria</a></li>
+                        <li><a href="https://telcables.pt/" target="_blank" rel="noopener noreferrer">Portugal</a></li>
+                    </ul>
+                </li>
+
+                <!-- Direct External Portal & Network Tools -->
+                <li class="ac-drawer-card">
+                    <a target="_blank" rel="noopener noreferrer" href="https://partners.angolacables.co.ao/" class="ac-drawer-trigger">
+                        <span class="ac-drawer-title">
+                            <span class="ac-drawer-icon" uk-icon="icon: users; ratio: 0.85" aria-hidden="true"></span>
+                            <span>{{ 'menu-parceiros' | translate }}</span>
+                        </span>
+                        <span uk-icon="icon: arrow-right; ratio: 0.78" aria-hidden="true"></span>
+                    </a>
+                </li>
+
+                <li class="ac-drawer-card">
+                    <a target="_blank" rel="noopener noreferrer"
+                        href="https://acservices.atlanticconnect.com.br/latencies/round-trip/" class="ac-drawer-trigger">
+                        <span class="ac-drawer-title">
+                            <span class="ac-drawer-icon" uk-icon="icon: bolt; ratio: 0.85" aria-hidden="true"></span>
+                            <span>{{ 'menu-latencias' | translate }}</span>
+                        </span>
+                        <span uk-icon="icon: arrow-right; ratio: 0.78" aria-hidden="true"></span>
+                    </a>
+                </li>
+
+                <li class="ac-drawer-card">
+                    <a target="_blank" rel="noopener noreferrer" href="https://lg.angolacables.co.ao/" class="ac-drawer-trigger">
+                        <span class="ac-drawer-title">
+                            <span class="ac-drawer-icon" uk-icon="icon: server; ratio: 0.85" aria-hidden="true"></span>
+                            <span>{{ 'menu-looking-glass' | translate }}</span>
+                        </span>
+                        <span uk-icon="icon: arrow-right; ratio: 0.78" aria-hidden="true"></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="ac-drawer-footer">
+            <a routerLink="/contacto" uk-toggle="target: #offcanvas-nav" class="ac-cta-pill ac-cta-full">
+                <span uk-icon="icon: mail; ratio: 0.9" aria-hidden="true"></span>
+                <span>{{ 'contato' | translate }}</span>
             </a>
         </div>
-     
-
-    </nav>   -->
-</div>
-
-<!-- Mobile Offcanvas Menu -->
-<div id="offcanvas-nav" uk-offcanvas="overlay: true">
-    <div class="uk-offcanvas-bar">
-        <ul class="uk-nav uk-nav-default uk-margin-medium-left">
-            <li>
-                <a href="#inicio" uk-scroll="offset: 100" class="texto">
-                    <img class="uk-border-rounded" style="height: auto; width: 250px;" src="/img/logo-acangolacables-2025-branco.png">
-                </a>
-            </li>
-
-            <li><a routerLink="/sobre">{{ 'menu-conheca' | translate }}</a></li>
-            <li><a routerLink="/eventos">{{ 'menu-eventos' | translate }}</a></li>
-            <li><a routerLink="/blog">{{ 'menu-blog' | translate }}</a></li>
-            <li><a routerLink="/noticias">{{ 'menu-noticias' | translate }}</a></li>
-            <li><a routerLink="/trust-center">{{ 'menu-trust' | translate }}</a></li>
-            <li><a routerLink="/recrutamento">{{ 'menu-recrutamento' | translate }}</a></li>
-            <li><a target="_blank" href="https://talents-seedz.ao/">{{ 'menu-talent' | translate }}</a></li>
-
-            <!-- Services Dropdown/Submenu -->
-            <li class="uk-parent uk-margin-top">
-                <a href="#">{{ 'menu-servicos' | translate }} <span uk-nav-parent-icon></span></a>
-                <ul class="uk-nav-sub">
-                    <!-- Connectivity -->
-                    <li class="uk-nav-header"><b>{{ 'menu-conectividade' | translate }}</b></li>
-                    <li><a routerLink="/product/ip_transit">> IP Transit</a></li>
-                    <li><a routerLink="/product/international_private_leased_circuit">> IPLC</a></li>
-                    <li><a routerLink="/product/remote_peering">> Remote Peering</a></li>
-                    <li><a routerLink="/product/direct_internet_access_dia">> DIA</a></li>
-                    <li><a routerLink="/product/global_data_center_interconnection_gdi">> Metro Connect / GDI</a></li>
-                    <li><a routerLink="/product/acloud_connect">> ACloud Connect</a></li>
-
-                    <!-- Cloud Services -->
-                    <li class="uk-nav-header uk-margin-small-top"><b>{{ 'menu-cloud' | translate }}</b></li>
-                    <li><a routerLink="/product/clouds2africa">> Clouds2Africa</a></li>
-                    <li><a routerLink="/product/backup2africa">> Backup2Africa</a></li>
-                    <li><a routerLink="/product/managed_kubernetes">> Managed Kubernetes</a></li>
-                    <li><a routerLink="/product/storage-as-a-service">> Storage-as-a-Service</a></li>
-
-                    <!-- Web Hosting & E-mail -->
-                    <li class="uk-nav-header uk-margin-small-top"><b>{{ 'menu-web-hosting-email' | translate }}</b></li>
-                    <li><a target="_blank" rel="noopener noreferrer" href="https://host2africa.com">> Host2Africa</a></li>
-
-                    <!-- ERP -->
-                    <li class="uk-nav-header uk-margin-small-top"><b>{{ 'menu-erp' | translate }}</b></li>
-                    <li><a target="_blank" rel="noopener noreferrer" href="https://ecobizz.ao/">> Ecobizz</a></li>
-
-                    <!-- Security -->
-                    <li class="uk-nav-header uk-margin-small-top"><b>{{ 'menu-seguranca' | translate }}</b></li>
-                    <li><a routerLink="/product/cleanpipe_-_anti-ddos">> Clean Pipe - Anti-DDoS</a></li>
-                    <li><a routerLink="/product/origin_protection_-_anti-ddos">> Origin Protection</a></li>
-                    <li><a routerLink="/product/application_protection_service">> Application Protection</a></li>
-                    <li><a routerLink="/product/dns_protection_service">> DNS Protection</a></li>
-
-                    <!-- Data Center -->
-                    <li class="uk-nav-header uk-margin-small-top"><b>{{ 'menu-datacenter' | translate }}</b></li>
-                    <li><a routerLink="/product/colocation">> Co-Location</a></li>
-                    <li><a routerLink="/product/managed_services">> Managed Services</a></li>
-                </ul>
-            </li>
-
-            <li class="uk-margin-top"><a target="_blank" href="https://partners.angolacables.co.ao/">{{ 'menu-parceiros' | translate
-                    }}</a></li>
-
-            <li class="uk-margin-top"><a target="_blank" href="https://acservices.atlanticconnect.com.br/latencies/round-trip/">{{
-                    'menu-latencias' | translate }}</a></li>
-
-                     <li class="uk-margin-top"><a target="_blank" href="https://acservices.atlanticconnect.com.br/latencies/round-trip/">{{
-                    'menu-lg' | translate }}</a></li>
-
-            <li class="uk-margin-top">
-                <a routerLink="/contacto">{{ 'contato' | translate }}</a>
-            </li>
-        </ul>
     </div>
 </div>
-<!-- Search Modal (shared across all screen sizes) -->
 
 
+<!-- Dark Glass Search Modal -->
 <div id="search-modal" uk-modal>
     <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical pesquisa">
-        <button class="uk-modal-close-default" type="button" uk-close></button>
-        <form class="uk-search uk-search-medium">
+        <button class="uk-modal-close-default ac-modal-close" type="button" uk-close aria-label="Close"></button>
+        <form class="uk-search uk-search-medium ac-search-form">
             <span uk-search-icon></span>
-            <input class="uk-search-input" type="search" placeholder="Search" aria-label="Search">
+            <input class="uk-search-input ac-search-input" type="search" placeholder="Search" aria-label="Search">
         </form>
     </div>
 </div>
