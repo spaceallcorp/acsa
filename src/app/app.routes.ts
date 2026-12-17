@@ -32,11 +32,11 @@ export const routes: Routes = [
   {
     path: '',
     component: InicioComponent,
-    title: 'Angola Cables | Conectividade, Cloud e Data Center',
+    title: 'Angola Cables | Conectividade, Cloud e Data Centers',
     data: {
       seo: {
         description:
-          'A Angola Cables é um operador global de telecomunicações com cabo submarino SACS, data centers, cloud, cibersegurança e soluções de conectividade para empresas.',
+          'Operador global de telecomunicações com cabos submarinos SACS, MONET e WACS, data centers Tier III, cloud e cibersegurança para empresas em África e Américas.',
         type: 'website',
       },
     },
@@ -49,11 +49,11 @@ export const routes: Routes = [
   {
     path: 'sobre',
     component: AcercaComponent,
-    title: 'Sobre Nós - Angola Cables',
+    title: 'Sobre a Angola Cables | Backbone Global e Cabos Submarinos',
     data: {
       seo: {
         description:
-          'Conheça a Angola Cables: operador de telecomunicações com sede em Luanda, cabo submarino SACS e presença em África, Brasil e Estados Unidos.',
+          'Multinacional de telecomunicações que opera o backbone atlântico com os cabos SACS, MONET e WACS, conectando África, Américas e Europa com baixa latência.',
         type: 'webpage',
       },
     },
@@ -91,23 +91,23 @@ export const routes: Routes = [
   {
     path: 'datacenter',
     component: DatacenterComponent,
-    title: 'Data Center - Angola Cables',
+    title: 'Data Centers Tier III em Luanda e Fortaleza | Angola Cables',
     data: {
       seo: {
         description:
-          'Infraestrutura de data center neutra e certificada da Angola Cables, com alta disponibilidade, segurança física e conectividade internacional.',
-        type: 'webpage',
+          'Infraestrutura neutra de data centers Tier III com certificação internacional, alta disponibilidade, segurança física 24/7 e interconexão direta aos cabos SACS.',
+        type: 'service',
       },
     },
   },
   {
     path: 'angonap2',
     component: Angonap2Component,
-    title: 'AngoNAP Fortaleza - Angola Cables',
+    title: 'AngoNAP Fortaleza | Data Center e Hub de Interconexão',
     data: {
       seo: {
         description:
-          'AngoNAP Fortaleza: ponto de troca de tráfego (IXP) neutro que interliga operadores, provedores de cloud e redes de conteúdo.',
+          'Conheça o AngoNAP Fortaleza: data center Tier III neutro que interliga cabos submarinos SACS e MONET a operadores, provedores de cloud, CDNs e IXPs globais.',
         type: 'service',
       },
     },
@@ -213,11 +213,11 @@ export const routes: Routes = [
   {
     path: 'contacto',
     component: ContactoComponent,
-    title: 'Contacto - Angola Cables',
+    title: 'Contacte a Angola Cables | Vendas B2B e Suporte 24/7',
     data: {
       seo: {
         description:
-          'Fale com a equipa da Angola Cables: apoio comercial, suporte técnico e informações gerais.',
+          'Fale com os especialistas da Angola Cables para soluções de IP Transit, cloud, colocation e cibersegurança, ou obtenha suporte técnico através do nosso NOC.',
         type: 'webpage',
       },
     },
@@ -261,11 +261,11 @@ export const routes: Routes = [
   {
     path: 'trust-center',
     component: TrustCenterComponent,
-    title: 'Trust Center - Angola Cables',
+    title: 'Trust Center | Certificações ISO e Segurança | Angola Cables',
     data: {
       seo: {
         description:
-          'Certificações, políticas de segurança, privacidade e conformidade da Angola Cables.',
+          'Consulte as certificações ISO 27001, 22301, 9001, 20000-1 e 37001, rankings globais CAIDA ASRank e políticas de segurança e conformidade da Angola Cables.',
         type: 'webpage',
       },
     },
@@ -354,6 +354,7 @@ export const routes: Routes = [
       seo: {
         description: 'Política de privacidade e tratamento de dados pessoais da Angola Cables.',
         type: 'webpage',
+        noindex: true,
       },
     },
   },
@@ -368,6 +369,7 @@ export const routes: Routes = [
       seo: {
         description: 'Política de utilização de cookies no site da Angola Cables.',
         type: 'webpage',
+        noindex: true,
       },
     },
   },
@@ -383,6 +385,7 @@ export const routes: Routes = [
         description:
           'Política de continuidade de negócios e recuperação de desastres da Angola Cables.',
         type: 'webpage',
+        noindex: true,
       },
     },
   },
@@ -398,6 +401,7 @@ export const routes: Routes = [
         description:
           'Política de aquisição e relacionamento com fornecedores da Angola Cables.',
         type: 'webpage',
+        noindex: true,
       },
     },
   },
@@ -413,6 +417,7 @@ export const routes: Routes = [
         description:
           'Política de identificação, aceitação e due diligence de clientes e parceiros.',
         type: 'webpage',
+        noindex: true,
       },
     },
   },
@@ -428,6 +433,7 @@ export const routes: Routes = [
         description:
           'Política de segurança da informação para fornecedores e prestadores de serviços.',
         type: 'webpage',
+        noindex: true,
       },
     },
   },
@@ -440,6 +446,7 @@ export const routes: Routes = [
       seo: {
         description: 'Política do Sistema de Gestão Integrado da Angola Cables.',
         type: 'webpage',
+        noindex: true,
       },
     },
   },
@@ -452,6 +459,7 @@ export const routes: Routes = [
       seo: {
         description: 'Política anticorrupção e anti-suborno da Angola Cables.',
         type: 'webpage',
+        noindex: true,
       },
     },
   },

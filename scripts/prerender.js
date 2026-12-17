@@ -25,14 +25,12 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 const PRIMARY_NAV = [
   { path: '/', label: 'Angola Cables' },
-  { path: '/conectividade', label: 'Conectividade' },
-  { path: '/cloud', label: 'Cloud Services' },
-  { path: '/data-center', label: 'Data Center' },
-  { path: '/seguranca', label: 'Cibersegurança' },
   { path: '/sobre', label: 'Sobre Nós' },
+  { path: '/datacenter', label: 'Data Center' },
+  { path: '/product/ip_transit', label: 'IP Transit' },
+  { path: '/product/clouds2africa', label: 'Clouds2Africa' },
+  { path: '/product/shields2africa', label: 'Shields2Africa' },
   { path: '/trust-center', label: 'Trust Center' },
-  { path: '/noticias', label: 'Notícias' },
-  { path: '/artigos', label: 'Artigos' },
   { path: '/contacto', label: 'Contacto' },
 ];
 

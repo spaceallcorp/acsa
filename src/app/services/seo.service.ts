@@ -18,12 +18,104 @@ export interface SeoConfig {
 
 const SITE_URL = 'https://angolacables.com';
 const SITE_NAME = 'Angola Cables';
-const DEFAULT_TITLE = 'Angola Cables | Conectividade, Cloud e Data Center';
+const DEFAULT_TITLE = 'Angola Cables | Conectividade, Cloud e Data Centers';
 const DEFAULT_DESCRIPTION =
-  'A Angola Cables é um operador global de telecomunicações com cabo submarino SACS, data centers, cloud, cibersegurança e soluções de conectividade para empresas.';
+  'Operador global de telecomunicações com cabos submarinos SACS, MONET e WACS, data centers Tier III, cloud e cibersegurança para empresas em África e Américas.';
 const DEFAULT_IMAGE = `${SITE_URL}/img/og-angolacables.jpg`;
 const JSONLD_SCRIPT_ID = 'ac-seo-jsonld';
 const NOINDEX_HOSTS = new Set(['pages.angolacables.com']);
+
+const PRODUCT_SEO_PRESETS: Record<string, { title: string; description: string; image?: string }> = {
+  ip_transit: {
+    title: 'IP Transit Global de Baixa Latência | Angola Cables',
+    description:
+      'Acesso à Internet wholesale e corporativo de alta velocidade com rotas redundantes via cabos submarinos SACS, MONET e WACS, SLA garantido e suporte NOC 24/7.',
+    image: '/img/banner-iptransit-fix.jpg',
+  },
+  international_private_leased_circuit: {
+    title: 'IPLC: Circuito Privado Internacional | Angola Cables',
+    description:
+      'Circuitos dedicados ponto-a-ponto entre África, Brasil, Europa e EUA com largura de banda garantida, baixa latência, privacidade total e SLA empresarial.',
+  },
+  remote_peering: {
+    title: 'Remote Peering para IXPs Globais | Angola Cables',
+    description:
+      'Interligue a sua rede aos principais IXPs em África, Europa e Américas sem custos de presença física, reduzindo a latência e os custos de IP Transit.',
+    image: '/img/remote-peering.webp',
+  },
+  direct_internet_access_dia: {
+    title: 'Direct Internet Access (DIA) Dedicado | Angola Cables',
+    description:
+      'Ligação dedicada à Internet empresarial com banda simétrica garantida, IP fixo, redundância internacional no Atlântico e monitorização proativa 24/7 com SLA.',
+  },
+  global_data_center_interconnection_gdi: {
+    title: 'Global Data Center Interconnection (GDI) | Angola Cables',
+    description:
+      'Interconexão privada de baixa latência entre data centers em África, Brasil, Europa e EUA, com escalabilidade rápida e elevada resiliência para cargas críticas.',
+  },
+  acloud_connect: {
+    title: 'ACloud Connect: Ligação Privada à Cloud | Angola Cables',
+    description:
+      'Conectividade dedicada e privada da sua infraestrutura diretamente aos maiores provedores de cloud pública, com segurança reforçada, baixa latência e SLA.',
+  },
+  clouds2africa: {
+    title: 'Clouds2Africa: Plataforma Cloud Corporativa | Angola Cables',
+    description:
+      'Infraestrutura cloud empresarial de computação, rede e armazenamento alojada nos data centers Tier III da Angola Cables, com soberania de dados e suporte local.',
+    image: '/img/clouds2africa.png',
+  },
+  backup2africa: {
+    title: 'Backup2Africa: Backup e Disaster Recovery | Angola Cables',
+    description:
+      'Proteja os dados críticos da sua empresa com backup gerido e disaster recovery em cloud, replicação segura entre África e Brasil e suporte 24/7.',
+  },
+  managed_kubernetes: {
+    title: 'Managed Kubernetes Empresarial | Angola Cables',
+    description:
+      'Implante e escale aplicações contentorizadas em clusters Kubernetes geridos com alta disponibilidade, segurança nativa e operação contínua 24/7.',
+  },
+  'storage-as-a-service': {
+    title: 'Storage as a Service em Cloud | Angola Cables',
+    description:
+      'Armazenamento cloud escalável sob demanda com redundância geográfica, encriptação avançada e acesso de baixa latência para workloads empresariais críticos.',
+  },
+  'cleanpipe_-_anti-ddos': {
+    title: 'CleanPipe Anti-DDoS para Redes e ISPs | Angola Cables',
+    description:
+      'Mitigação automática de ataques DDoS volumétricos e de aplicação em tempo real no backbone da Angola Cables, mantendo a continuidade da sua rede e serviços.',
+  },
+  'origin_protection_-_anti-ddos': {
+    title: 'Origin Protection Anti-DDoS | Angola Cables',
+    description:
+      'Proteja servidores de origem, portais web e APIs contra ataques DDoS diretos com filtragem avançada de tráfego, baixa latência e disponibilidade contínua.',
+  },
+  application_protection_service: {
+    title: 'Application Protection Service (WAF) | Angola Cables',
+    description:
+      'Defenda aplicações web e APIs corporativas contra invasões, bots maliciosos e vulnerabilidades OWASP com WAF gerido e monitorização contínua de ameaças.',
+  },
+  dns_protection_service: {
+    title: 'DNS Protection Service Gerido | Angola Cables',
+    description:
+      'Proteção de DNS autoritativo e recursivo contra ataques DDoS, cache poisoning e sequestro de domínio, assegurando resolução rápida e segura para a sua empresa.',
+  },
+  colocation: {
+    title: 'Colocation em Data Centers Tier III | Angola Cables',
+    description:
+      'Aloje servidores e racks críticos nos data centers Tier III da Angola Cables em Luanda e Fortaleza com energia redundante, climatização e conectividade global.',
+  },
+  managed_services: {
+    title: 'Managed Services de Rede e Infraestrutura | Angola Cables',
+    description:
+      'Gestão proativa 24/7 de redes, servidores, cloud e cibersegurança por engenheiros especializados da Angola Cables, maximizando performance e SLA.',
+  },
+  shields2africa: {
+    title: 'Shields2Africa: Cibersegurança Gerida | Angola Cables',
+    description:
+      'Soluções abrangentes de cibersegurança gerida para empresas em África: proteção Anti-DDoS, WAF, segurança de DNS e monitorização contínua contra ciberameaças.',
+    image: '/img/shields2africa_logo.png',
+  },
+};
 
 const LOCALE_MAP: Record<string, string> = {
   pt: 'pt_PT',
@@ -132,6 +224,10 @@ export class SeoService {
     }
   }
 
+  public getProductPreset(slug: string): { title: string; description: string; image?: string } | undefined {
+    return PRODUCT_SEO_PRESETS[slug];
+  }
+
   private applyFromActiveRoute(url: string): void {
     let route = this.activatedRoute;
     while (route.firstChild) {
@@ -144,9 +240,16 @@ export class SeoService {
       ? snapshot.routeConfig.title
       : undefined;
 
+    const productId = snapshot.paramMap.get('id');
+    const productPreset =
+      snapshot.routeConfig?.path === 'product/:id' && productId
+        ? PRODUCT_SEO_PRESETS[productId]
+        : undefined;
+
     this.update({
       ...seoData,
-      title: seoData.title || routeTitle || DEFAULT_TITLE,
+      ...(productPreset ?? {}),
+      title: productPreset?.title || seoData.title || routeTitle || DEFAULT_TITLE,
       path: url,
     });
   }

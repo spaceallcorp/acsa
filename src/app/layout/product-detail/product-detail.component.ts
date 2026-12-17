@@ -128,8 +128,12 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
     this.route.data.subscribe(data => {
       this.productName = data['productName'];
-      if (this.productName) {
-        this.titleService.setTitle(`${this.productName} - Angola Cables`);
+      const slug = this.route.snapshot.paramMap.get('id') || '';
+      const preset = this.seo.getProductPreset(slug);
+      if (preset) {
+        this.titleService.setTitle(preset.title);
+      } else if (this.productName) {
+        this.titleService.setTitle(`${this.productName} | Angola Cables`);
       }
     });
 
@@ -193,12 +197,14 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   private syncProductSeo(): void {
     if (!this.product) return;
+    const slug = String(this.product.id);
+    const preset = this.seo.getProductPreset(slug);
     const displayName = this.product.name || this.productName || 'Produto';
     this.seo.update({
-      title: `${displayName} - Angola Cables`,
-      description: this.currentDescription || undefined,
-      image: this.product.featuredImageUrl || undefined,
-      path: `/product/${this.product.id}`,
+      title: preset?.title || `${displayName} | Angola Cables`,
+      description: preset?.description || this.currentDescription || undefined,
+      image: this.product.featuredImageUrl || preset?.image || undefined,
+      path: `/product/${slug}`,
       type: 'product',
     });
   }
