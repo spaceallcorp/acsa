@@ -10,7 +10,7 @@
 
 const SITE_URL = 'https://angolacables.com';
 const SITE_NAME = 'Angola Cables';
-const DEFAULT_IMAGE = `${SITE_URL}/img/bg-acsa.png`;
+const DEFAULT_IMAGE = `${SITE_URL}/img/og-angolacables.jpg`;
 
 const page = (path, title, description, type = 'webpage', extra = {}) => ({
   path,

@@ -57,6 +57,7 @@ function jsonLd(route, url) {
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/img/logo-partners.png`,
+      image: DEFAULT_IMAGE,
     },
     {
       '@type': 'WebSite',
@@ -76,6 +77,7 @@ function jsonLd(route, url) {
     url,
     name: route.title,
     description: route.description,
+    image: route.image || DEFAULT_IMAGE,
     isPartOf: { '@id': `${SITE_URL}/#website` },
   };
 
@@ -101,7 +103,13 @@ function jsonLd(route, url) {
 function seoHead(route) {
   const url = pageUrl(route.path);
   const image = route.image || DEFAULT_IMAGE;
+  const isDefaultImage = image === DEFAULT_IMAGE;
   const ogType = route.type === 'article' ? 'article' : 'website';
+  const imageMeta = isDefaultImage
+    ? `  <meta property="og:image:type" content="image/jpeg">\n` +
+      `  <meta property="og:image:width" content="1920">\n` +
+      `  <meta property="og:image:height" content="1080">\n`
+    : '';
 
   return `  <title>${esc(route.title)}</title>\n` +
     `  <meta name="description" content="${esc(route.description)}">\n` +
@@ -116,10 +124,14 @@ function seoHead(route) {
     `  <meta property="og:description" content="${esc(route.description)}">\n` +
     `  <meta property="og:url" content="${esc(url)}">\n` +
     `  <meta property="og:image" content="${esc(image)}">\n` +
+    `  <meta property="og:image:secure_url" content="${esc(image)}">\n` +
+    imageMeta +
+    `  <meta property="og:image:alt" content="${esc(route.title)}">\n` +
     `  <meta name="twitter:card" content="summary_large_image">\n` +
     `  <meta name="twitter:title" content="${esc(route.title)}">\n` +
     `  <meta name="twitter:description" content="${esc(route.description)}">\n` +
     `  <meta name="twitter:image" content="${esc(image)}">\n` +
+    `  <meta name="twitter:image:alt" content="${esc(route.title)}">\n` +
     `  <script id="ac-seo-jsonld" type="application/ld+json">${jsonLd(route, url)}</script>\n`;
 }
 

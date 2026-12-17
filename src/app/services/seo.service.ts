@@ -21,8 +21,9 @@ const SITE_NAME = 'Angola Cables';
 const DEFAULT_TITLE = 'Angola Cables | Conectividade, Cloud e Data Center';
 const DEFAULT_DESCRIPTION =
   'A Angola Cables é um operador global de telecomunicações com cabo submarino SACS, data centers, cloud, cibersegurança e soluções de conectividade para empresas.';
-const DEFAULT_IMAGE = `${SITE_URL}/img/bg-acsa.png`;
+const DEFAULT_IMAGE = `${SITE_URL}/img/og-angolacables.jpg`;
 const JSONLD_SCRIPT_ID = 'ac-seo-jsonld';
+const NOINDEX_HOSTS = new Set(['pages.angolacables.com']);
 
 const LOCALE_MAP: Record<string, string> = {
   pt: 'pt_PT',
@@ -92,7 +93,10 @@ export class SeoService {
     const image = this.normalizeImage(config.image);
     const type: SeoPageType = config.type || 'webpage';
     const ogType = type === 'article' ? 'article' : 'website';
-    const robots = config.noindex ? 'noindex, nofollow' : 'index, follow';
+    const isBlockedHost =
+      this.isBrowser && NOINDEX_HOSTS.has(window.location.hostname.toLowerCase());
+    const shouldNoindex = Boolean(config.noindex) || isBlockedHost;
+    const robots = shouldNoindex ? 'noindex, nofollow' : 'index, follow';
 
     if (config.lang) {
       this.setLanguage(config.lang);
@@ -110,15 +114,18 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:image', content: image });
+    this.meta.updateTag({ property: 'og:image:secure_url', content: image });
+    this.meta.updateTag({ property: 'og:image:alt', content: title });
 
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ name: 'twitter:title', content: title });
     this.meta.updateTag({ name: 'twitter:description', content: description });
     this.meta.updateTag({ name: 'twitter:image', content: image });
+    this.meta.updateTag({ name: 'twitter:image:alt', content: title });
 
     this.updateCanonical(url);
 
-    if (config.noindex) {
+    if (shouldNoindex) {
       this.removeJsonLd();
     } else {
       this.updateJsonLd({ title, description, image, type, url });
@@ -229,6 +236,7 @@ export class SeoService {
       url: params.url,
       name: params.title,
       description: params.description,
+      image: params.image,
       isPartOf: { '@id': `${SITE_URL}/#website` },
     };
 
@@ -252,6 +260,7 @@ export class SeoService {
           name: SITE_NAME,
           url: SITE_URL,
           logo: `${SITE_URL}/img/logo-partners.png`,
+          image: DEFAULT_IMAGE,
         },
         {
           '@type': 'WebSite',
