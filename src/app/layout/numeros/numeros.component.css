@@ -1,16 +1,140 @@
-.fundo-numeros {
-    background: linear-gradient(-180deg, #015F8433, #0084B8);
-    height: auto;
-    /* Background color for the navbar */
-    border-radius: 20px;
-
+/* Angola Cables — Obsidian-Glass Infrastructure Telemetry Strip */
+:host {
+  --bg: rgba(5, 11, 34, 0.82);
+  --cyan: #28C1FD;
+  --ink: #f8fafc;
+  --soft: rgba(226, 232, 240, 0.8);
+  --ease: 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
 }
 
-.display-numeros {
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    display: flex;
-    padding: 30px ;
+.nm-section {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(36px, 5vw, 64px);
+  background:
+    radial-gradient(60% 100% at 50% 0%, rgba(40, 193, 253, 0.14), transparent 70%),
+    linear-gradient(180deg, #020614 0%, #050f2e 55%, #030a1e 100%);
+  border-bottom: 1px solid rgba(40, 193, 253, 0.16);
+}
 
+.nm-shell {
+  position: relative;
+  padding: clamp(12px, 1.5vw, 18px);
+  border-radius: 24px;
+  background: radial-gradient(110% 140% at 50% -20%, rgba(40, 193, 253, 0.14), transparent 62%), var(--bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 54px -16px rgba(0, 0, 16, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.nm-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0 28px auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), #6366f1, transparent);
+}
+
+.nm-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 14px);
+}
+
+.nm-card {
+  position: relative;
+  padding: clamp(20px, 2.2vw, 26px) clamp(12px, 1.4vw, 16px);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: transform var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+.nm-card:hover {
+  transform: translateY(-4px);
+  background: rgba(40, 193, 253, 0.12);
+  border-color: rgba(40, 193, 253, 0.58);
+  box-shadow: 0 14px 30px -12px rgba(2, 6, 28, 0.75), 0 0 24px rgba(40, 193, 253, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.nm-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(40, 193, 253, 0.12);
+  border: 1px solid rgba(40, 193, 253, 0.3);
+  color: var(--cyan);
+  transition: background-color var(--ease), border-color var(--ease), transform var(--ease);
+}
+
+.nm-card:hover .nm-icon {
+  background: rgba(40, 193, 253, 0.22);
+  border-color: var(--cyan);
+  transform: scale(1.06);
+}
+
+.nm-value {
+  margin: 4px 0 0 !important;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  color: var(--ink);
+  font-size: clamp(1.95rem, 2.8vw, 2.65rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.nm-prefix {
+  color: var(--cyan);
+  font-size: 0.78em;
+  font-weight: 800;
+}
+
+.nm-label {
+  margin: 0 !important;
+  color: var(--soft);
+  font-size: clamp(0.78rem, 0.92vw, 0.86rem);
+  font-weight: 600;
+  line-height: 1.38;
+  max-width: 18ch;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1199px) {
+  .nm-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .nm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .nm-card {
+    padding: 18px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nm-card,
+  .nm-icon {
+    transition: none;
+  }
 }

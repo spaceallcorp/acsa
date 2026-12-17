@@ -19,11 +19,11 @@
 
         <!-- Slide 1 - MONET -->
         <div>
-            <img src="img/mapas/angolacablesmapa-MONET-032026.jpg" [alt]="'MONET' | translate" uk-cover>
+            <img src="img/mapas/angolacablesmapa-MONET-032026.jpg" width="1800" height="1200"
+                [alt]="'MONET' | translate" uk-cover>
             <div class="map-vignette" aria-hidden="true"></div>
             <div class="uk-position-center sl-lens-wrap">
-                <a class="sl-magnifier" href="#modal-monet" uk-toggle
-                    [attr.aria-label]="'MONET' | translate"
+                <a class="sl-magnifier" href="#modal-monet" uk-toggle [attr.aria-label]="'MONET' | translate"
                     [attr.title]="'MONET' | translate">
                     <span class="sl-mag-ring" aria-hidden="true"></span>
                     <span class="sl-mag-icon" uk-icon="icon: search; ratio: 1.25" aria-hidden="true"></span>
@@ -33,11 +33,11 @@
 
         <!-- Slide 2 - SACS -->
         <div>
-            <img src="img/mapas/angolacablesmapa-SACS-032026.jpg" [alt]="'SACS' | translate" uk-cover>
+            <img src="img/mapas/angolacablesmapa-SACS-032026.jpg" width="1800" height="1200"
+                [alt]="'SACS' | translate" uk-cover>
             <div class="map-vignette" aria-hidden="true"></div>
             <div class="uk-position-center sl-lens-wrap">
-                <a class="sl-magnifier" href="#modal-sacs" uk-toggle
-                    [attr.aria-label]="'SACS' | translate"
+                <a class="sl-magnifier" href="#modal-sacs" uk-toggle [attr.aria-label]="'SACS' | translate"
                     [attr.title]="'SACS' | translate">
                     <span class="sl-mag-ring" aria-hidden="true"></span>
                     <span class="sl-mag-icon" uk-icon="icon: search; ratio: 1.25" aria-hidden="true"></span>
@@ -47,11 +47,11 @@
 
         <!-- Slide 3 - WACS -->
         <div>
-            <img src="img/mapas/angolacablesmapa-WACS-032026.jpg" [alt]="'WACS' | translate" uk-cover>
+            <img src="img/mapas/angolacablesmapa-WACS-032026.jpg" width="1800" height="1200"
+                [alt]="'WACS' | translate" uk-cover>
             <div class="map-vignette" aria-hidden="true"></div>
             <div class="uk-position-center sl-lens-wrap">
-                <a class="sl-magnifier" href="#modal-wacs" uk-toggle
-                    [attr.aria-label]="'WACS' | translate"
+                <a class="sl-magnifier" href="#modal-wacs" uk-toggle [attr.aria-label]="'WACS' | translate"
                     [attr.title]="'WACS' | translate">
                     <span class="sl-mag-ring" aria-hidden="true"></span>
                     <span class="sl-mag-icon" uk-icon="icon: search; ratio: 1.25" aria-hidden="true"></span>
@@ -69,7 +69,7 @@
     </a>
 
     <!-- Floating Obsidian-Glass Cable Selector Dock -->
-    <div class="uk-position-bottom-center uk-position-small sl-dock-wrap">
+    <div class="uk-margin-large-bottom uk-position-bottom-center uk-position-small sl-dock-wrap">
         <div class="sl-dock-shell">
             <div class="sl-dock-header">
                 <span class="sl-dot" aria-hidden="true"></span>
@@ -114,7 +114,8 @@
                         <span>{{ 'GLOBAL_NETWORK_TITLE' | translate }}</span>
                     </div>
                     <h3 class="sl-modal-title">{{ 'GLOBAL_NETWORK_TITLE' | translate }}</h3>
-                    <p class="sl-modal-sub">{{ 'GLOBAL_DATA_CENTERS' | translate }} &amp; {{ 'BACKHAUL_CAPACITIES' | translate }}</p>
+                    <p class="sl-modal-sub">{{ 'GLOBAL_DATA_CENTERS' | translate }} &amp; {{ 'BACKHAUL_CAPACITIES' |
+                        translate }}</p>
                 </div>
                 <button class="uk-modal-close-default sl-close" type="button" uk-close aria-label="Close"></button>
             </header>
@@ -142,7 +143,8 @@
                             <div class="sl-bento-col">
                                 <article class="sl-card">
                                     <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: server; ratio: 0.9" aria-hidden="true"></span>
+                                        <span class="sl-icon" uk-icon="icon: server; ratio: 0.9"
+                                            aria-hidden="true"></span>
                                         <h4 class="sl-card-title">USA — {{ 'DATA_CENTERS' | translate }}</h4>
                                     </div>
                                     <ul class="sl-loc-list">
@@ -163,7 +165,8 @@
 
                                 <article class="sl-card">
                                     <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: server; ratio: 0.9" aria-hidden="true"></span>
+                                        <span class="sl-icon" uk-icon="icon: server; ratio: 0.9"
+                                            aria-hidden="true"></span>
                                         <h4 class="sl-card-title">Brazil — {{ 'DATA_CENTERS' | translate }}</h4>
                                     </div>
                                     <ul class="sl-loc-list">
@@ -203,74 +206,104 @@
                             <div class="sl-bento-col">
                                 <article class="sl-card">
                                     <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9" aria-hidden="true"></span>
+                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9"
+                                            aria-hidden="true"></span>
                                         <h4 class="sl-card-title">USA — {{ 'BACKHAUL_CAPACITIES' | translate }}</h4>
                                     </div>
                                     <ul class="sl-cap-list">
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>New York - Miami MI1</span><strong>300 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 75%"></span></div>
+                                            <div class="sl-cap-row"><span>New York - Miami MI1</span><strong>300
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 75%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>New York - Miami MI3</span><strong>200 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 50%"></span></div>
+                                            <div class="sl-cap-row"><span>New York - Miami MI3</span><strong>200
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 50%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Miami MI1 - Miami MI3</span><strong>200 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 50%"></span></div>
+                                            <div class="sl-cap-row"><span>Miami MI1 - Miami MI3</span><strong>200
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 50%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>New York - Los Angeles</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 25%"></span></div>
+                                            <div class="sl-cap-row"><span>New York - Los Angeles</span><strong>100
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 25%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Los Angeles - Miami MI3</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 25%"></span></div>
+                                            <div class="sl-cap-row"><span>Los Angeles - Miami MI3</span><strong>100
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 25%"></span></div>
                                         </li>
                                     </ul>
                                 </article>
 
                                 <article class="sl-card">
                                     <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9" aria-hidden="true"></span>
+                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9"
+                                            aria-hidden="true"></span>
                                         <h4 class="sl-card-title">Brazil — {{ 'BACKHAUL_CAPACITIES' | translate }}</h4>
                                     </div>
                                     <ul class="sl-cap-list">
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Cuiabá - Goiânia</span><strong>400 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 100%"></span></div>
+                                            <div class="sl-cap-row"><span>Cuiabá - Goiânia</span><strong>400
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 100%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Brasília - São Paulo</span><strong>200 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 50%"></span></div>
+                                            <div class="sl-cap-row"><span>Brasília - São Paulo</span><strong>200
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 50%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>São Paulo - Rio de Janeiro</span><strong>200 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 50%"></span></div>
+                                            <div class="sl-cap-row"><span>São Paulo - Rio de Janeiro</span><strong>200
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 50%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Cuiabá - Brasília</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 25%"></span></div>
+                                            <div class="sl-cap-row"><span>Cuiabá - Brasília</span><strong>100
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 25%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Cuiabá - São Paulo</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 25%"></span></div>
+                                            <div class="sl-cap-row"><span>Cuiabá - São Paulo</span><strong>100
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 25%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Goiânia - São Paulo</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 25%"></span></div>
+                                            <div class="sl-cap-row"><span>Goiânia - São Paulo</span><strong>100
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 25%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Goiânia - Brasília</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 25%"></span></div>
+                                            <div class="sl-cap-row"><span>Goiânia - Brasília</span><strong>100
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 25%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>São Paulo - Belo Horizonte</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 25%"></span></div>
+                                            <div class="sl-cap-row"><span>São Paulo - Belo Horizonte</span><strong>100
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 25%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Belo Horizonte - Rio de Janeiro</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 25%"></span></div>
+                                            <div class="sl-cap-row"><span>Belo Horizonte - Rio de
+                                                    Janeiro</span><strong>100 Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 25%"></span></div>
                                         </li>
                                     </ul>
                                 </article>
@@ -284,7 +317,8 @@
                             <div class="sl-bento-col">
                                 <article class="sl-card">
                                     <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: server; ratio: 0.9" aria-hidden="true"></span>
+                                        <span class="sl-icon" uk-icon="icon: server; ratio: 0.9"
+                                            aria-hidden="true"></span>
                                         <h4 class="sl-card-title">{{ 'DATA_CENTERS' | translate }}</h4>
                                     </div>
                                     <ul class="sl-loc-list">
@@ -307,21 +341,28 @@
                             <div class="sl-bento-col">
                                 <article class="sl-card">
                                     <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9" aria-hidden="true"></span>
+                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9"
+                                            aria-hidden="true"></span>
                                         <h4 class="sl-card-title">{{ 'BACKHAUL_CAPACITIES' | translate }}</h4>
                                     </div>
                                     <ul class="sl-cap-list">
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>London - Lisbon</span><strong>200 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 100%"></span></div>
+                                            <div class="sl-cap-row"><span>London - Lisbon</span><strong>200
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 100%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>London - Marseille</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 50%"></span></div>
+                                            <div class="sl-cap-row"><span>London - Marseille</span><strong>100
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 50%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Lisbon - Marseille</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 50%"></span></div>
+                                            <div class="sl-cap-row"><span>Lisbon - Marseille</span><strong>100
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 50%"></span></div>
                                         </li>
                                     </ul>
                                 </article>
@@ -335,7 +376,8 @@
                             <div class="sl-bento-col">
                                 <article class="sl-card">
                                     <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: server; ratio: 0.9" aria-hidden="true"></span>
+                                        <span class="sl-icon" uk-icon="icon: server; ratio: 0.9"
+                                            aria-hidden="true"></span>
                                         <h4 class="sl-card-title">{{ 'DATA_CENTERS' | translate }}</h4>
                                     </div>
                                     <ul class="sl-loc-list">
@@ -370,58 +412,81 @@
                             <div class="sl-bento-col">
                                 <article class="sl-card">
                                     <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9" aria-hidden="true"></span>
+                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9"
+                                            aria-hidden="true"></span>
                                         <h4 class="sl-card-title">Lagos — {{ 'BACKHAUL_CAPACITIES' | translate }}</h4>
                                     </div>
                                     <ul class="sl-cap-list">
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Rack Center - Medallion</span><strong>400 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 100%"></span></div>
+                                            <div class="sl-cap-row"><span>Rack Center - Medallion</span><strong>400
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 100%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Rack Center - 21st Century</span><strong>400 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 100%"></span></div>
+                                            <div class="sl-cap-row"><span>Rack Center - 21st Century</span><strong>400
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 100%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>21st Century - Equinix LG2</span><strong>400 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 100%"></span></div>
+                                            <div class="sl-cap-row"><span>21st Century - Equinix LG2</span><strong>400
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 100%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Medallion - WACS CLS</span><strong>400 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 100%"></span></div>
+                                            <div class="sl-cap-row"><span>Medallion - WACS CLS</span><strong>400
+                                                    Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 100%"></span></div>
                                         </li>
                                     </ul>
                                 </article>
 
                                 <article class="sl-card">
                                     <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9" aria-hidden="true"></span>
-                                        <h4 class="sl-card-title">South Africa — {{ 'BACKHAUL_CAPACITIES' | translate }}</h4>
+                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9"
+                                            aria-hidden="true"></span>
+                                        <h4 class="sl-card-title">South Africa — {{ 'BACKHAUL_CAPACITIES' | translate }}
+                                        </h4>
                                     </div>
                                     <ul class="sl-cap-list">
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Cape Town - Johannesburg (NTT Parklands)</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 25%"></span></div>
+                                            <div class="sl-cap-row"><span>Cape Town - Johannesburg (NTT
+                                                    Parklands)</span><strong>100 Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 25%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Cape Town - Johannesburg (Teraco JB1)</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 25%"></span></div>
+                                            <div class="sl-cap-row"><span>Cape Town - Johannesburg (Teraco
+                                                    JB1)</span><strong>100 Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 25%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Johannesburg (Teraco JB1) - Durban</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 25%"></span></div>
+                                            <div class="sl-cap-row"><span>Johannesburg (Teraco JB1) -
+                                                    Durban</span><strong>100 Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 25%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Johannesburg (NTT Parklands) - Digital Park Africa</span><strong>10 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 12%"></span></div>
+                                            <div class="sl-cap-row"><span>Johannesburg (NTT Parklands) - Digital Park
+                                                    Africa</span><strong>10 Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 12%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Johannesburg (NTT Parklands) - Teraco JB1</span><strong>10 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 12%"></span></div>
+                                            <div class="sl-cap-row"><span>Johannesburg (NTT Parklands) - Teraco
+                                                    JB1</span><strong>10 Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 12%"></span></div>
                                         </li>
                                         <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Digital Park Africa - Teraco JB1</span><strong>10 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill" style="width: 12%"></span></div>
+                                            <div class="sl-cap-row"><span>Digital Park Africa - Teraco
+                                                    JB1</span><strong>10 Gbps</strong></div>
+                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
+                                                    style="width: 12%"></span></div>
                                         </li>
                                     </ul>
                                 </article>
@@ -443,7 +508,8 @@
                         <span>{{ 'MONET' | translate }}</span>
                     </div>
                     <h3 class="sl-modal-title">{{ 'MONET' | translate }}</h3>
-                    <p class="sl-modal-sub">{{ 'FIBER_CONFIGURATION' | translate }} &amp; {{ 'TECHNOLOGIES' | translate }}</p>
+                    <p class="sl-modal-sub">{{ 'FIBER_CONFIGURATION' | translate }} &amp; {{ 'TECHNOLOGIES' | translate
+                        }}</p>
                 </div>
                 <button class="uk-modal-close-default sl-close" type="button" uk-close aria-label="Close"></button>
             </header>
@@ -484,7 +550,8 @@
                         <span>{{ 'SACS' | translate }}</span>
                     </div>
                     <h3 class="sl-modal-title">{{ 'SACS' | translate }}</h3>
-                    <p class="sl-modal-sub">{{ 'FIBER_CONFIGURATION' | translate }} &amp; {{ 'TECHNOLOGIES' | translate }}</p>
+                    <p class="sl-modal-sub">{{ 'FIBER_CONFIGURATION' | translate }} &amp; {{ 'TECHNOLOGIES' | translate
+                        }}</p>
                 </div>
                 <button class="uk-modal-close-default sl-close" type="button" uk-close aria-label="Close"></button>
             </header>
@@ -525,7 +592,8 @@
                         <span>{{ 'WACS' | translate }}</span>
                     </div>
                     <h3 class="sl-modal-title">{{ 'WACS' | translate }}</h3>
-                    <p class="sl-modal-sub">{{ 'FIBER_CONFIGURATION' | translate }} &amp; {{ 'TECHNOLOGIES' | translate }}</p>
+                    <p class="sl-modal-sub">{{ 'FIBER_CONFIGURATION' | translate }} &amp; {{ 'TECHNOLOGIES' | translate
+                        }}</p>
                 </div>
                 <button class="uk-modal-close-default sl-close" type="button" uk-close aria-label="Close"></button>
             </header>

@@ -1,504 +1,232 @@
-<div>
-  <div class="tech-bg-single">
-    <div class=" uk-container">
+<!-- Featured Services Band -->
+<section class="tech-bg-single">
+  <!-- Animated Fiber-Optic Vector Pattern Lines -->
+  <svg class="tech-vector-bg" viewBox="0 0 1440 460" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="ac-line-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#7cd8ff" stop-opacity="0" />
+        <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.95" />
+        <stop offset="100%" stop-color="#28C1FD" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="ac-line-soft" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#28C1FD" stop-opacity="0.05" />
+        <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#28C1FD" stop-opacity="0.05" />
+      </linearGradient>
+    </defs>
 
+    <!-- Subtle base vector tracks -->
+    <g fill="none" stroke="url(#ac-line-soft)" stroke-width="1.2">
+      <path d="M -40 90 C 260 20, 480 210, 780 120 S 1220 40, 1480 130" />
+      <path d="M -40 230 C 220 310, 520 140, 820 240 S 1200 320, 1480 210" />
+      <path d="M -40 370 C 300 280, 560 420, 900 330 S 1260 250, 1480 350" />
+      <path d="M 160 -20 L 340 480" opacity="0.45" />
+      <path d="M 740 -20 L 620 480" opacity="0.35" />
+      <path d="M 1220 -20 L 1060 480" opacity="0.45" />
+    </g>
 
+    <!-- Animated light-pulse fiber streams -->
+    <g fill="none" stroke="url(#ac-line-glow)" stroke-linecap="round">
+      <path class="vec-pulse vec-p1" stroke-width="2.2"
+        d="M -40 90 C 260 20, 480 210, 780 120 S 1220 40, 1480 130" />
+      <path class="vec-pulse vec-p2" stroke-width="2.4"
+        d="M -40 230 C 220 310, 520 140, 820 240 S 1200 320, 1480 210" />
+      <path class="vec-pulse vec-p3" stroke-width="2"
+        d="M -40 370 C 300 280, 560 420, 900 330 S 1260 250, 1480 350" />
+      <path class="vec-pulse vec-p4" stroke-width="1.6" d="M 160 -20 L 340 480" />
+      <path class="vec-pulse vec-p5" stroke-width="1.6" d="M 1220 -20 L 1060 480" />
+    </g>
 
-      <div class="uk-child-width-expand@s uk-text-left uk-margin-large-top uk-margin-large-bottom" uk-grid>
+    <!-- Glowing network nodes -->
+    <g fill="#bae6fd">
+      <circle class="vec-node" cx="204" cy="100" r="3.2" />
+      <circle class="vec-node n2" cx="708" cy="142" r="3.5" />
+      <circle class="vec-node n3" cx="680" cy="212" r="3" />
+      <circle class="vec-node n4" cx="1138" cy="252" r="3.5" />
+      <circle class="vec-node n5" cx="298" cy="348" r="3" />
+    </g>
+  </svg>
 
-        <!-- MRec Principal -->
-
-        <div class="uk-width-1-1">
-          <div class="uk-card">
-
-            <div>
-              <div class="rounded-img uk-visible-toggle uk-light" tabindex="-1"
-                uk-slideshow="animation: push; autoplay: true; autoplay-interval: 3000; min-height: 280; max-height: 350">
-
-                <div class="fundo-slider rounded-img uk-margin-small-top uk-slideshow-items">
-
-                  <div>
-                    <div class="uk-position-cover" uk-slideshow-parallax="scale: 1.2,1.2,1">
-                      <img class="rounded-img" src="img/shieldsbg.png" alt="Shields2Africa" uk-cover>
-                    </div>
-                    <div class="uk-position-cover slide-overlay"
-                      uk-slideshow-parallax="opacity: 0,0,0.2; backgroundColor: #000,#000">
-                    </div>
-                    <div class="slide-content uk-position-center-left uk-text-left">
-                      <img class="featured-service-logo" src="img/shields2africa_logo.png" alt="Shields2Africa">
-
-                      <div class="uk-margin-small-top" uk-slideshow-parallax="scale: 1,1,0.8">
-                        <div class="slide-headline-wrapper">
-                          <h2 class="ad-headline" uk-slideshow-parallax="x: 100,0,0">
-                            <b>{{ "sec_title" | translate }}</b>
-                          </h2>
-                        </div>
-
-                        <div class="uk-margin-small-top">
-                          <a target="_blank" routerLink="/product/shields2africa" class="uk-text-decoration-none">
-                            <button class="cta-button">
-                              {{ 'saiba.mais' | translate }}
-                            </button>
-                          </a>
-                        </div>
-
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <div class="uk-position-cover" uk-slideshow-parallax="scale: 1.2,1.2,1">
-                      <img class="rounded-img" src="img/gpus.png" alt="Go4AI" uk-cover>
-                    </div>
-                    <div class="uk-position-cover slide-overlay"
-                      uk-slideshow-parallax="opacity: 0,0,0.2; backgroundColor: #000,#000">
-                    </div>
-                    <div class="slide-content uk-position-center-left uk-text-left">
-                      <img class="featured-service-logo" src="img/go4aibrand-branco-assinatura.png" alt="Go4AI">
-
-                      <div class="uk-margin-small-top" uk-slideshow-parallax="scale: 1,1,0.8">
-                        <div class="slide-headline-wrapper">
-                          <h2 class="ad-headline" uk-slideshow-parallax="x: 100,0,0">
-                            <b>{{ "ai.infra" | translate }}</b>
-                          </h2>
-                        </div>
-
-                        <div class="uk-margin-small-top">
-                          <a target="_blank" href="https://go4ai.io" class="uk-text-decoration-none">
-                            <button class="cta-button">
-                              {{ 'saiba.mais' | translate }}
-                            </button>
-                          </a>
-                        </div>
-
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <div class="uk-position-cover" uk-slideshow-parallax="scale: 1.2,1.2,1">
-                      <img class="rounded-img" src="img/cloud-soberana.png" alt="Clouds2Africa" uk-cover>
-                    </div>
-                    <div class="uk-position-cover slide-overlay"
-                      uk-slideshow-parallax="opacity: 0,0,0.2; backgroundColor: #000,#000">
-                    </div>
-                    <div class="slide-content uk-position-center-left uk-text-left">
-                      <img class="featured-service-logo" src="img/clouds-banner.png" alt="Clouds2Africa">
-
-                      <div class="uk-margin-small-top" uk-slideshow-parallax="scale: 1,1,0.8">
-                        <div class="slide-headline-wrapper">
-                          <h2 class="ad-headline" uk-slideshow-parallax="x: 100,0,0">
-                            <b>{{ 'infra2.title' | translate }}</b>
-                          </h2>
-                        </div>
-
-                        <div class="uk-margin-small-top">
-                          <a target="_blank" href="https://clouds2africa.com" class="uk-text-decoration-none">
-                            <button class="cta-button">
-                              {{ 'saiba.mais' | translate }}
-                            </button>
-                          </a>
-                        </div>
-
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-
-                <a class="uk-position-center-left uk-position-small slideshow-nav-arrow" href uk-slidenav-previous
-                  uk-slideshow-item="previous"></a>
-                <a class="uk-position-center-right uk-position-small slideshow-nav-arrow" href uk-slidenav-next
-                  uk-slideshow-item="next"></a>
-
-                <ul class="uk-slideshow-nav uk-dotnav uk-flex-center uk-margin"></ul>
-
-              </div>
+  <div class="uk-container featured-section">
+    <div class="featured-cards-grid">
+      @for (service of featuredServices; track service.id) {
+        <article class="featured-card">
+          <img class="featured-card-bg" [src]="service.bgImage" [alt]="service.alt" loading="eager">
+          <div class="featured-card-scrim" aria-hidden="true"></div>
+          <div class="featured-card-body">
+            <div class="featured-card-top">
+              <img class="featured-service-logo" [src]="service.logo" [alt]="service.alt">
             </div>
-
+            <div class="featured-card-bottom">
+              <h2 class="featured-card-title">{{ service.titleKey | translate }}</h2>
+              <p class="featured-card-desc">{{ service.descKey | translate }}</p>
+              @if (service.routerLink) {
+                <a class="featured-card-cta" [routerLink]="service.routerLink"
+                  [attr.target]="service.openInNewTab ? '_blank' : null"
+                  [attr.rel]="service.openInNewTab ? 'noopener noreferrer' : null">
+                  <span>{{ service.ctaKey | translate }}</span>
+                  <span class="featured-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.85" aria-hidden="true"></span>
+                </a>
+              } @else if (service.href) {
+                <a class="featured-card-cta" [href]="service.href" target="_blank" rel="noopener noreferrer">
+                  <span>{{ service.ctaKey | translate }}</span>
+                  <span class="featured-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.85" aria-hidden="true"></span>
+                </a>
+              }
+            </div>
           </div>
-        </div>
-
-      </div>
-
-
-      <div>
-
-
-
-      </div>
-
-
+        </article>
+      }
     </div>
-
   </div>
-
-
-  <div class=" uk-margin-large-bottom  uk-margin-medium-top uk-text-center ">
-    <div class="uk-container  ">
-
-
-
-      <div class=" uk-text-center ">
-
-
-        <!-- 1. The Styled Tab Navigation Controls -->
-        <div class="tab-nav-wrapper uk-margin-medium-top">
-          <ul class="custom-tech-tabs uk-flex-center"
-            uk-switcher="connect: #slider-switcher; animation: uk-animation-slide-left-medium, uk-animation-slide-right-medium">
-            <li><a href="#">{{ 'wholesale.solutions' | translate }}</a></li>
-            <li><a href="#">{{ 'corporate.solutions' | translate }}</a></li>
-            <li><a href="#">{{ 'ict.solutions' | translate }}</a></li>
-          </ul>
-        </div>
-
-        <!-- 2. The Switcher Content Containers -->
-        <ul id="slider-switcher" class="uk-switcher uk-margin">
-
-          <!-- TAB 1: Contains your original slider -->
-          <li>
-            <div class="uk-text-center">
-              <div
-                class="slider-container uk-position-relative uk-margin-medium-top uk-margin-medium-bottom uk-visible-toggle uk-light"
-                tabindex="-1" uk-slider="autoplay: true; autoplay-interval: 3000; pause-on-hover: false">
-
-                <div class="uk-slider-items uk-child-width-1-1@s uk-child-width-1-4@m uk-grid uk-margin-large-bottom">
-
-                  <!-- Item 1 -->
-                  <div>
-                    <div
-                      class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                      data-src="img/banner-iptransit-fix-2.jpg" uk-img>
-                      <div class="uk-padding gradiente-nome-equipa uk-border-rounded uk-text-left">
-
-                        <p class="service-title uk-margin-small-bottom">
-                          {{"ipt" | translate }}
-                        </p>
-                        <p class="service-desc  "> {{'ipt.desc' | translate}} </p>
-                        <a target="_blank" routerLink="/product/ip_transit">
-                          <p class=" service-badge uk-margin-small-top uk-margin-small-bottom ">
-                            {{'saber.mais' | translate}} <span class="uk-margin-small-right"
-                              uk-icon="arrow-right"></span>
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Item 2 -->
-                  <div>
-                    <div
-                      class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                      data-src="img/iptransit.png" uk-img>
-                      <div class="uk-padding gradiente-nome-equipa uk-border-rounded uk-text-left">
-
-                        <p class="service-title uk-margin-small-bottom">
-                          {{"iplc" | translate }}
-                        </p>
-                        <p class="service-desc"> {{'iplc.desc' | translate}} </p>
-
-                        <a routerLink="/product/international_private_leased_circuit">
-                          <p class=" service-badge uk-margin-small-top uk-margin-small-bottom ">
-                            {{'saber.mais' | translate}} <span class="uk-margin-small-right"
-                              uk-icon="arrow-right"></span>
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Item 3 -->
-                  <div>
-                    <div
-                      class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                      data-src="img/peering.jpg" uk-img>
-                      <div class="uk-padding gradiente-nome-equipa uk-border-rounded uk-text-left">
-
-                        <p class="service-title uk-margin-small-bottom">
-                          {{"remote.peering" | translate }}
-                        </p>
-                        <p class="service-desc"> {{'remote-peering.desc' | translate}} </p>
-
-                        <a  routerLink="/product/remote_peering">
-                          <p class=" service-badge uk-margin-small-top uk-margin-small-bottom ">
-                            {{'saber.mais' | translate}} <span class="uk-margin-small-right"
-                              uk-icon="arrow-right"></span>
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Item 4 -->
-                  <div>
-                    <div
-                      class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                      data-src="img/datacenter.jpeg" uk-img>
-                      <div class="uk-padding gradiente-nome-equipa uk-border-rounded uk-text-left">
-
-                        <p class="service-title uk-margin-small-bottom">
-                          {{"gdi" | translate }}
-                        </p>
-                        <p class="service-desc"> {{'gdi.desc' | translate}} </p>
-
-                        <a routerLink="/product/global_data_center_interconnection_gdi">
-                          <p class=" service-badge uk-margin-small-top uk-margin-small-bottom ">
-                            {{'saber.mais' | translate}} <span class="uk-margin-small-right"
-                              uk-icon="arrow-right"></span>
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-
-                <!-- Navigation Arrows -->
-                <a class="uk-position-center-left-out uk-position-small slider-nav-arrow" href uk-slidenav-previous
-                  uk-slider-item="previous"></a>
-                <a class="uk-position-center-right-out uk-position-small slider-nav-arrow" href uk-slidenav-next
-                  uk-slider-item="next"></a>
-
-              </div>
-            </div>
-          </li>
-
-          <!-- TAB 2: Left completely empty -->
-
-          <li>
-            <div class="uk-text-center">
-              <div
-                class="slider-container uk-position-relative uk-margin-medium-top uk-margin-medium-bottom uk-visible-toggle uk-light"
-                tabindex="-1" uk-slider="autoplay: true; autoplay-interval: 3000; pause-on-hover: false">
-
-                <div class="uk-slider-items uk-child-width-1-1@s uk-child-width-1-4@m uk-grid uk-margin-large-bottom">
-
-                  <!-- Item 1 -->
-                  <div>
-                    <div
-                      class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                      data-src="img/dia.jpg" uk-img>
-                      <div class="uk-padding gradiente-nome-equipa uk-border-rounded uk-text-left">
-
-                        <p class="service-title uk-margin-small-bottom">
-                          {{"dia" | translate }}
-                        </p>
-                        <p class="service-desc  "> {{'dia.desc' | translate}} </p>
-                        <a  routerLink="/product/direct_internet_access_dia">
-                          <p class=" service-badge uk-margin-small-top uk-margin-small-bottom ">
-                            {{'saber.mais' | translate}} <span class="uk-margin-small-right"
-                              uk-icon="arrow-right"></span>
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Item 2 -->
-                  <div>
-                    <div
-                      class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                      data-src="img/virtualizacao.jpeg" uk-img>
-                      <div class="uk-padding gradiente-nome-equipa uk-border-rounded uk-text-left">
-
-                        <p class="service-title uk-margin-small-bottom">
-                          {{"mpls" | translate }}
-                        </p>
-                        <p class="service-desc"> {{'mpls.desc' | translate}} </p>
-
-                        <a target="_blank" href="https://angolacables.rds.land/conectividade_ac">
-                          <p class=" service-badge uk-margin-small-top uk-margin-small-bottom ">
-                            {{'saber.mais' | translate}} <span class="uk-margin-small-right"
-                              uk-icon="arrow-right"></span>
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Item 3 -->
-                  <div>
-                    <div
-                      class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                      data-src="img/banner-cloud-2.jpg" uk-img>
-                      <div class="uk-padding gradiente-nome-equipa uk-border-rounded uk-text-left">
-
-                        <p class="service-title uk-margin-small-bottom">
-                          {{"acloud" | translate }}
-                        </p>
-
-                        <p class="service-desc"> {{'acloud.desc' | translate}} </p>
-
-                        <a routerLink="/product/acloud_connect">
-                          <p class=" service-badge uk-margin-small-top uk-margin-small-bottom ">
-                            {{'saber.mais' | translate}} <span class="uk-margin-small-right"
-                              uk-icon="arrow-right"></span>
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Item 4 -->
-                  <div>
-                    <div
-                      class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                      data-src="img/datacenter-1.png" uk-img>
-                      <div class="uk-padding gradiente-nome-equipa uk-border-rounded uk-text-left">
-
-                        <p class="service-title uk-margin-small-bottom">
-                          {{"data-center" | translate }}
-                        </p>
-                        <p class="service-desc"> {{'data-center.desc' | translate}} </p>
-
-                        <a routerLink="/datacenter">
-                          <p class=" service-badge uk-margin-small-top uk-margin-small-bottom ">
-                            {{'saber.mais' | translate}} <span class="uk-margin-small-right"
-                              uk-icon="arrow-right"></span>
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-
-                <!-- Navigation Arrows -->
-                <a class="uk-position-center-left-out uk-position-small slider-nav-arrow" href uk-slidenav-previous
-                  uk-slider-item="previous"></a>
-                <a class="uk-position-center-right-out uk-position-small slider-nav-arrow" href uk-slidenav-next
-                  uk-slider-item="next"></a>
-
-              </div>
-            </div>
-
-          </li>
-
-
-
-          <li>
-            <div class="uk-text-center">
-              <div
-                class="slider-container uk-position-relative uk-margin-medium-top uk-margin-medium-bottom uk-visible-toggle uk-light"
-                tabindex="-1" uk-slider="autoplay: true; autoplay-interval: 3000; pause-on-hover: false">
-
-                <div class="uk-slider-items uk-child-width-1-1@s uk-child-width-1-4@m  uk-grid uk-margin-large-bottom">
-
-                  <!-- Item 1 -->
-                  <div>
-                    <div
-                      class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                      data-src="img/clouds2africa-b.png" uk-img>
-                      <div class="uk-padding gradiente-nome-equipa uk-border-rounded uk-text-left">
-
-                        <p class="service-title uk-margin-small-bottom">
-                          {{"cloud" | translate }}
-                        </p>
-                        <p class="service-desc"> {{'cloud.desc' | translate}} </p>
-                        <a target="_blank" href="https://clouds2africa.com">
-                          <p class=" service-badge uk-margin-small-top uk-margin-small-bottom ">
-                            {{'saber.mais' | translate}} <span class="uk-margin-small-right"
-                              uk-icon="arrow-right"></span>
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Item 2 -->
-                  <div>
-                    <div
-                      class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                      data-src="img/host2africa-b.png" uk-img>
-                      <div class="uk-padding gradiente-nome-equipa uk-border-rounded uk-text-left">
-
-                        <p class="service-title uk-margin-small-bottom">
-                          {{"web-hosting" | translate }}
-                        </p>
-                        <p class="service-desc"> {{'web-hosting.desc' | translate}} </p>
-
-                        <a target="_blank" href="https://host2africa.com">
-                          <p class=" service-badge uk-margin-small-top uk-margin-small-bottom ">
-                            {{'saber.mais' | translate}} <span class="uk-margin-small-right"
-                              uk-icon="arrow-right"></span>
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Item 3 -->
-                  <div>
-                    <div
-                      class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                      data-src="img/servicos/kubernetes.png" uk-img>
-                      <div class="uk-padding gradiente-nome-equipa uk-border-rounded uk-text-left">
-
-                        <p class="service-title uk-margin-small-bottom">
-                          {{"kubernetes" | translate }}
-                        </p>
-                        <p class="service-desc"> {{'kubernetes.desc' | translate}} </p>
-
-                        <a target="_blank" href="https://kubernetes.clouds2africa.com/">
-                          <p class=" service-badge uk-margin-small-top uk-margin-small-bottom ">
-                            {{'saber.mais' | translate}} <span class="uk-margin-small-right"
-                              uk-icon="arrow-right"></span>
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Item 4 -->
-                  <div>
-                    <div
-                      class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                      data-src="img/go4ai.png" uk-img>
-                      <div class="uk-padding gradiente-nome-equipa uk-border-rounded uk-text-left">
-
-                        <p class="service-title uk-margin-small-bottom">
-                          {{"ai" | translate }}
-                        </p>
-                        <p class="service-desc"> {{'ai.desc' | translate}} </p>
-
-                        <a target="_blank" href="http://go4ai.io/">
-                          <p class=" service-badge uk-margin-small-top uk-margin-small-bottom ">
-                            {{'saber.mais' | translate}} <span class="uk-margin-small-right"
-                              uk-icon="arrow-right"></span>
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-
-                <!-- Navigation Arrows -->
-                <a class="uk-position-center-left-out uk-position-small slider-nav-arrow" href uk-slidenav-previous
-                  uk-slider-item="previous"></a>
-                <a class="uk-position-center-right-out uk-position-small slider-nav-arrow" href uk-slidenav-next
-                  uk-slider-item="next"></a>
-
-              </div>
-            </div>
-          </li>
-
-
-        </ul>
-        <!-- 
-        <div class="">
-          <div class="uk-container uk-margin-large-top uk-margin-large-bottom ">
-            <p class="uk-text-center uk-container angola-cables-texto "><span class="angola-cables-titulo "
-                style="color:#28C1FD ; font-size: 1.55rem;  ">Angola Cables</span> {{ 'ac.descricao' | translate
-              }}</p>
-          </div>
-        </div>
-
--->
-
+</section>
+
+<!-- Solutions Switcher — Interactive Spotlight + Side List -->
+<section class="s-cat">
+  <div class="uk-container">
+    <div class="s-tabs-wrap">
+      <div
+        class="s-tabs"
+        role="tablist"
+        [style.--n]="solutionTabs.length"
+        [style.--i]="activeTabIndex()">
+        <span class="s-glider" aria-hidden="true"></span>
+        @for (tab of solutionTabs; track tab.id) {
+          <button
+            type="button"
+            role="tab"
+            class="s-tab"
+            [class.is-active]="activeTabId() === tab.id"
+            [attr.aria-selected]="activeTabId() === tab.id"
+            [attr.aria-controls]="'panel-' + tab.id"
+            [id]="'tab-' + tab.id"
+            (click)="selectTab(tab.id)">
+            {{ tab.labelKey | translate }}
+          </button>
+        }
       </div>
     </div>
 
-  </div>
+    @let currentTab = activeTab();
+    @let spot = activeSpotlight();
+    @let current = spot.item;
+    <div
+      class="s-stage"
+      role="tabpanel"
+      [id]="'panel-' + currentTab.id"
+      [attr.aria-labelledby]="'tab-' + currentTab.id">
 
-</div>
+      <!-- Left Column: Vertical Selector Rail -->
+      <div class="s-rail">
+        @for (item of currentTab.items; track item.id; let idx = $index) {
+          <button
+            type="button"
+            class="s-row"
+            [class.is-selected]="selectedItemIndex() === idx"
+            [attr.aria-pressed]="selectedItemIndex() === idx"
+            (click)="selectItem(idx)"
+            (mouseenter)="selectItem(idx)">
+            <span class="s-num">0{{ idx + 1 }}</span>
+            <span class="s-row-text">
+              <span class="s-row-title">{{ item.titleKey | translate }}</span>
+              <span class="s-row-sub">{{ item.descKey | translate }}</span>
+            </span>
+            <svg class="s-row-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </button>
+        }
+      </div>
+
+      <!-- Right Column: Rich Product Guide Spotlight Preview -->
+      <article class="s-preview">
+        <div class="s-preview-media">
+          @for (item of currentTab.items; track item.id; let idx = $index) {
+            <img
+              class="s-preview-img"
+              [class.is-visible]="selectedItemIndex() === idx"
+              [src]="item.image"
+              [alt]="item.titleKey | translate"
+              loading="lazy">
+          }
+          <div class="s-preview-scrim" aria-hidden="true"></div>
+          <div class="s-preview-top">
+            <span class="s-preview-tag"><span class="s-dot" aria-hidden="true"></span>{{ currentTab.labelKey | translate }}</span>
+            <span class="s-preview-count">0{{ selectedItemIndex() + 1 }} / 0{{ currentTab.items.length }}</span>
+          </div>
+        </div>
+
+        <div class="s-preview-body">
+          <div class="s-preview-bottom">
+            <h3 class="s-preview-title">{{ current.titleKey | translate }}</h3>
+            <p class="s-preview-desc">
+              {{ spot.description || (spot.descriptionKey | translate) }}
+            </p>
+
+            @if (spot.metrics.length > 0) {
+              <div class="s-metrics">
+                @for (metric of spot.metrics; track $index) {
+                  <div class="s-metric">
+                    <span class="s-metric-val">{{ metric.value }}</span>
+                    <span class="s-metric-lbl">{{ metric.title }}</span>
+                  </div>
+                }
+              </div>
+            }
+
+            @if (spot.features.length > 0) {
+              <ul class="s-feats">
+                @for (feat of spot.features; track $index) {
+                  <li class="s-feat">
+                    <span class="s-feat-check" aria-hidden="true">✓</span>
+                    <span>{{ feat }}</span>
+                  </li>
+                }
+              </ul>
+            }
+
+            <div class="s-actions">
+              @if (current.routerLink) {
+                <a class="featured-card-cta s-preview-cta"
+                  [routerLink]="current.routerLink"
+                  [attr.target]="current.openInNewTab ? '_blank' : null"
+                  [attr.rel]="current.openInNewTab ? 'noopener noreferrer' : null">
+                  <span>{{ 'saber.mais' | translate }}</span>
+                  <svg class="s-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              } @else if (current.href) {
+                <a class="featured-card-cta s-preview-cta"
+                  [href]="current.href"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  <span>{{ 'saber.mais' | translate }}</span>
+                  <svg class="s-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              }
+
+              @if (spot.guideUrl) {
+                <a class="s-guide-btn" [href]="spot.guideUrl" target="_blank" rel="noopener noreferrer">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="12" y1="18" x2="12" y2="12" />
+                    <polyline points="9 15 12 18 15 15" />
+                  </svg>
+                  <span>{{ 'guia_produto' | translate }}</span>
+                </a>
+              }
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

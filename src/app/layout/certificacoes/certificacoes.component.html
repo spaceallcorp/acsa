@@ -1,27 +1,67 @@
-<div class="uk-margin-medium-bottom uk-margin-large-top">
-  <p style="font-weight: 900; font-size:35px; color: rgba(0, 0, 38, 1) " class="uk-text-center texto-div">
-    {{ 'nossas_certificacoes' | translate }}
-  </p>
-</div>
+<section class="ct-section">
+  <div class="uk-container">
+    <div class="ct-vault">
+      <!-- Vault Header -->
+      <header class="ct-head">
+        <div class="ct-head-copy">
+          <span class="ct-badge">
+            <span class="ct-dot" aria-hidden="true"></span>
+            <span>{{ 'trust-center' | translate }}</span>
+          </span>
+          <h2 class="ct-title">{{ 'caracteristicas' | translate }}</h2>
+        </div>
 
-<div class="fundo-selos uk-container">
-  <div class="uk-flex uk-flex-center uk-flex-wrap">
-        <a routerLink="/trust-center"> <img style="height: 150px; display: block;" src="img/iso/iso20000.png" alt="" /> </a>
+        <a routerLink="/trust-center" class="ct-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span>{{ 'trust-center' | translate }}</span>
+          <svg class="ct-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+      </header>
 
-    <a routerLink="/trust-center"> <img style="height: 150px; display: block;" src="img/iso/iso27701.png" alt="" /> </a>
-    <a routerLink="/trust-center"> <img style="height: 150px; display: block;" src="img/iso/iso27018.png" alt="" /> </a>
-    <a routerLink="/trust-center"> <img style="height: 150px; display: block;" src="img/iso/iso27001.png" alt="" />
-    </a>
-        <a routerLink="/trust-center"> <img style="height: 150px; display: block;" src="img/iso/iso37001.png" alt="" /> </a>
+      <!-- Upper Tier: CAIDA ASRank Global Interconnection Rankings -->
+      <div class="ct-rank-grid">
+        @for (rank of rankings; track rank.id) {
+          <a class="ct-rank-card" [href]="rank.href" target="_blank" rel="noopener noreferrer">
+            <div class="ct-rank-media">
+              <img class="ct-rank-img" [src]="rank.image" [alt]="rank.labelKey | translate" loading="lazy" />
+            </div>
+            <div class="ct-rank-copy">
+              <h3 class="ct-rank-title">{{ rank.labelKey | translate }}</h3>
+              <span class="ct-rank-meta">
+                <span>CAIDA ASRank</span>
+                <svg class="ct-arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </span>
+            </div>
+          </a>
+        }
+      </div>
 
-    <a routerLink="/trust-center"> <img style="height: 150px; display: block;" src="img/iso/iso9001.png" alt="" /> </a>
+      <!-- Lower Tier: ISO Compliance Medallions -->
+      <div class="ct-subhead">
+        <h3 class="ct-subtitle">{{ 'nossas_certificacoes' | translate }}</h3>
+        <span class="ct-count">{{ certifications.length }} ISO</span>
+      </div>
+
+      <div class="ct-grid">
+        @for (cert of certifications; track cert.code) {
+          <a routerLink="/trust-center" class="ct-card" [attr.aria-label]="cert.alt">
+            <div class="ct-seal-pad">
+              <img class="ct-seal-img" [src]="cert.image" [alt]="cert.alt" width="200" height="200" loading="lazy" />
+            </div>
+            <span class="ct-code">{{ cert.code }}</span>
+          </a>
+        }
+      </div>
+    </div>
   </div>
-</div>
-
-<div class="uk-text-center uk-margin-small-top">
-  <a routerLink="/trust-center" class="uk-button botao-azul  uk-button-large "
-   >
-    {{ 'trust-center' | translate }}
-  </a>
-
-</div>
+</section>

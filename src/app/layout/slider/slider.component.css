@@ -18,6 +18,16 @@
   display: block;
 }
 
+.sl-slideshow {
+  background-color: #02071a;
+  isolation: isolate;
+}
+
+.sl-slideshow .uk-slideshow-items {
+  background-color: #02071a;
+  contain: layout paint;
+}
+
 /* Dark-Blue Vignette Overlay on Maps */
 .map-vignette {
   position: absolute;

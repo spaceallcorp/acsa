@@ -1,433 +1,438 @@
-.fundo-div {
-    background-color: rgba(2, 0, 38) !important;
-
+/* Angola Cables — Dark Cinema About & Ambient Video Section */
+:host,
+.ac-video-dialog {
+  --navy: #02081a;
+  --obsidian: #050d26;
+  --cyan: #28C1FD;
+  --cyan-deep: #0ea5e9;
+  --ink: #f8fafc;
+  --soft: rgba(226, 232, 240, 0.84);
+  --ease: 0.24s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.texto-div {
-    color: white;
-
-
+:host {
+  display: block;
 }
 
-.fundo-forma {
-    background: linear-gradient(180deg, rgba(1, 95, 132, 0.2) 0%, rgba(0, 132, 184, 0.2) 100%);
-
-    margin: 0px;
-    border-radius: 10px;
-    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, -100% 900%);
-
+.ac-about-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #020718 0%, #040d28 52%, #020614 100%);
+  border-top: 1px solid rgba(40, 193, 253, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.uk-button-secondary {
-    border-color: black;
-    border-width: 2px;
+/* Ambient 5%-Brightness Playing Background Video */
+.ac-bg-media,
+.ac-bg-video,
+.ac-bg-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ac-bg-media {
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ac-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(1.5) contrast(1.15);
+  transform: scale(1.03);
+}
+
+.ac-bg-vignette {
+  background:
+    radial-gradient(62% 72% at 22% 18%, rgba(40, 193, 253, 0.14), transparent 68%),
+    radial-gradient(54% 64% at 84% 78%, rgba(14, 165, 233, 0.1), transparent 70%),
+    linear-gradient(180deg, rgba(2, 7, 24, 0.72) 0%, rgba(2, 7, 24, 0.42) 48%, rgba(2, 6, 20, 0.84) 100%);
+}
+
+.ac-lead-brand {
+  color: var(--cyan);
+  font-weight: 800;
+}
+
+/* Main 2-Column Executive Layout */
+.ac-about-body {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+.ac-about-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(32px, 4.4vw, 60px);
+  align-items: center;
+}
+
+.ac-about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ac-presence-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-left: 20px;
+  border-left: 4px solid var(--cyan);
+}
+
+.ac-presence-icon {
+  width: 48px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 0 14px rgba(40, 193, 253, 0.45));
+}
+
+.ac-presence-title {
+  margin: 0 !important;
+  color: #ffffff;
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+}
+
+.ac-presence-desc {
+  margin: 0 !important;
+  color: #fff;
+  font-size: clamp(0.98rem, 1.15vw, 1.07rem);
+  line-height: 1.78;
+}
+
+/* Distinct Navigation Actions */
+.ac-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.ac-btn {
+  min-height: 46px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  transition: transform var(--ease), box-shadow var(--ease), background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.ac-btn-primary {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-deep) 100%);
+  color: #02122b !important;
+  box-shadow: 0 8px 24px rgba(40, 193, 253, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.ac-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(40, 193, 253, 0.54);
+}
+
+.ac-btn-arrow {
+  display: inline-flex;
+  transition: transform var(--ease);
+}
+
+.ac-btn-primary:hover .ac-btn-arrow {
+  transform: translateX(3px);
+}
+
+.ac-btn-outline {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ink) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.ac-btn-outline:hover {
+  background: rgba(40, 193, 253, 0.16);
+  border-color: var(--cyan);
+  box-shadow: 0 0 22px rgba(40, 193, 253, 0.26);
+  transform: translateY(-2px);
+}
+
+/* Single Video Spotlight Trigger */
+.ac-video-col {
+  display: flex;
+  justify-content: center;
+}
+
+.ac-video-card {
+  position: relative;
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  display: block;
+  background: var(--obsidian);
+  border: 1px solid rgba(40, 193, 253, 0.36);
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 16, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  text-decoration: none !important;
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+.ac-video-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 24px auto;
+  height: 2px;
+  z-index: 3;
+  background: linear-gradient(90deg, transparent, var(--cyan), #6366f1, transparent);
+  opacity: 0.7;
+  transition: opacity var(--ease);
+}
+
+.ac-video-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+  box-shadow: 0 32px 68px -14px rgba(0, 0, 16, 0.9), 0 0 34px rgba(40, 193, 253, 0.28);
+}
+
+.ac-video-card:hover::before {
+  opacity: 1;
+}
+
+.ac-video-thumb {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  filter: contrast(1.08) saturate(1.1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ac-video-card:hover .ac-video-thumb {
+  transform: scale(1.04);
+}
+
+.ac-video-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 45%, rgba(3, 10, 36, 0) 40%, rgba(3, 10, 36, 0.52) 80%, rgba(2, 7, 26, 0.82) 100%),
+    linear-gradient(180deg, rgba(3, 10, 36, 0.25) 0%, rgba(3, 10, 36, 0.18) 45%, rgba(2, 7, 26, 0.84) 100%);
+}
+
+.ac-video-trigger {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: calc(100% - 36px);
+  padding: 8px 18px 8px 8px;
+  border-radius: 999px;
+  background: rgba(5, 11, 34, 0.84);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(40, 193, 253, 0.48);
+  box-shadow: 0 14px 32px rgba(2, 6, 28, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: background-color var(--ease), border-color var(--ease), transform var(--ease);
+}
+
+.ac-play-circle {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-deep) 100%);
+  color: #02122b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(40, 193, 253, 0.5);
+  transition: transform var(--ease);
+}
+
+.ac-play-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(40, 193, 253, 0.55);
+  animation: acPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes acPulse {
+  0% { transform: scale(0.95); opacity: 0.75; }
+  75% { transform: scale(1.36); opacity: 0; }
+  100% { transform: scale(1.36); opacity: 0; }
+}
+
+.ac-video-label {
+  color: #f8fafc;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.ac-video-card:hover .ac-video-trigger {
+  background: rgba(5, 11, 34, 0.94);
+  border-color: var(--cyan);
+}
+
+.ac-video-card:hover .ac-play-circle {
+  transform: scale(1.08);
+}
+
+/* Obsidian-Glass Cinema Video Modal */
+.ac-video-modal.uk-modal {
+  background: rgba(2, 6, 23, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ac-video-dialog.uk-modal-dialog {
+  position: relative;
+  width: min(920px, calc(100vw - 28px));
+  max-width: 100%;
+  padding: 0;
+  border-radius: 22px;
+  background: rgba(6, 13, 38, 0.96) !important;
+  border: 1px solid rgba(40, 193, 253, 0.3);
+  box-shadow: 0 32px 72px rgba(0, 0, 16, 0.82);
+  overflow: hidden;
+}
+
+.ac-video-dialog::before {
+  content: "";
+  position: absolute;
+  inset: 0 24px auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), #6366f1, transparent);
+}
+
+.ac-video-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ac-video-modal-title {
+  color: #f8fafc;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.ac-video-close.uk-modal-close-default {
+  position: static;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--ease);
+}
+
+.ac-video-close.uk-modal-close-default:hover {
+  background: rgba(40, 193, 253, 0.18);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.ac-video-frame {
+  padding: 14px;
+  background: #020614;
 }
 
 .promo-video {
-    border-radius: 30px;
+  width: 100%;
+  max-height: 74dvh;
+  border-radius: 14px;
+  display: block;
+  background: #000;
 }
 
-
-.bg-pattern {
-
-    background-image: url('/img/bg-pattern.jpg');
-    background-size: cover;
-    border-bottom-left-radius: 30px;
-    border-bottom-right-radius: 30px;
-    background-position: center;
-    background-repeat: no-repeat;
-    display: flex;
-    height: 100%;
-    justify-content: top;
-
-
-
-
-
-
-
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
 }
 
+/* Responsive Breakpoints */
+@media (max-width: 959px) {
+  .ac-about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
 
-.fundo-dc {
-    background-image: url('/img/conectividade_angolacables.jpeg');
-    background-position: center;
-    border-color: #fff;
-    border-width: 1px;
-    border-style: solid;
-    background-color: black;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-color: rgba(5, 0, 100, 0.788);
-    background-blend-mode: darken;
+  .ac-video-card {
+    max-width: 620px;
+  }
 }
 
-.fundo-acess {
-    background-image: url('/img/acess_angolacables.jpeg');
-    background-position: center;
-    border-color: #fff;
-    border-width: 1px;
-    border-style: solid;
-    background-color: black;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-color: rgba(5, 0, 100, 0.788);
-    background-blend-mode: darken;
-}
-
-
-.fundo-dc2 {
-    background-image: url('/img/acess_angolacables.jpeg');
-    background-position: center;
-    border-color: #fff;
-    border-width: 1px;
-    border-style: solid;
-    background-color: black;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-color: rgba(5, 0, 100, 0.788);
-    background-blend-mode: darken;
-}
-
-
-
-.fundo-dc3 {
-    background-image: url('/img/datacenter-1.png');
-    background-position: center;
-    border-color: #fff;
-    border-width: 1px;
-    border-style: solid;
-    background-color: black;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-color: rgba(5, 0, 100, 0.788);
-    background-blend-mode: darken;
-}
-
-.fundo-dc4 {
-    background-image: url('/img/seguranca.jpeg');
-    background-position: center;
-    border-color: #fff;
-    border-width: 1px;
-    border-style: solid;
-    background-color: black;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-color: rgba(5, 0, 100, 0.788);
-    background-blend-mode: darken;
-}
-
-
-
-.fundo-dc5 {
-    background-image: url('/img/cloud.jpeg');
-    background-position: center;
-    border-color: #fff;
-    border-width: 1px;
-    border-style: solid;
-    background-color: black;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-color: rgba(5, 0, 100, 0.788);
-    background-blend-mode: darken;
-}
-
-
-
-.fundo-dc6 {
-    background-image: url('/img/virtualizacao.jpeg');
-    background-position: center;
-    border-color: #fff;
-    border-width: 1px;
-    border-style: solid;
-    background-color: black;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-color: rgba(5, 0, 100, 0.788);
-    background-blend-mode: darken;
-}
-
-.fundo-dc7 {
-    background-image: url('/img/erp.png');
-    background-position: center;
-    border-color: #fff;
-    border-width: 1px;
-    border-style: solid;
-    background-color: black;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-color: rgba(5, 0, 100, 0.788);
-    background-blend-mode: darken;
-}
-
-.madcix-bg {
-    background: linear-gradient(-180deg, #00a2ff, #003796);
-    height: auto;
-    /* Background color for the navbar */
-    border-radius: 20px;
-
-}
-
-.uk-button-secondary {
-    background: linear-gradient(-190deg, #131313, #000000, #141414);
-    color: #fff;
-}
-
-.uk-button-secondary:hover {
-    background: linear-gradient(-190deg, #131313, #292929, #191919);
-
-    color: #fff;
-    transition: 800ms;
-}
-
-
-.fundo-telcables {
-    background-color: #151250;
-}
-
-/* Make buttons responsive by setting width to 100% */
-
-.border {
-    border-radius: 30px;
-}
-
-.border-2 {
-    border-radius: 30px;
-    border-color: white;
-    border-width: 2px;
-    border-style: solid;
-}
-
-
-
-
-
-
-
-
-
-.texto {
-    color: white !important;
-    font-family: "Roboto", serif !important;
-}
-
-.selos {
-    width: auto;
-    height: auto;
-}
-
-
-.fundo-connectivity {
-    background-image: url('/img/sacs.jpg');
-    background-color: black;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-color: rgba(5, 0, 100, 0.788);
-    background-blend-mode: darken;
-    padding-top: 20px;
-
-}
-
-
-.fundo-datacenter {
-    background-image: url('/img/fundo-datacenter.jpg');
-    background-color: black;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-color: rgba(5, 0, 100, 0.788);
-    background-blend-mode: darken;
-    padding-top: 20px;
-
-}
-
-.fundo-cloud {
-    background-image: url('/img/cloud.jpg');
-    background-color: black;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-color: rgba(5, 0, 100, 0.788);
-    background-blend-mode: darken;
-    padding-top: 20px;
-
-}
-
-.fundo-grid {
-    background: linear-gradient(180deg, rgb(0, 25, 49), rgb(0, 6, 27), rgb(0, 25, 49));
-
-
-}
-
-.botao {
-    border-color: black;
-    border-style: solid;
-    border-width: 2px;
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-
-}
-
-.botao:hover {
-    border-color: black;
-    border-style: solid;
-    border-width: 2px;
-    transform: scale(1.05);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-
-
-.botao-azul {
-
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-    color: #022561;
-    background-color: #28C1FD;
-    font-weight: bold;
-
-}
-
-.uk-link-text{
-    font-weight: 700;
-    font-size: 1.55rem;
-        color: #022561;
-
-}
-
-.botao-azul:hover {
-
-    transform: scale(1.05);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-
-
-h1 {
-    transition: all 0.3s ease-out;
-}
-
-
-.uk-modal-body {
-    height: 90vh;
-    overflow-y: auto;
-    width: 150vh;
-}
-
-.angola-cables-texto {
-    font-size: 1.55rem;
-    color: #000026
-}
-
-/* Style the close button */
-#modal-video .uk-modal-close-default {
-    top: 10px;
-    right: 10px;
-    background-color: #16607c;
-
-    color: white;
-    border-radius: 50%;
-    padding: 15px;
-    transition: background-color 0.3s ease;
-}
-
-/* Hover effect for the close button */
-#modal-video .uk-modal-close-default:hover {
-    background-color: rgba(0, 0, 0, 0.8);
-}
-
-/* Style the modal dialog */
-#modal-video .uk-modal-dialog {
-    max-width: 800px;
-    padding: 20px;
-    border-radius: 8px;
-}
-
-/* Style the video element */
-#modal-video .promo-video {
+@media (max-width: 640px) {
+  .ac-presence-eyebrow {
+    flex-direction: column;
+    text-align: center;
+    padding-left: 0;
+    border-left: none;
+    gap: 10px;
+  }
+
+  .ac-presence-desc {
+    text-align: center;
+  }
+
+  .ac-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ac-btn {
     width: 100%;
-    height: auto;
-    display: block;
+  }
+
+  .ac-video-trigger {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 14px 6px 6px;
+  }
+
+  .ac-play-circle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ac-video-label {
+    font-size: 0.8rem;
+  }
 }
 
-.uk-modal-dialog {
-    background: none;
-
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
-
-
-
-
-
-
-/* Responsive Media Queries */
-/* Large screens (desktops, 1200px and up) */
-@media (min-width: 1200px) {}
-
-/* Medium screens (tablets, 768px to 1199px) */
-@media (max-width: 1199px) and (min-width: 768px) {}
-
-
-/* Small screens (phones, 767px and below) */
-@media (max-width: 767px) {
-
-    .angola-cables-titulo {
-        font-size: 1.22rem !important;
-        font-weight: bold;
-    }
-
-    .angola-cables-texto {
-        margin-top: 10px !important;
-        font-size: 1.22rem;
-        color: #000026
-    }
-
-    .presenca-global {
-        color: #000026;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        text-align: center;
-        gap: 10px;
-
-        font-size: 1.2rem;
-    }
-
-    .sobre-angola-cables{
-        text-align: center !important;
-    }
-
-
-}
-
-/* Extra small screens (phones, 480px and below) */
-@media (max-width: 480px) {}
-
-/* Specific adjustments for the language dropdown */
-@media (max-width: 400px) {}
-
-/* Landscape orientation adjustments */
-@media screen and (max-width: 767px) and (orientation: landscape) {}
-
-/* High DPI screens adjustments */
-@media (-webkit-min-device-pixel-ratio: 2),
-(min-resolution: 192dpi) {}

@@ -1,56 +1,68 @@
-<div class="uk-child-width-1-6@m uk-grid-small uk-grid-match uk-padding-horizontal uk-margin-large-bottom uk-padding" uk-grid>
-    <div>
-        <div class="uk-card fundo-numeros display-numeros uk-text-center">
-            <h1 style="color: white; font-size: 3rem; font-weight: bold;" class="uk-card-title">
-              3
-            </h1>
-            <p class="uk-margin-remove" style="color: white;"> {{ 'num.cabos' | translate }}</p>
-        </div>
-    </div>
+<section class="nm-section" aria-label="Angola Cables Key Metrics">
+  <div class="uk-container">
+    <div class="nm-shell">
+      <div class="nm-grid">
+        @for (stat of stats; track stat.id; let idx = $index) {
+          <article class="nm-card">
+            <span class="nm-icon" aria-hidden="true">
+              @switch (stat.icon) {
+                @case ('cables') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12c2.5-4 5.5-4 8 0s5.5 4 8 0 2-2 4-2" />
+                    <path d="M2 17c2.5-4 5.5-4 8 0s5.5 4 8 0 2-2 4-2" opacity="0.55" />
+                    <path d="M2 7c2.5-4 5.5-4 8 0s5.5 4 8 0 2-2 4-2" opacity="0.55" />
+                  </svg>
+                }
+                @case ('ixp') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <circle cx="5" cy="6" r="2" />
+                    <circle cx="19" cy="6" r="2" />
+                    <circle cx="5" cy="18" r="2" />
+                    <circle cx="19" cy="18" r="2" />
+                    <path d="M6.7 7.4 9.8 10M17.3 7.4 14.2 10M6.7 16.6 9.8 14M17.3 16.6 14.2 14" />
+                  </svg>
+                }
+                @case ('dc') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="6" rx="2" />
+                    <rect x="3" y="14" width="18" height="6" rx="2" />
+                    <path d="M7 7h.01M7 17h.01M11 7h6M11 17h6" />
+                  </svg>
+                }
+                @case ('pops') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                }
+                @case ('peering') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.2 4.7" />
+                    <path d="M14 11a5 5 0 0 0-7.1 0L4.1 13.8a5 5 0 1 0 7.1 7.1l1.6-1.6" />
+                  </svg>
+                }
+                @case ('globe') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <ellipse cx="12" cy="12" rx="4" ry="9" />
+                    <path d="M3 12h18" />
+                  </svg>
+                }
+              }
+            </span>
 
-    <div>
-      <div class="uk-card fundo-numeros display-numeros uk-text-center">
-          <h1 style="color: white; font-size: 3.5rem;" class="uk-card-title">
-            <app-contador [startValue]="0" [targetValue]="27" [interval]="50"></app-contador>
-          </h1>
-          <p class="uk-margin-remove" style="color: white;">{{ 'num.ixp' | translate }}</p>
+            <p class="nm-value">
+              @if (stat.prefix) {
+                <span class="nm-prefix">{{ stat.prefix }}</span>
+              }
+              <span>{{ displayValues()[idx] }}</span>
+            </p>
+
+            <p class="nm-label">{{ stat.labelKey | translate }}</p>
+          </article>
+        }
       </div>
     </div>
-
-    <div>
-      <div class="uk-card fundo-numeros display-numeros uk-text-center">
-          <h1 style="color: white; font-size: 3.5rem;" class="uk-card-title">
-            <app-contador [startValue]="980" [targetValue]="1000" [interval]="50"></app-contador>
-          </h1>
-          <p class="uk-margin-remove" style="color: white;">{{ 'num.datacenters' | translate }}</p>
-      </div>
-    </div>
-
-    <div>
-      <div class="uk-card fundo-numeros display-numeros uk-text-center">
-          <h1 style="color: white; font-size: 3.5rem;" class="uk-card-title">
-            <app-contador [startValue]="0" [targetValue]="30" [interval]="50"></app-contador>
-          </h1>
-          <p class="uk-margin-remove" style="color: white;">{{ 'num.pops' | translate }}</p>
-      </div>
-    </div>
-
-    <div>
-      <div class="uk-card fundo-numeros display-numeros uk-text-center">
-          <h1 style="color: white; font-size: 3.5rem;" class="uk-card-title">
-            <app-contador [startValue]="5800" [targetValue]="6000" [interval]="1"></app-contador>
-          </h1>
-          <p class="uk-margin-remove" style="color: white;">{{ 'num.peering' | translate }}</p>
-      </div>
-    </div>
-
-  <div>
-        <div class="uk-card fundo-numeros display-numeros uk-text-center">
-            <h1 style="color: white; font-size: 3.5rem;" class="uk-card-title">
-              <app-contador [startValue]="0" [targetValue]="4" [interval]="200"></app-contador>
-            </h1>
-            <p class="uk-margin-remove" style="color: white;">{{ 'num.continentes' | translate }}</p>
-        </div>
-    </div>
-
-</div>
+  </div>
+</section>

@@ -1,25 +1,301 @@
-.fundo-selos .uk-grid > * {
-    padding-left: 0 !important; /* Remove left padding */
-    padding-right: 0 !important; /* Remove right padding */
+/* Angola Cables — Architectural Rankings & ISO Certifications Band */
+:host {
+  --cyan: #28C1FD;
+  --cyan-deep: #0ea5e9;
+  --ink: #f8fafc;
+  --soft: rgba(226, 232, 240, 0.8);
+  --line: rgba(255, 255, 255, 0.1);
+  --ease: 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
 }
 
-.fundo-selos img {
-    margin: 0 !important; /* Remove any default margin on images */
+.ct-section {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(48px, 6vw, 84px);
+  background:
+    radial-gradient(65% 55% at 50% 0%, rgba(40, 193, 253, 0.14), transparent 65%),
+    linear-gradient(180deg, #030a1e 0%, #050f2c 52%, #03081a 100%);
+  border-top: 1px solid rgba(40, 193, 253, 0.2);
+  border-bottom: 1px solid var(--line);
 }
 
-
-.botao-azul {
-
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-    color: #022561;
-    background-color: #28C1FD;
-    font-weight: bold;
-    padding: 5px 20px;
-    border-radius: 40px;
-
+.ct-vault {
+  position: relative;
 }
 
-.botao-azul:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+.ct-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: clamp(24px, 3vw, 34px);
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ct-head-copy { display: flex; flex-direction: column; gap: 10px; }
+
+.ct-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 5px 11px;
+  border-radius: 4px;
+  background: rgba(40, 193, 253, 0.12);
+  border: 1px solid rgba(40, 193, 253, 0.34);
+  color: var(--cyan);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.ct-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  flex-shrink: 0;
+  animation: ctPulse 2.2s infinite;
+}
+
+@keyframes ctPulse {
+  0% { box-shadow: 0 0 0 0 rgba(40, 193, 253, 0.65); }
+  70% { box-shadow: 0 0 0 7px rgba(40, 193, 253, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(40, 193, 253, 0); }
+}
+
+.ct-title {
+  margin: 0 !important;
+  color: var(--ink);
+  font-size: clamp(1.45rem, 2.4vw, 2.15rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.ct-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--cyan), var(--cyan-deep));
+  color: #02122b !important;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: 0 8px 22px rgba(40, 193, 253, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform var(--ease), box-shadow var(--ease), filter var(--ease);
+}
+
+.ct-cta:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 12px 28px rgba(40, 193, 253, 0.48); }
+
+.ct-arr { flex-shrink: 0; transition: transform var(--ease); }
+.ct-cta:hover .ct-arr { transform: translateX(3px); }
+.ct-rank-card:hover .ct-arr { transform: translate(2px, -2px); }
+
+/* Upper Tier: 3-Column Hairline Architectural Ranking Grid */
+.ct-rank-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ct-rank-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 20px);
+  padding: clamp(20px, 2.2vw, 26px);
+  text-decoration: none !important;
+  background: rgba(5, 13, 38, 0.92);
+  transition: background-color var(--ease), box-shadow var(--ease);
+}
+
+.ct-rank-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--cyan);
+  opacity: 0;
+  transition: opacity var(--ease);
+}
+
+.ct-rank-card:hover {
+  background: rgba(10, 26, 66, 0.96);
+}
+
+.ct-rank-card:hover::before { opacity: 1; }
+
+.ct-rank-media {
+  flex-shrink: 0;
+  width: clamp(72px, 7.2vw, 90px);
+  height: clamp(72px, 7.2vw, 90px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ct-rank-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 16, 0.55));
+  transition: transform var(--ease);
+}
+
+.ct-rank-card:hover .ct-rank-img { transform: scale(1.05); }
+
+.ct-rank-copy { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+.ct-rank-title {
+  margin: 0 !important;
+  color: var(--ink);
+  font-size: clamp(0.96rem, 1.15vw, 1.08rem);
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.ct-rank-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--cyan);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Subheader Divider */
+.ct-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: clamp(28px, 3.4vw, 38px) 0 18px;
+}
+
+.ct-subtitle {
+  margin: 0 !important;
+  color: var(--soft);
+  font-size: clamp(0.84rem, 1.05vw, 0.96rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ct-count {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--cyan);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Lower Tier: 6-Column Architectural ISO Grid */
+.ct-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ct-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: clamp(18px, 2vw, 24px) 12px;
+  text-decoration: none !important;
+  background: rgba(5, 13, 38, 0.88);
+  transition: background-color var(--ease);
+}
+
+.ct-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transition: transform var(--ease);
+}
+
+.ct-card:hover { background: rgba(10, 26, 66, 0.96); }
+.ct-card:hover::after { transform: scaleX(1); }
+
+/* Crisp circular pad for dark-ink circular ISO seals */
+.ct-seal-pad {
+  width: clamp(86px, 8.8vw, 114px);
+  height: clamp(86px, 8.8vw, 114px);
+  padding: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 16, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.ct-card:hover .ct-seal-pad {
+  transform: scale(1.05);
+  box-shadow: 0 12px 26px -6px rgba(40, 193, 253, 0.4);
+}
+
+.ct-seal-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.ct-code {
+  color: rgba(226, 232, 240, 0.88);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  transition: color var(--ease);
+}
+
+.ct-card:hover .ct-code { color: #ffffff; }
+
+.ct-rank-card:focus-visible,
+.ct-card:focus-visible,
+.ct-cta:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+
+/* Responsive Breakpoints */
+@media (max-width: 1023px) {
+  .ct-rank-grid { grid-template-columns: 1fr; }
+  .ct-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639px) {
+  .ct-head { flex-direction: column; align-items: flex-start; }
+  .ct-cta { width: 100%; justify-content: center; }
+  .ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-dot { animation: none; }
+  .ct-rank-card,
+  .ct-card,
+  .ct-seal-pad,
+  .ct-cta { transition: none; }
 }

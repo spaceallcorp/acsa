@@ -1,19 +1,28 @@
-<div class="fundo-cta uk-container uk-margin-large-top uk-margin-large-bottom uk-text-center">
-    <h1 class="cta-title">
-        {{'ad.entre' | translate }} <b>{{'ad.contacto' | translate }}</b>
-    </h1>
-    
-    <div class="margem-texto">
-        <h2 class="cta-description">
-            {{'ad.descricao' | translate }}
-        </h2>
-    </div>
+<section class="cta-section">
+  <div class="uk-container">
+    <div class="cta-banner">
+      <div class="cta-copy">
+        <span class="cta-badge">
+          <span class="cta-dot" aria-hidden="true"></span>
+          <span>{{ 'contato' | translate }}</span>
+        </span>
 
-    <div class="cta-button-container uk-margin-medium-bottom">
-        <a routerLink="/contacto" class="uk-text-decoration-none">
-            <button class="uk-button uk-button-medium uk-border-pill cta-button">
-                <span>{{ 'mais.sobre' | translate }}</span>
-            </button>
+        <h2 class="cta-title">
+          {{ 'ad.entre' | translate }} <span class="cta-accent">{{ 'ad.contacto' | translate }}</span>
+        </h2>
+
+        <p class="cta-description">{{ 'ad.descricao' | translate }}</p>
+      </div>
+
+      <div class="cta-action">
+        <a routerLink="/contacto" class="cta-btn">
+          <span>{{ 'ad.botao' | translate }}</span>
+          <svg class="cta-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
         </a>
+      </div>
     </div>
-</div>
+  </div>
+</section>

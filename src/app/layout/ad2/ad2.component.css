@@ -1,150 +1,164 @@
-.border {
-    border-radius: 30px;
+/* Angola Cables — Obsidian-Glass Contact CTA Banner */
+:host {
+  --cyan: #28C1FD;
+  --cyan-deep: #0ea5e9;
+  --ink: #f8fafc;
+  --soft: rgba(226, 232, 240, 0.84);
+  --ease: 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
 }
 
-.botao-azul {
-
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-    color: #022561;
-    background-color: #28C1FD;
+.cta-section {
+  padding-block: clamp(32px, 4.5vw, 56px);
 }
 
-
-
-.botao-azul:hover {
-
-    transform: scale(1.05);
-    cursor: pointer;
+.cta-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: clamp(32px, 4.5vw, 56px) clamp(24px, 4vw, 52px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 3.6vw, 48px);
+  background-color: #040c24;
+  background-image:
+    radial-gradient(65% 110% at 15% 0%, rgba(40, 193, 253, 0.24), transparent 64%),
+    linear-gradient(105deg, rgba(3, 10, 32, 0.94) 12%, rgba(5, 16, 46, 0.84) 55%, rgba(3, 12, 38, 0.72) 100%),
+    url('/img/fundo-cta.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border: 1px solid rgba(40, 193, 253, 0.34);
+  box-shadow: 0 26px 56px -18px rgba(2, 6, 28, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
-
-
-.fundo-cta {
-
-    background-image: url('/img/fundo-cta.png');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    border-radius: 30px;
-
+.cta-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0 32px auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), #6366f1, transparent);
 }
 
+.cta-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 640px;
+}
+
+.cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(40, 193, 253, 0.14);
+  border: 1px solid rgba(40, 193, 253, 0.36);
+  color: var(--cyan);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.cta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  flex-shrink: 0;
+  animation: ctaPulse 2.2s infinite;
+}
+
+@keyframes ctaPulse {
+  0% { box-shadow: 0 0 0 0 rgba(40, 193, 253, 0.65); }
+  70% { box-shadow: 0 0 0 7px rgba(40, 193, 253, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(40, 193, 253, 0); }
+}
 
 .cta-title {
-    color: white;
-    margin-top: 10px; /* Equivalent to uk-margin-small-top */
-    padding: 20px;    /* Equivalent to uk-padding */
+  margin: 0 !important;
+  color: var(--ink);
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+.cta-accent {
+  color: var(--cyan);
+  font-weight: 900;
 }
 
 .cta-description {
-    width: 100%;
-    color: white;
-    font-size: 1.55rem;
-    margin: 20px 0;   /* Equivalent to uk-margin */
+  margin: 0 !important;
+  color: var(--soft);
+  font-size: clamp(0.96rem, 1.25vw, 1.12rem);
+  line-height: 1.62;
 }
 
-.cta-button-container {
-    margin-top: 20px;
+.cta-action {
+  flex-shrink: 0;
 }
 
-.cta-button {
-    background-color: rgba(40, 193, 253, 1);
-    color: rgba(2, 37, 97, 1);
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--cyan), var(--cyan-deep));
+  color: #02122b !important;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  box-shadow: 0 10px 26px rgba(40, 193, 253, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  transition: transform var(--ease), box-shadow var(--ease), filter var(--ease);
 }
 
-.cta-button span {
-    margin: 5px;
+.cta-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 32px rgba(40, 193, 253, 0.54);
 }
 
-.botao-ad {
-    cursor: pointer;
+.cta-arrow {
+  flex-shrink: 0;
+  transition: transform var(--ease);
 }
 
-.uk-button {
-    padding: 8px 40px;
-    font-size: 14px;
+.cta-btn:hover .cta-arrow {
+  transform: translateX(4px);
 }
 
-
-
-.margem-texto {
-    width: 60%; ; margin: 0 auto;
+.cta-btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
 }
 
-
+/* Responsive */
 @media (max-width: 767px) {
-    .uk-visible\@m {
-        display: none !important;
-    }
+  .cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
 
-    .uk-hidden\@m {
-        display: block !important;
-    }
-
-    #offcanvas-nav .uk-offcanvas-bar {
-        width: 300px;
-
-    }
-
-    .margem-texto {
-    width: 100%; ; margin: 0 auto;
+  .cta-action,
+  .cta-btn {
+    width: 100%;
+  }
 }
 
-    .uk-navbar-container {
-        padding: 9px 0;
-        backdrop-filter: blur(40px);
-        -webkit-backdrop-filter: blur(40px);
-        height: 100px;
-        position: fixed;
-        justify-content: center;
-        width: 100vw;
-    }
-
-    #offcanvas-nav img {
-        width: 200px !important;
-        margin-bottom: 20px;
-    }
-
-    .uk-form-custom button {
-        padding: 0 8px;
-        height: 36px;
-    }
-
-    .uk-modal-dialog {
-        width: 90%;
-        margin: 0 auto;
-    }
-
-    #search-modal .uk-modal-body {
-        padding: 15px;
-    }
-
-    #offcanvas-nav .uk-nav-default>li>a {
-        font-size: 14px;
-        padding: 8px 0;
-    }
-}
-
-/* Extra small screens (phones, 480px and below) */
-@media (max-width: 480px) {
-    #offcanvas-nav .uk-offcanvas-bar {
-        width: 250px;
-    }
-
-    #offcanvas-nav img {
-        width: 180px !important;
-    }
-
-    .uk-modal-dialog {
-        padding: 10px;
-    }
-
-    #search-modal input.uk-input {
-        font-size: 14px;
-    }
-
-    .uk-button {
-        padding: 8px 12px;
-        font-size: 14px;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .cta-dot { animation: none; }
+  .cta-btn,
+  .cta-arrow { transition: none; }
 }
