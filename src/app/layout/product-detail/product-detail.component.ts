@@ -6,6 +6,7 @@ import { switchMap } from 'rxjs/operators';
 import { Title } from '@angular/platform-browser';
 
 import { ProductService } from '../../services/product.service';
+import { SeoService } from '../../services/seo.service';
 import { Produto } from '../../models/products.model';
 import { MenuComponent } from '../menu/menu.component';
 import { RodapeComponent } from '../rodape/rodape.component';
@@ -28,6 +29,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private productService = inject(ProductService);
+  private seo = inject(SeoService);
   private titleService = inject(Title);
   private translate = inject(TranslateService);
   private cdr = inject(ChangeDetectorRef);
@@ -120,12 +122,15 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
     this.translate.onLangChange.subscribe(event => {
       this.updateLanguageDisplay(event.lang);
+      this.syncProductSeo();
       this.cdr.detectChanges();
     });
 
     this.route.data.subscribe(data => {
       this.productName = data['productName'];
-      this.titleService.setTitle(`${this.productName} - Angola Cables`);
+      if (this.productName) {
+        this.titleService.setTitle(`${this.productName} - Angola Cables`);
+      }
     });
 
     this.routeSub = combineLatest([
@@ -166,6 +171,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
             )
             .slice(0, 4);
 
+          this.syncProductSeo();
           this.isLoading = false;
           this.cdr.detectChanges();
         });
@@ -183,6 +189,18 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   loadProduct(): void {
     this.reloadTrigger$.next();
+  }
+
+  private syncProductSeo(): void {
+    if (!this.product) return;
+    const displayName = this.product.name || this.productName || 'Produto';
+    this.seo.update({
+      title: `${displayName} - Angola Cables`,
+      description: this.currentDescription || undefined,
+      image: this.product.featuredImageUrl || undefined,
+      path: `/product/${this.product.id}`,
+      type: 'product',
+    });
   }
 
   ngOnDestroy(): void {

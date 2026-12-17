@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CommonModule, DatePipe, NgIf } from '@angular/common';
 
 import { BlogService } from '../../services/blog.service';
+import { SeoService } from '../../services/seo.service';
 import { TruncatePipe } from '../../pipes/truncate.pipe';
 
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -23,6 +24,7 @@ export class ArtigoComponent implements OnInit, OnDestroy {
 
   private route = inject(ActivatedRoute);
   private blogService = inject(BlogService);
+  private seo = inject(SeoService);
   private sanitizer = inject(DomSanitizer);
   private translate = inject(TranslateService); // Inserido
 
@@ -49,6 +51,15 @@ export class ArtigoComponent implements OnInit, OnDestroy {
       this.post = data;
       if (this.post?.content) {
         this.safeContent = this.sanitizer.bypassSecurityTrustHtml(this.post.content);
+      }
+      if (this.post?.title) {
+        this.seo.update({
+          title: `${this.post.title} - Angola Cables`,
+          description: this.post.excerpt || this.post.summary || this.post.content,
+          image: this.post.imageUrl || this.post.image || this.post.coverImage,
+          path: `/artigo/${postId}`,
+          type: 'article',
+        });
       }
     });
   }

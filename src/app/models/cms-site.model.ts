@@ -23,7 +23,7 @@ export const CMS_SITES: CmsSiteConfig[] = [
     name: 'Angola Cables',
     shortName: 'AO',
     regionLabel: 'Angola (HQ)',
-    domain: 'angolacables.co.ao',
+    domain: 'angolacables.com',
     logoSvg: '/img/telcables/svg/ac-teste-2.svg',
     suffix: '',
     collections: {

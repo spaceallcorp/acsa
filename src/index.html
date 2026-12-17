@@ -3,51 +3,42 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>AngolaCables | Deep Connection</title>
+  <title>Angola Cables | Conectividade, Cloud e Data Center</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon"
-    href="https://angolacables.co.ao/wp-content/uploads/2022/06/cropped-fav-32x32.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Metadados padrão (substituídos por página pelo script scripts/prerender.js e SeoService) -->
+  <meta name="description" content="A Angola Cables é um operador global de telecomunicações com cabo submarino SACS, data centers, cloud, cibersegurança e soluções de conectividade para empresas.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://angolacables.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Angola Cables">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="Angola Cables | Conectividade, Cloud e Data Center">
+  <meta property="og:description" content="Operador global de telecomunicações com cabo submarino SACS, data centers, cloud e cibersegurança.">
+  <meta property="og:url" content="https://angolacables.com/">
+  <meta property="og:image" content="https://angolacables.com/img/bg-acsa.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Angola Cables | Conectividade, Cloud e Data Center">
+  <meta name="twitter:description" content="Operador global de telecomunicações com cabo submarino SACS, data centers, cloud e cibersegurança.">
+  <meta name="twitter:image" content="https://angolacables.com/img/bg-acsa.png">
+  <meta name="keywords"
+    content="Angola Cables, AC, Angola-cables, ACables, TelCables, TelCables Brasil, TelCables Bermudas, TelCables Nigeria, Tel Cables South Africa, Tel Cables Madeira, SACS, Southern Atlantic Cable System, Angola, Telecomunicações, Angonap, Angonix, Fortaleza, Clouds2Africa, Host2Africa, Conectividade, Acesso a Internet, Data Center, IP Exchange, DIA, MPLS, SD-WAN, IPX">
 
   <!-- UIkit CSS -->
-  <link rel="stylesheet" href="/css/uikit.min.css" />
-  <script src="/js/uikit.min.js"></script>
-  <script src="/js/uikit-icons.min.js"></script>
-
-  <!-- UIkit CSS CDN-->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.17/dist/css/uikit.min.css" />
 
-
-
-  <meta name="description" content="Conexão Profunda">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="keywords"
-    content="Angola Cables, AC, Angola-cables, ACables, TelCables, TelCables Brasil, TelCables Bermudas, TelCables Nigeria, Tel Cables South Africa, Tel Cables Madeira, SACS, Souther Atlantic Cable System, Angola, Telecomunicações, Angonap, Angonix, Fortaleza, Clouds2Africa, Host2Africa, Conectividade, Acesso a Internet, Data Center, IP Exchange, DIA, MPLS, SD-WAN, IPX">
-  <link rel="icon" type="image/png" href="favicon.ico">
-
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
-  <!-- Fonte para render as bandeirs / emojis -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Sora:wght@100..800&display=swap" rel="stylesheet">
 
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
-
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-    rel="stylesheet">
-
-
-    <!-- Network Maps -->
-
-    
-<!-- Leaflet core -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<!-- leaflet.curve -->
-<script src="https://unpkg.com/@elfalem/leaflet-curve@0.9.2/leaflet.curve.min.js"></script>
-
+  <!-- Network Maps (deferred to avoid blocking first paint) -->
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="https://unpkg.com/@elfalem/leaflet-curve@0.9.2/leaflet.curve.min.js"></script>
 
   <!-- Google tag (gtag.js) with Google Consent Mode v2 -->
   <script>
@@ -69,22 +60,11 @@
     gtag('config', 'G-BYYG8XM67X');
   </script>
 
-<script src="https://www.gstatic.com/dialogflow-console/fast/messenger-cx/bootstrap.js?v=1"></script>
-
+  <script defer src="https://www.gstatic.com/dialogflow-console/fast/messenger-cx/bootstrap.js?v=1"></script>
 </head>
 
 <body>
-
-<!--- CHAT WHATSAPP  
-   <a href="https://wa.me/244927686173/?text=Ol%C3%A1%2C%20estou%20interessado%20em%20servi%C3%A7o%20vosso%2C%20h%C3%A1%20algu%C3%A9m%20dispon%C3%ADvel%20agora%20para%20me%20atender%3F" target="_blank" class="whatsapp">
-    
-    <span class="" uk-icon="icon: whatsapp; ratio: 3"></span>
-
-  </a> -->
-
-
   <app-root></app-root>
-
 
   <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.17/dist/js/uikit.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.17/dist/js/uikit-icons.min.js"></script>
