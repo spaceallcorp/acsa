@@ -1,45 +1,22 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { EventoService } from '../../services/evento.service';
-import { AsyncPipe, CommonModule, DatePipe, NgFor, NgIf } from '@angular/common';
-import { TranslatePipe,  TranslateService } from '@ngx-translate/core';
-
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { Component, inject } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { EventoService } from '../../services/evento.service';
 
 @Component({
   selector: 'app-eventos',
-  imports: [     AsyncPipe,
-    CommonModule,
-    NgIf,
-    TranslatePipe,
-
-    RouterLink
-],
+  imports: [AsyncPipe, TranslatePipe, RouterLink],
   templateUrl: './eventos.component.html',
-  styleUrl: './eventos.component.css'
+  styleUrl: './eventos.component.css',
 })
-export class EventosComponent implements OnInit {
+export class EventosComponent {
+  private readonly eventoService = inject(EventoService);
+  readonly eventos$ = this.eventoService.getEventos();
 
-
-  safeContent: SafeHtml = '';
-  private eventoService = inject(EventoService);
-  eventos$ = this.eventoService.getEventos();
-
-  constructor(
-    private translate: TranslateService,
-    private sanitizer: DomSanitizer
-  ) { }
+  constructor(private readonly translate: TranslateService) {}
 
   useLanguage(language: string): void {
     this.translate.use(language);
-  }
-
-  ngOnInit() {
-    this.eventos$.subscribe(eventos => {
-      if (eventos.length > 0) {
-        this.safeContent = this.sanitizer.bypassSecurityTrustHtml(eventos[0].content);
-      }
-    });
   }
 }
