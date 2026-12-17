@@ -177,7 +177,7 @@ jobs:
         run: |
           # ===== CONFIGURATION =====
           BUILD_DIR="dist/part/browser"
-          WEBDISK_URL="https://angolacables.co.ao:2078"
+          WEBDISK_URL="https://angolacables.com:2078"
           
           # Protected items (won't be touched)
           PROTECTED_ITEMS=(
@@ -263,6 +263,6 @@ jobs:
           done
 
           echo "🎉 Deployment completed successfully!"
-          echo "🌐 Live at: https://angolacables.co.ao"
-          echo "🗺️ Sitemap: https://angolacables.co.ao/sitemap.xml"
-          echo "🤖 Robots: https://angolacables.co.ao/robots.txt"
+          echo "🌐 Live at: https://angolacables.com"
+          echo "🗺️ Sitemap: https://angolacables.com/sitemap.xml"
+          echo "🤖 Robots: https://angolacables.com/robots.txt"
