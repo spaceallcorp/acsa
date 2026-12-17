@@ -248,6 +248,22 @@
           @if (expandedCategory() === 'marketing') {
             <div class="pref-details-content animate-fade-in">
               <p class="details-note">{{ 'cookies.tbl_marketing_note' | translate }}</p>
+              <table class="cookies-detail-table">
+                <thead>
+                  <tr>
+                    <th>Cookie</th>
+                    <th>{{ 'cookies.table_purpose' | translate }}</th>
+                    <th>{{ 'cookies.table_expiry' | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>bcookie, li_sugr, lidc</code></td>
+                    <td>LinkedIn Insight Tag (8638913) - {{ 'cookies.tbl_linkedin_purpose' | translate }}</td>
+                    <td>1 {{ 'cookies.year' | translate }}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           }
         </div>

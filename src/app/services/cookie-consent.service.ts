@@ -23,6 +23,9 @@ declare global {
   interface Window {
     dataLayer?: any[];
     gtag?: (...args: any[]) => void;
+    _linkedin_partner_id?: string;
+    _linkedin_data_partner_ids?: string[];
+    lintrk?: ((a: string, b?: unknown) => void) & { q?: unknown[] };
   }
 }
 
@@ -36,6 +39,8 @@ export class CookieConsentService {
 
   public readonly COOKIE_NAME = 'cookie-consent';
   public readonly COOKIE_EXPIRY_DAYS = 365;
+  private readonly LINKEDIN_PARTNER_ID = '8638913';
+  private readonly LINKEDIN_SCRIPT_ID = 'linkedin-insight-tag-script';
 
   public hasConsent = signal<boolean>(false);
   public showBanner = signal<boolean>(false);
@@ -187,6 +192,7 @@ export class CookieConsentService {
   /**
    * Aplica efetivamente o consentimento:
    * - Google Consent Mode v2 (analytics_storage, ad_storage, ad_user_data, ad_personalization)
+   * - LinkedIn Insight Tag (carregado apenas com consentimento de marketing)
    * - Expurgamento de cookies de rastreio caso analíticos/marketing tenham sido revogados.
    */
   private applyConsent(prefs: CookiePreferences): void {
@@ -213,15 +219,84 @@ export class CookieConsentService {
       ]);
     }
 
-    // Se marketing foi desativado, limpa cookies de publicidade
-    if (!prefs.marketing) {
+    // LinkedIn Insight Tag condicionado ao consentimento de marketing
+    if (prefs.marketing) {
+      this.loadLinkedInInsightTag();
+    } else {
+      this.removeLinkedInInsightTag();
       this.purgeCookies([
         '_fbp',
         '_gcl_au',
         '_pin_unauth',
         'IDE',
-        'test_cookie'
+        'test_cookie',
+        'li_sugr',
+        'bcookie',
+        'lidc',
+        'li_gc',
+        'UserMatchHistory',
+        'AnalyticsSyncHistory',
+        'lms_ads',
+        'lms_analytics',
+        'li_fat_id',
+        '_li_dcdm_c',
+        'li_adsId'
       ]);
+    }
+  }
+
+  /**
+   * Carrega o LinkedIn Insight Tag (Partner ID 8638913) apenas quando há consentimento de marketing.
+   */
+  private loadLinkedInInsightTag(): void {
+    if (!this.isBrowser) return;
+
+    window._linkedin_partner_id = this.LINKEDIN_PARTNER_ID;
+    window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+    if (!window._linkedin_data_partner_ids.includes(this.LINKEDIN_PARTNER_ID)) {
+      window._linkedin_data_partner_ids.push(this.LINKEDIN_PARTNER_ID);
+    }
+
+    if (!window.lintrk) {
+      const lintrk: ((a: string, b?: unknown) => void) & { q?: unknown[] } = (a, b) => {
+        lintrk.q?.push([a, b]);
+      };
+      lintrk.q = [];
+      window.lintrk = lintrk;
+    }
+
+    if (document.getElementById(this.LINKEDIN_SCRIPT_ID)) {
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.id = this.LINKEDIN_SCRIPT_ID;
+    script.type = 'text/javascript';
+    script.async = true;
+    script.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+
+    const firstScript = document.getElementsByTagName('script')[0];
+    if (firstScript?.parentNode) {
+      firstScript.parentNode.insertBefore(script, firstScript);
+    } else {
+      document.head.appendChild(script);
+    }
+  }
+
+  /**
+   * Remove o script do LinkedIn Insight Tag quando o consentimento de marketing é revogado.
+   */
+  private removeLinkedInInsightTag(): void {
+    if (!this.isBrowser) return;
+
+    document.getElementById(this.LINKEDIN_SCRIPT_ID)?.remove();
+    if (Array.isArray(window._linkedin_data_partner_ids)) {
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids.filter(
+        id => id !== this.LINKEDIN_PARTNER_ID
+      );
+    }
+    if (window._linkedin_partner_id === this.LINKEDIN_PARTNER_ID) {
+      delete window._linkedin_partner_id;
     }
   }
 
@@ -246,7 +321,7 @@ export class CookieConsentService {
     });
 
     allKeys.forEach(key => {
-      if (key.startsWith('_ga_') || key.startsWith('_gcl_')) {
+      if (key.startsWith('_ga_') || key.startsWith('_gcl_') || key.startsWith('_li_')) {
         this.deleteFromAllScopes(key, hostname, rootDomain);
       }
     });
