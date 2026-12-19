@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ElementRef, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
@@ -10,7 +10,8 @@ declare const UIkit: any;
   standalone: true,
   imports: [CommonModule, TranslatePipe, RouterLink],
   templateUrl: './angolacables.component.html',
-  styleUrl: './angolacables.component.css'
+  styleUrl: './angolacables.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AngolacablesComponent implements AfterViewInit {
   @ViewChild('bgVideo') bgVideoRef?: ElementRef<HTMLVideoElement>;

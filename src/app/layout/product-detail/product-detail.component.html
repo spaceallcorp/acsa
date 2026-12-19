@@ -1,50 +1,105 @@
 <app-menu></app-menu>
 
-<!-- Enhanced Hero Section -->
+<!-- BAND 1: Command Hero -->
 @if (product) {
-@if (product.coverUrl) {
-<div class="hero-section" [style.backgroundImage]="'url(' + product.coverUrl + ')'" role="banner"
+<header
+  class="hero-section"
+  [class.hero-section--with-metrics]="product.metrics && product.metrics.length > 0"
+  [class.hero-section--no-cover]="!product.coverUrl"
+  [style.backgroundImage]="product.coverUrl ? 'url(' + product.coverUrl + ')' : null"
+  role="banner"
   [attr.aria-label]="'hero_bg_aria_label' | translate:{ name: product.name }">
 
   <div class="hero-overlay" aria-hidden="true"></div>
 
   <div class="hero-content-wrapper">
     <div class="uk-container">
-      <div class="hero-text animate-fade-in-up">
-      
-      <!-- 
+      <div class="hero-inner animate-fade-in-up">
+        @if (product.productCategory || product.productSector) {
         <div class="product-badge">
-          <span class="badge-category">{{ product.productCategory }}</span>
+          @if (product.productCategory) {
+            @if (categoryRoute) {
+            <a class="badge-category badge-category--link" [routerLink]="categoryRoute">
+              <span class="badge-dot" aria-hidden="true"></span>
+              {{ product.productCategory }}
+            </a>
+            } @else {
+            <span class="badge-category">
+              <span class="badge-dot" aria-hidden="true"></span>
+              {{ product.productCategory }}
+            </span>
+            }
+          }
           @if (product.productSector) {
-          <span class="badge-category">{{ product.productSector | titlecase }}</span>
+          <span class="badge-sector">{{ product.productSector | titlecase }}</span>
           }
         </div>
-        -->
+        }
+
         <h1 id="title" class="hero-title">{{ product.name }}</h1>
+
+        <div class="hero-actions">
+          <a class="btn-primary" routerLink="/contacto">
+            {{ 'get_started' | translate }}
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+
+          @if (product.ctaUrl) {
+          <a
+            class="btn-outline-cyan"
+            [href]="product.ctaUrl"
+            target="_blank"
+            rel="noopener noreferrer">
+            {{ 'comecar' | translate }}
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+          }
+
+          @if (product.productGuideUrl) {
+          <a
+            class="btn-secondary"
+            [href]="product.productGuideUrl"
+            target="_blank"
+            rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            {{ 'download_guide' | translate }}
+          </a>
+          }
+        </div>
       </div>
     </div>
   </div>
-</div>
-}
+</header>
 }
 
-<div class="product-detail-container">
+<main class="product-page" [class.product-page--no-hero]="!product">
   @if (isLoading) {
   <div class="loading-state" role="status">
-    <div class="loading-spinner-container">
-      <div class="loading-spinner"></div>
-    </div>
+    <div class="loading-spinner" aria-hidden="true"></div>
     <p class="loading-text">{{ 'loading_text' | translate }}</p>
   </div>
   } @else if (errorMessage) {
   <div class="error-state" role="alert">
     <div class="uk-container">
       <div class="error-card">
-        <div class="error-icon">⚠️</div>
+        <div class="error-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
         <h2>{{ 'error_title_message' | translate }}</h2>
         <p>{{ errorMessage }}</p>
-        <button class="btn-primary" (click)="loadProduct()">
-          <span class="btn-icon">🔄</span>
+        <button type="button" class="btn-primary" (click)="loadProduct()">
           {{ 'try_again' | translate }}
         </button>
       </div>
@@ -52,160 +107,193 @@
   </div>
   } @else if (product) {
   <div class="uk-container">
-    <div class="content-grid">
-      <!-- MAIN CONTENT -->
-      <main class="main-content">
-        <article class="product-article">
 
-          <!-- DESCRIPTION SECTION -->
-          @if (product.description) {
-          <div class="description-section fade-in-up">
-            <div class="section-header">
-              <h2 class="section-title">{{ 'service_description_title' | translate }}</h2>
+    <!-- BAND 2: Floating KPI Telemetry Strip -->
+    @if (product.metrics && product.metrics.length > 0) {
+    <section class="metrics-strip animate-fade-in-up" aria-label="Key metrics">
+      <div class="metrics-bar">
+        @for (metric of product.metrics; track $index) {
+        <div
+          class="metric-cell"
+          [attr.data-tooltip]="'value_of' | translate:{ title: metric.title }"
+          (mouseenter)="onMetricMouseEnter($event, metric)"
+          (mouseleave)="hideTooltip()">
+          <div class="metric-value">{{ formatBigNumber(metric.value, metric.title) }}</div>
+          <div class="metric-label">{{ metric.title }}</div>
+        </div>
+        }
+      </div>
+    </section>
+    }
+
+    <!-- BAND 3: Editorial Overview & Featured Visual -->
+    @if (currentDescription || product.featuredImageUrl) {
+    <section
+      class="page-band overview-grid animate-fade-in-up"
+      [class.overview-grid--single]="!(currentDescription && product.featuredImageUrl)">
+      @if (currentDescription) {
+      <article class="overview-card">
+        <div class="section-head">
+          <h2 class="section-title">{{ 'service_description_title' | translate }}</h2>
+        </div>
+        <p class="description-text">{{ currentDescription }}</p>
+      </article>
+      }
+
+      @if (product.featuredImageUrl) {
+      <div class="media-col">
+        @if (product.ctaUrl) {
+        <a
+          class="media-card media-card--interactive"
+          [href]="product.ctaUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'Featured Product Image ' + product.name">
+          <img
+            class="media-img"
+            [src]="product.featuredImageUrl"
+            [alt]="product.name"
+            (error)="handleImageError($event)">
+          <span class="media-badge" aria-hidden="true">
+            {{ 'comecar' | translate }} ↗
+          </span>
+        </a>
+        } @else {
+        <div class="media-card">
+          <img
+            class="media-img"
+            [src]="product.featuredImageUrl"
+            [alt]="product.name"
+            (error)="handleImageError($event)">
+        </div>
+        }
+      </div>
+      }
+    </section>
+    }
+
+    <!-- BAND 4: Full-Width Key Features Bento Grid -->
+    @if (product.features && product.features.length > 0) {
+    <section class="page-band features-band animate-fade-in-up">
+      <div class="section-head section-head--row">
+        <h2 class="section-title">{{ 'main_features_title' | translate }}</h2>
+        <span class="section-count">{{ product.features.length < 10 ? '0' + product.features.length : product.features.length }}</span>
+      </div>
+
+      <div class="features-grid">
+        @for (feature of product.features; track feature; let i = $index) {
+        <div class="feature-tile">
+          <div class="feature-tile-top">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
             </div>
-            <div class="description-content">
-              <p class="description-text">{{ currentDescription }}</p>
-            </div>
+            <span class="feature-index" aria-hidden="true">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span>
           </div>
-          }
+          <p class="features-text">{{ formatText(feature) }}</p>
+        </div>
+        }
+      </div>
+    </section>
+    }
 
-        @if (product.featuredImageUrl) {
-              <div class="uk-margin-medium-bottom" style="display: flex; justify-content: center; align-items: center;">
-                @if (product.ctaUrl) {
-                  <a [href]="product.ctaUrl" target="_blank" rel="noopener noreferrer">
-                    <img style="border-radius: 10px;"
-                      [src]="product.featuredImageUrl"
-                      alt="Featured Product Image"
-                      role="banner"
-                      [attr.aria-label]="'Featured Product Image ' + product.name">
-                  </a>
-                } @else {
-                  <img style="border-radius: 10px;"
-                    [src]="product.featuredImageUrl"
-                    alt="Featured Product Image"
-                    role="banner"
-                    [attr.aria-label]="'Featured Product Image ' + product.name">
-                }
-              </div>
+    <!-- BAND 5: Unified Conversion & Expert Support Band -->
+    <section
+      class="page-band action-band animate-fade-in-up"
+      [class.action-band--support-only]="!(product.ctaText && product.ctaUrl)">
+
+      @if (product.ctaText && product.ctaUrl) {
+      <div class="cta-card">
+        <div class="cta-content">
+          <h3 class="cta-q">{{ 'cta_title' | translate }}</h3>
+          <p class="cta-sub">{{ 'cta_subtitle' | translate }} {{ product.name }}</p>
+        </div>
+        <div class="cta-buttons">
+          <a class="btn-primary" routerLink="/contacto">
+            {{ 'get_started' | translate }}
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a
+            class="btn-outline-cyan"
+            [href]="product.ctaUrl"
+            target="_blank"
+            rel="noopener noreferrer">
+            {{ 'comecar' | translate }}
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+
+          @if (product.productGuideUrl) {
+          <a
+            class="btn-secondary"
+            [href]="product.productGuideUrl"
+            target="_blank"
+            rel="noopener noreferrer">
+            {{ 'download_guide' | translate }}
+          </a>
+          }
+        </div>
+      </div>
+      }
+
+      <div class="support-card">
+        <div class="support-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <h3 class="support-title">{{ 'help_title' | translate }}</h3>
+        <p class="support-text">{{ 'help_description' | translate }}</p>
+        <div class="support-options">
+          <a class="btn-primary btn-sm" href="tel:+244227360006">{{ 'call_us' | translate }}</a>
+          <a class="btn-secondary btn-sm" routerLink="/contacto">{{ 'mail_us' | translate }}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 6: Full-Width Related Solutions Shelf -->
+    @if (relatedProducts.length > 0) {
+    <section class="page-band related-band animate-fade-in-up">
+      <div class="section-head">
+        <h2 class="section-title">{{ 'related_products_title' | translate }}</h2>
+      </div>
+
+      <div class="related-grid">
+        @for (relatedProduct of relatedProducts; track trackByProductId($index, relatedProduct)) {
+        <div
+          class="related-card"
+          (click)="navigateToProduct(relatedProduct.id)"
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="'view_details_of' | translate:{ name: relatedProduct.name }"
+          (keydown.enter)="navigateToProduct(relatedProduct.id)">
+          @if (relatedProduct.coverUrl) {
+          <div
+            class="related-card-bg"
+            [style.backgroundImage]="'url(' + relatedProduct.coverUrl + ')'"
+            aria-hidden="true"></div>
+          }
+          <div class="related-card-overlay" aria-hidden="true"></div>
+          <div class="related-card-body">
+            @if (relatedProduct.productCategory) {
+            <span class="related-category">{{ relatedProduct.productCategory }}</span>
             }
-
-          <!-- BIG NUMBERS / METRICS SECTION -->
-          @if (product.metrics && product.metrics.length > 0) {
-          <div class="big-numbers-section uk-margin-medium-top">
-            <div class="section-header">
-              <!--  <h2 class="section-title">{{ 'big_numbers_title' | translate }}</h2> -->
+            <h3 class="related-title">{{ relatedProduct.name }}</h3>
+            <div class="related-link">
+              {{ 'learn_more' | translate }}
+              <span class="link-arrow" aria-hidden="true">→</span>
             </div>
-            <div class="big-numbers-grid">
-              @for (metric of product.metrics; track $index) {
-              <div class="big-number-card" [attr.data-tooltip]="'value_of' | translate:{ title: metric.title }"
-                (mouseenter)="onMetricMouseEnter($event, metric)" (mouseleave)="hideTooltip()">
-                <div class="big-number-value">
-                  {{ formatBigNumber(metric.value, metric.title) }}
-                </div>
-                <div class="big-number-title">
-                  {{ metric.title }}
-                </div>
-              </div>
-              }
-            </div>
-          </div>
-          }
-
-          <!-- FEATURES SECTION -->
-          @if (product.features && product.features.length > 0) {
-          <div class="features-section fade-in-up">
-            <div class="section-header">
-              <h2 class="section-title">{{ 'main_features_title' | translate }}</h2>
-            </div>
-            <div class="features-grid features-grid-2cols">
-              @for (feature of product.features; track feature) {
-              <div class="feature-card">
-                <div class="feature-icon">✓</div>
-                <div class="feature-content">
-                  <span class="features-text">{{ formatText(feature) }}</span>
-                </div>
-              </div>
-              }
-            </div>
-          </div>
-          }
-
-          <!-- CTA SECTION -->
-          @if (product.ctaText && product.ctaUrl) {
-          <div class="cta-section  fade-in-up">
-            <div class="cta-card">
-              <div class="cta-content">
-                <h3 class="cta-q">{{ 'cta_title' | translate }}</h3>
-                <p class="cta-q">{{ 'cta_subtitle' | translate }} {{ product.name }}</p>
-              </div>
-              <div class="cta-buttons">
-                <a class="btn-primary btn-large" routerLink="/contacto">
-                  {{ 'get_started' |translate}}
-                  <span class="btn-arrow">→</span>
-                </a>
-
-                <a class="btn-secondary btn-large" [href]="product.ctaUrl" target="_blank"
-                  rel="noopener noreferrer">
-                  {{ 'comecar' | translate }}
-                  <span class="btn-arrow">→</span>
-                </a>
-
-                @if (product.productGuideUrl) {
-                <a class="btn-secondary btn-large" [href]="product.productGuideUrl" target="_blank"
-                  rel="noopener noreferrer">
-                  {{ 'download_guide' | translate }}
-                </a>
-                }
-              </div>
-            </div>
-          </div>
-          }
-        </article>
-      </main>
-
-      <!-- SIDEBAR -->
-      <aside class="sidebar">
-        <!-- RELATED PRODUCTS -->
-        @if (relatedProducts.length > 0) {
-        <div class="sidebar-card">
-          <div class="sidebar-card-header">
-            <h3 class="sidebar-title">{{ 'related_products_title' | translate }}</h3>
-          </div>
-          <div class="related-products-list">
-            @for (relatedProduct of relatedProducts; track trackByProductId($index, relatedProduct)) {
-            <div class="related-product-item" (click)="navigateToProduct(relatedProduct.id)" role="button" tabindex="0"
-              [attr.aria-label]="'view_details_of' | translate:{ name: relatedProduct.name }"
-              (keydown.enter)="navigateToProduct(relatedProduct.id)">
-              <div class="related-product-details">
-                <h4 class="related-product-title">{{ relatedProduct.name }}</h4>
-                <div class="related-product-link">
-                  {{ 'learn_more' | translate }}
-                  <span class="link-arrow">→</span>
-                </div>
-              </div>
-            </div>
-            }
           </div>
         </div>
         }
+      </div>
+    </section>
+    }
 
-        <!-- CONTACT CARD -->
-        <div class="sidebar-card contact-card">
-          <div class="contact-icon"></div>
-          <h4 class="contact-title"><b>{{ 'help_title' | translate }}</b></h4>
-          <p class="contact-text uk-margin-small-top">
-            {{ 'help_description' | translate }}
-          </p>
-          <div class="contact-options uk-margin-small-top">
-            <a class="btn-primary" href="tel:+244227360006">{{ 'call_us' | translate }}</a>
-            <a class="btn-primary" routerLink="/contacto">{{ 'mail_us' | translate }}</a>
-          </div>
-        </div>
-      </aside>
-    </div>
   </div>
   }
-</div>
+</main>
 
 <app-rodape></app-rodape>
 

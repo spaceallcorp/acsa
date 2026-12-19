@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 export interface AdSlide {
@@ -19,6 +19,7 @@ export interface AdSlide {
   imports: [TranslatePipe],
   templateUrl: './ad.component.html',
   styleUrl: './ad.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdComponent {
   readonly slides: readonly AdSlide[] = [
@@ -70,7 +71,7 @@ export class AdComponent {
       descKey: 'ad.ecobizz.desc',
       ctaKey: 'comecar',
       href: 'https://ecobizz.ao/',
-      logo: '/img/ecobizz.png',
+      logo: '/img/ecobizz.webp',
       logoAlt: 'Ecobizz',
     },
   ];

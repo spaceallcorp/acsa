@@ -1,0 +1,181 @@
+<app-menu></app-menu>
+
+<!-- Hero Banner -->
+<header class="cs-hero" [style.backgroundImage]="'url(' + config.heroImage + ')'" role="banner">
+  <div class="cs-hero-overlay" aria-hidden="true"></div>
+  <div class="cs-hero-content">
+    <div class="uk-container">
+      <div class="cs-badge-wrap">
+        <span class="cs-badge">
+          <span class="cs-badge-dot" aria-hidden="true"></span>
+          <span [attr.uk-icon]="'icon: ' + config.badgeIcon + '; ratio: 0.85'" class="cs-badge-icon" aria-hidden="true"></span>
+          <span>{{ t(config.badge) }}</span>
+        </span>
+      </div>
+
+      <h1 class="cs-hero-title">
+        {{ t(config.titleLine1) }}<br />
+        <span class="cs-hero-highlight">{{ t(config.titleHighlight) }}</span>
+      </h1>
+
+      <p class="cs-hero-subtext">{{ t(config.subtext) }}</p>
+    </div>
+  </div>
+</header>
+
+<!-- Services Tabs & Showcase -->
+<section class="cs-section">
+  <div class="uk-container">
+    <!-- Floating Obsidian-Glass Segmented Tabs -->
+    <div class="cs-tabs-wrap">
+      <div class="cs-tabs-scroll">
+        <div class="cs-tabs" role="tablist" [attr.aria-label]="t(config.badge)">
+          @for (tab of config.tabs; track tab.id; let i = $index) {
+            <button
+              type="button"
+              role="tab"
+              class="cs-tab"
+              [class.is-active]="activeTabIndex() === i"
+              [attr.aria-selected]="activeTabIndex() === i"
+              [attr.aria-controls]="'panel-' + tab.id"
+              (click)="selectTab(i)"
+            >
+              <span class="cs-tab-icon" [attr.uk-icon]="'icon: ' + tab.icon + '; ratio: 0.88'" aria-hidden="true"></span>
+              <span>{{ t(tab.label) }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Service Panel -->
+    @if (activeTab; as tab) {
+      <article id="category-showcase-panel" [attr.aria-labelledby]="'tab-' + tab.id" class="cs-panel">
+        <!-- Top Media Banner -->
+        <div class="cs-banner">
+          <img class="cs-banner-img" [src]="tab.bannerImage" [alt]="t(tab.label)" />
+          <div class="cs-banner-scrim" aria-hidden="true"></div>
+          <div class="cs-banner-pill">
+            <span class="cs-pill-icon" [attr.uk-icon]="'icon: ' + tab.icon + '; ratio: 0.8'" aria-hidden="true"></span>
+            <span>{{ t(tab.bannerPill) }}</span>
+          </div>
+        </div>
+
+        <!-- 2-Column Content Body -->
+        <div class="cs-body">
+          <div class="cs-grid">
+            <!-- Left Overview Column -->
+            <div class="cs-lead">
+              <span class="cs-kicker">{{ t(tab.kicker) }}</span>
+              <h2 class="cs-title">{{ t(tab.title) }}</h2>
+
+              <div class="cs-desc-box">
+                @for (paragraph of tab.highlights; track $index) {
+                  <p class="cs-desc-text">{{ t(paragraph) }}</p>
+                }
+              </div>
+
+              @if (tab.industries.length) {
+                <div class="cs-block">
+                  <span class="cs-label">{{ ui.industries }}</span>
+                  <div class="cs-tags">
+                    @for (industry of tab.industries; track $index) {
+                      <span class="cs-tag">{{ t(industry) }}</span>
+                    }
+                  </div>
+                </div>
+              }
+
+              @if (tab.capabilities.length) {
+                <div class="cs-block">
+                  <span class="cs-label">{{ ui.capabilities }}</span>
+                  <ul class="cs-benefits">
+                    @for (cap of tab.capabilities; track $index) {
+                      <li>
+                        <span class="cs-check" aria-hidden="true">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        </span>
+                        <span>{{ t(cap) }}</span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+
+              <div class="cs-actions">
+                @if (tab.platformUrl) {
+                  <a [href]="tab.platformUrl" target="_blank" rel="noopener noreferrer" class="cs-btn cs-btn-platform">
+                    <span>{{ tab.platformLabel ? t(tab.platformLabel) : ui.platform }}</span>
+                    <svg class="cs-btn-ext" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17L17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                }
+
+                <a [routerLink]="tab.productRoute" class="cs-btn cs-btn-primary">
+                  <span>{{ ui.explore }}</span>
+                  <svg class="cs-btn-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+
+                <a routerLink="/contacto" class="cs-btn cs-btn-secondary">
+                  <span>{{ ui.talkExpert }}</span>
+                  <svg class="cs-btn-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Architecture Accordion Column -->
+            <div class="cs-acc-col">
+              <span class="cs-label">{{ t(tab.accordionHeader) }}</span>
+              <div class="cs-acc-list">
+                @for (item of tab.accordions; track $index; let aIdx = $index) {
+                  <div class="cs-acc-item" [class.is-open]="openAccordionIndex() === aIdx">
+                    <button
+                      type="button"
+                      class="cs-acc-trigger"
+                      [attr.aria-expanded]="openAccordionIndex() === aIdx"
+                      (click)="toggleAccordion(aIdx)"
+                    >
+                      <span class="cs-acc-title">{{ t(item.title) }}</span>
+                      <svg class="cs-acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </button>
+
+                    @if (openAccordionIndex() === aIdx) {
+                      <div class="cs-acc-body">
+                        <p>{{ t(item.description) }}</p>
+                        @if (item.bullets.length) {
+                          <ul class="cs-bullets">
+                            @for (bullet of item.bullets; track $index) {
+                              <li>{{ t(bullet) }}</li>
+                            }
+                          </ul>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<app-ad2></app-ad2>
+<app-rodape></app-rodape>

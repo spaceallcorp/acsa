@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -9,6 +9,7 @@ import { EventoService } from '../../services/evento.service';
   imports: [AsyncPipe, TranslatePipe, RouterLink],
   templateUrl: './eventos.component.html',
   styleUrl: './eventos.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EventosComponent {
   private readonly eventoService = inject(EventoService);

@@ -1,160 +1,328 @@
 <app-menu></app-menu>
 
-<div class="fundo-cabecalho">
-  <div class="gradiente-texto-cabecalho">
-    <div class="conteudo-cabecalho uk-margin-medium-top">
-      <div class="uk-container uk-margin-large-bottom">
-        <h4 style="color:white; font-size: 1.1rem;">{{ 'datacenter.subtitulo' | translate }}</h4>
-        <h1 style="color:rgba(39, 200, 227, 1); margin-top: 20px; font-weight: 800;"> {{'datacenter.titulo' | translate
-          }}
+<!-- Band 1: Command Obsidian-Navy Hero -->
+<header class="dc-hero" role="banner">
+  <div class="dc-hero-overlay" aria-hidden="true"></div>
+  <div class="dc-hero-content">
+    <div class="uk-container">
+      <div class="dc-hero-inner">
+        <span class="dc-badge">
+          <span>{{ 'datacenter.subtitulo' | translate }} &middot; Tier III</span>
+        </span>
+
+        <h1 class="dc-hero-title">
+          {{ 'datacenter.titulo' | translate }}
         </h1>
+
+        <div class="dc-hero-actions">
+          <button
+            type="button"
+            class="dc-btn dc-btn-primary"
+            aria-haspopup="dialog"
+            [attr.aria-expanded]="visitModalOpen()"
+            aria-controls="dc-visit-dialog"
+            (click)="openVisitModal()"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <span>{{ 'visita.botao' | translate }}</span>
+          </button>
+
+          <a routerLink="/data-center" class="dc-btn dc-btn-glass">
+            <span>Co-Location &amp; Managed Services</span>
+            <svg class="dc-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
-</div>
+</header>
 
-
-
-
-<!-- -->
-<div class="">
+<!-- Main Canvas -->
+<main class="dc-page">
   <div class="uk-container">
-    <div class="uk-margin-sma-top uk-text-left" uk-grid>
-
-    </div>
-  </div>
-
-  <div class=" uk-margin-medium-top uk-container ">
-    <div class="uk-child-width-1-1 uk-child-width-1-2@s uk-child-width-1-3@m uk-grid-match uk-grid" uk-grid>
-      <div>
-        <div class="border uk-card uk-card-primary uk-card-body">
-          <h3 style="color:#000026; font-weight: bold;" class="uk-text-left">AngoNAP I</h3>
-          <p style="font-size: 12px;color:#000026; " class="uk-text-left">{{ 'datacenter.localizacao_angonap1' |
-            translate }}</p>
-          <div class="uk-margin-small">
-            <p style="text-align: justify; color:white; color:#000026; ">
-              <b style="font-size: 12px;">{{ 'datacenter.espaco_hospedagem' | translate }}:</b><br>
-              {{ 'datacenter.angonap1_expansivel' | translate }}<br>
-              <b style="font-size: 12px; color:#000026; ">{{ 'datacenter.dimensao_racks' | translate }}:</b><br> 45
-              U<br>
-              <b style="font-size: 12px; color:#000026; ">{{ 'datacenter.protecao_incendio' | translate }}:</b><br> {{
-              'datacenter.angonap1_incendio' | translate }}
-            </p>
-          </div>
+    <!-- Band 2: Floating KPI Telemetry Strip -->
+    <section class="dc-kpi-strip" aria-label="Indicadores AngoNAP">
+      <div class="dc-kpi-bar">
+        <div class="dc-kpi-cell">
+          <span class="dc-kpi-value">Tier III</span>
+          <span class="dc-kpi-label">Design &amp; Facility</span>
+        </div>
+        <div class="dc-kpi-cell">
+          <span class="dc-kpi-value">1.400+</span>
+          <span class="dc-kpi-label">{{ 'datacenter.espaco_hospedagem' | translate }}</span>
+        </div>
+        <div class="dc-kpi-cell">
+          <span class="dc-kpi-value">2N</span>
+          <span class="dc-kpi-label">Redundância Energética</span>
+        </div>
+        <div class="dc-kpi-cell">
+          <span class="dc-kpi-value">24/7</span>
+          <span class="dc-kpi-label">Segurança &amp; NOC</span>
         </div>
       </div>
+    </section>
 
-      <div>
-        <div class="border uk-card uk-card-primary uk-card-body">
-          <h3 style="color:#000026;  font-weight: bold;" class="uk-text-left">AngoNAP II</h3>
-          <p style="font-size: 12px; color:#000026;" class="uk-text-left">{{ 'datacenter.localizacao_angonap2' |
-            translate }}</p>
-          <div class="uk-margin-small">
-            <p style="text-align: justify;color:#000026;">
-              <b style="font-size: 12px;">{{ 'datacenter.espaco_hospedagem' | translate }}:</b><br>
-              {{ 'datacenter.angonap2_expansivel' | translate }}<br>
-              <b style="font-size: 12px; color:#000026;">{{ 'datacenter.dimensao_racks' | translate }}:</b> <br>42 U<br>
-              <b style="font-size: 12px;color:#000026;">{{ 'datacenter.protecao_incendio' | translate }}:</b><br> {{
-              'datacenter.angonap2_incendio' | translate }}
-            </p>
+    <!-- Band 3: AngoNAP Facilities & Virtual Tour Bento Grid -->
+    <section class="dc-band" aria-label="Instalações AngoNAP">
+      <div class="dc-grid">
+        <!-- AngoNAP I -->
+        <article class="dc-facility-card">
+          <div class="dc-card-head">
+            <div class="dc-card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="8" rx="2" />
+                <rect x="2" y="14" width="20" height="8" rx="2" />
+                <line x1="6" y1="6" x2="6.01" y2="6" />
+                <line x1="6" y1="18" x2="6.01" y2="18" />
+              </svg>
+            </div>
+            <div class="dc-card-titles">
+              <h2 class="dc-card-title">AngoNAP I</h2>
+              <span class="dc-location">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>{{ 'datacenter.localizacao_angonap1' | translate }}</span>
+              </span>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div>
-        <div class="border fundo-cloud uk-card uk-card-default uk-card-body uk-text-left">
-          <h3 style="color: white;">{{'visita.virtual' | translate}}</h3>
-          <p style="color: white;">{{'visita.desc' | translate}}</p>
-          <div style="margin-top: 10px;">
-            <a href="#modal-visita" uk-toggle>
-              <button class="uk-button uk-button-primary uk-button-medium uk-border-pill">
-                <span class="uk-margin-small-right uk-margin-small-left">{{'visita.botao' | translate}}</span>
-              </button>
+          <dl class="dc-specs">
+            <div class="dc-spec-row">
+              <dt class="dc-spec-label">{{ 'datacenter.espaco_hospedagem' | translate }}</dt>
+              <dd class="dc-spec-value">{{ 'datacenter.angonap1_expansivel' | translate }}</dd>
+            </div>
+            <div class="dc-spec-row">
+              <dt class="dc-spec-label">{{ 'datacenter.dimensao_racks' | translate }}</dt>
+              <dd class="dc-spec-value">45 U</dd>
+            </div>
+            <div class="dc-spec-row">
+              <dt class="dc-spec-label">{{ 'datacenter.protecao_incendio' | translate }}</dt>
+              <dd class="dc-spec-value">{{ 'datacenter.angonap1_incendio' | translate }}</dd>
+            </div>
+          </dl>
+
+          <div class="dc-card-foot">
+            <a routerLink="/product/colocation" class="dc-card-link">
+              <span>{{ 'datacenter.saber_mais' | translate }}</span>
+              <svg class="dc-arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
             </a>
           </div>
+        </article>
+
+        <!-- AngoNAP II -->
+        <article class="dc-facility-card">
+          <div class="dc-card-head">
+            <div class="dc-card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="8" rx="2" />
+                <rect x="2" y="14" width="20" height="8" rx="2" />
+                <line x1="6" y1="6" x2="6.01" y2="6" />
+                <line x1="6" y1="18" x2="6.01" y2="18" />
+              </svg>
+            </div>
+            <div class="dc-card-titles">
+              <h2 class="dc-card-title">AngoNAP II</h2>
+              <span class="dc-location">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>{{ 'datacenter.localizacao_angonap2' | translate }}</span>
+              </span>
+            </div>
+          </div>
+
+          <dl class="dc-specs">
+            <div class="dc-spec-row">
+              <dt class="dc-spec-label">{{ 'datacenter.espaco_hospedagem' | translate }}</dt>
+              <dd class="dc-spec-value">{{ 'datacenter.angonap2_expansivel' | translate }}</dd>
+            </div>
+            <div class="dc-spec-row">
+              <dt class="dc-spec-label">{{ 'datacenter.dimensao_racks' | translate }}</dt>
+              <dd class="dc-spec-value">42 U</dd>
+            </div>
+            <div class="dc-spec-row">
+              <dt class="dc-spec-label">{{ 'datacenter.protecao_incendio' | translate }}</dt>
+              <dd class="dc-spec-value">{{ 'datacenter.angonap2_incendio' | translate }}</dd>
+            </div>
+          </dl>
+
+          <div class="dc-card-foot">
+            <a routerLink="/product/colocation" class="dc-card-link">
+              <span>{{ 'datacenter.saber_mais' | translate }}</span>
+              <svg class="dc-arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Virtual Tour Spotlight Card (Obsidian-Navy) -->
+        <article class="dc-tour-card">
+          <div class="dc-tour-top">
+            <span class="dc-tour-badge">
+              <span>Tour 360&deg;</span>
+            </span>
+
+            <h2 class="dc-tour-title">{{ 'visita.virtual' | translate }}</h2>
+            <p class="dc-tour-desc">{{ 'datacenter.marcar_visita_descricao' | translate }}</p>
+          </div>
+
+          <div class="dc-tour-foot">
+            <button
+              type="button"
+              class="dc-btn dc-btn-primary dc-btn-full"
+              aria-haspopup="dialog"
+              [attr.aria-expanded]="visitModalOpen()"
+              aria-controls="dc-visit-dialog"
+              (click)="openVisitModal()"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              <span>{{ 'visita.botao' | translate }}</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Band 4: Editorial Infrastructure Overview -->
+    <section class="dc-band">
+      <div class="dc-overview-card">
+        <div class="dc-overview-copy">
+          <span class="dc-overview-kicker">{{ 'datacenter.angonap_title' | translate }} &middot; Tier III</span>
+          <p class="dc-overview-text">{{ 'datacenter.desc' | translate }}</p>
+        </div>
+
+        <div class="dc-overview-actions">
+          <a routerLink="/data-center" class="dc-btn dc-btn-secondary">
+            <span>{{ 'datacenter.saber_mais' | translate }}</span>
+            <svg class="dc-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
         </div>
       </div>
+    </section>
+  </div>
+</main>
+
+<!-- Native Top-Layer Obsidian-Glass Virtual Tour Modal -->
+<dialog
+  #visitDialog
+  id="dc-visit-dialog"
+  class="dc-modal-host"
+  aria-labelledby="dc-visit-title"
+  (click)="onVisitBackdropClick($event)"
+  (close)="onVisitDialogClosed()"
+>
+  <div class="dc-modal">
+    <div class="dc-modal-head">
+      <div class="dc-modal-title-wrap">
+        <span class="dc-modal-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="8" rx="2" />
+            <rect x="2" y="14" width="20" height="8" rx="2" />
+            <line x1="6" y1="6" x2="6.01" y2="6" />
+            <line x1="6" y1="18" x2="6.01" y2="18" />
+          </svg>
+        </span>
+        <div class="dc-modal-headings">
+          <span class="dc-modal-kicker">{{ 'informacoes.visitante' | translate }}</span>
+          <h2 id="dc-visit-title" class="dc-modal-title">{{ 'datacenter.modal_titulo' | translate }}</h2>
+        </div>
+      </div>
+
+      <button type="button" class="dc-modal-close" aria-label="Fechar" (click)="closeVisitModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
     </div>
-  </div>
-</div>
 
+    <form [formGroup]="visitForm" class="dc-modal-form" (ngSubmit)="submitForm($event)" novalidate>
+      <p class="dc-modal-desc">{{ 'datacenter.modal_descricao' | translate }}</p>
 
-<div class=" bg-pattern">
-  <div class="uk-container uk-margin-large-top uk-margin-large-bottom " style="">
-    <p style="font-size: 1.55rem; color:#000026 " class="uk-text-center uk-container ">{{ 'datacenter.desc' | translate
-      }}</p>
-  </div>
-</div>
-
-
-
-<!-- This is the modal -->
-<div id="modal-visita" uk-modal>
-  <div class="uk-modal-dialog uk-modal-body uk-border-rounded fundo-form">
-    <button class="uk-modal-close-default" type="button" uk-close></button>
-    <p style="font-weight: bolder; color:#000026" class="uk-modal-title">{{ 'informacoes.visitante' | translate }}</p>
-
-
-    <form [formGroup]="visitForm" class=" uk-form-stacked uk-border-rounded uk-margin-small-top">
-
-      <div
-        *ngIf="visitForm.get('firstName')?.invalid && (visitForm.get('firstName')?.dirty || visitForm.get('firstName')?.touched)"
-        class="uk-text-danger">
-        <ng-container *ngIf="visitForm.get('firstName')?.errors?.['required']">
-          {{ 'campo_obrigatorio' | translate }} </ng-container>
-        <ng-container *ngIf="visitForm.get('firstName')?.errors?.['pattern']">
-          {{ 'formato_invalido' | translate }} </ng-container>
+      <!-- Nome Completo -->
+      <div class="dc-field">
+        <label class="dc-label" for="dc-nome">{{ 'nome.completo' | translate }}</label>
+        <input
+          class="dc-input"
+          [class.is-invalid]="visitForm.get('nome')?.invalid && (visitForm.get('nome')?.dirty || visitForm.get('nome')?.touched)"
+          id="dc-nome"
+          type="text"
+          formControlName="nome"
+          autocomplete="name"
+          required
+        />
+        @if (visitForm.get('nome')?.invalid && (visitForm.get('nome')?.dirty || visitForm.get('nome')?.touched)) {
+          <span class="dc-error">{{ 'campo_obrigatorio' | translate }}</span>
+        }
       </div>
 
-      <!-- Último Nome -->
-      <div class="uk-margin">
-        <label style="color:#1B1B1B" class="texto uk-form-label" for="nome">{{ 'nome.completo' | translate }}</label>
-        <div class="uk-form-controls">
-          <input class="uk-border-rounded uk-input" id="nome" type="text" formControlName="nome" required />
-        </div>
+      <!-- E-mail -->
+      <div class="dc-field">
+        <label class="dc-label" for="dc-email">{{ 'seu.email' | translate }}</label>
+        <input
+          class="dc-input"
+          [class.is-invalid]="visitForm.get('email')?.invalid && (visitForm.get('email')?.dirty || visitForm.get('email')?.touched)"
+          id="dc-email"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          required
+        />
+        @if (visitForm.get('email')?.invalid && (visitForm.get('email')?.dirty || visitForm.get('email')?.touched)) {
+          @if (visitForm.get('email')?.errors?.['required']) {
+            <span class="dc-error">{{ 'campo_obrigatorio' | translate }}</span>
+          } @else {
+            <span class="dc-error">{{ 'formato_invalido_email' | translate }}</span>
+          }
+        }
       </div>
 
-
-      <!-- Seu E-Mail -->
-      <div class="uk-margin">
-        <label style="color:#1B1B1B" class="texto uk-form-label" for="email">{{ 'seu.email' | translate }}</label>
-        <div class="uk-form-controls">
-          <input class="uk-input uk-border-rounded" id="email" type="email" formControlName="email" required />
-        </div>
+      <!-- Data Center Selection -->
+      <div class="dc-field">
+        <label class="dc-label" for="dc-select">{{ 'qual.datacenter' | translate }}</label>
+        <select class="dc-input dc-select" id="dc-select" formControlName="datacenter">
+          <option value="angonap2">{{ 'datacenter.option_angonap2' | translate }}</option>
+        </select>
       </div>
 
-      <div *ngIf="visitForm.get('email')?.invalid && (visitForm.get('email')?.dirty || visitForm.get('email')?.touched)"
-        class="uk-text-danger">
-        <ng-container *ngIf="visitForm.get('email')?.errors?.['required']">
-          {{ 'campo_obrigatorio' | translate }} </ng-container>
-        <ng-container *ngIf="visitForm.get('email')?.errors?.['pattern']">
-          {{ 'formato_invalido_email' | translate }} </ng-container>
+      <div class="dc-modal-actions">
+        <button type="button" class="dc-modal-cancel" (click)="closeVisitModal()">Fechar</button>
+        <button type="submit" class="dc-btn dc-btn-primary">
+          <span>{{ 'comecar.visita' | translate }}</span>
+          <svg class="dc-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
-
-
-      <div class="uk-margin">
-        <label style="color:#1B1B1B" class="uk-form-label" for="form-stacked-select"> {{ 'qual.datacenter' | translate
-          }} </label>
-        <div class="uk-form-controls">
-          <select class="uk-select uk-border-rounded" id="form-stacked-select">
-            <option>{{ 'datacenter.option_angonap2' | translate }}</option>
-          </select>
-        </div>
-      </div>
-
-
     </form>
-    <p class="uk-text-right">
-      <button style="background-color: #28C1FD; margin: 20px;; color: #000026; font-weight: 600;"
-        (click)="submitForm($event)" class="uk-button  uk-button-medium uk-border-pill" type="button">{{'comecar.visita'
-        | translate }} </button>
-    </p>
   </div>
-</div>
-
+</dialog>
 
 <app-ad2></app-ad2>
-
-
-
 <app-rodape></app-rodape>

@@ -1,29 +1,69 @@
-<app-menu></app-menu>
-<div class="fundo-cabecalho">
+<div class="news-page">
+  <app-menu></app-menu>
 
-    <div class=" gradiente-texto-cabecalho">
+  <!-- Obsidian-Navy News Hero Banner -->
+  <header class="news-hero" role="banner">
+    <div class="news-hero-overlay" aria-hidden="true"></div>
+    <div class="news-hero-content">
+      <div class="uk-container">
+        <div class="news-hero-inner">
+          <span class="news-hero-badge">
+            <span>Notícias &middot; Press Room</span>
+          </span>
 
-        <div class=" conteudo-cabecalho uk-margin-medium-top   ">
-            <div class="uk-container uk-margin-large-bottom">
+          <h1 class="news-hero-title">
+            Nossas informações
+            <span class="news-hero-accent">relacionadas à imprensa.</span>
+          </h1>
 
-                <h4 class="" style="color:white; font-size: 1.1rem;">Notícias</h4>
-                <h1 style="color:rgba(39, 200, 227, 1); margin-top: 20px; font-size: 2.43rem; font-weight: 800;"> Nossas
-                    informações relacionadas a
-                    imprensa. </h1>
-            </div>
-
+          <p class="news-hero-subtext">
+            Acompanhe comunicados oficiais, destaques mediáticos e novidades globais da Angola Cables.
+          </p>
         </div>
+      </div>
+    </div>
+  </header>
 
+  <!-- Dark Newsroom Downward Stage: Broadsheet Editorial & Broadcast Backdrop -->
+  <main class="news-main">
+    <div class="news-stage-bg" aria-hidden="true">
+      <!-- Top Studio Horizon Bloom -->
+      <div class="news-horizon-glow"></div>
+
+      <!-- 6-Column Broadsheet Newspaper Guides with Registration Marks -->
+      <div class="news-broadsheet-cols">
+        <span class="news-col-rule"><i class="news-col-tick"></i></span>
+        <span class="news-col-rule"><i class="news-col-tick"></i></span>
+        <span class="news-col-rule"><i class="news-col-tick"></i></span>
+        <span class="news-col-rule"><i class="news-col-tick"></i></span>
+        <span class="news-col-rule"><i class="news-col-tick"></i></span>
+        <span class="news-col-rule"><i class="news-col-tick"></i></span>
+      </div>
+
+      <!-- Subtle Editorial Baseline Micro-Rules -->
+      <div class="news-editorial-lines"></div>
+
+      <!-- Slow Studio Broadcast Light Sweep -->
+      <div class="news-broadcast-sweep"></div>
+
+      <!-- Discreet Live Broadcast Concentric Pulse (Top-Right) -->
+      <div class="news-broadcast-beacon">
+        <span class="news-beacon-ring news-beacon-ring--1"></span>
+        <span class="news-beacon-ring news-beacon-ring--2"></span>
+        <span class="news-beacon-ring news-beacon-ring--3"></span>
+        <span class="news-beacon-core"></span>
+      </div>
+
+      <!-- Lower-Left Indigo Ambient Depth -->
+      <div class="news-lower-glow"></div>
     </div>
 
+    <div class="uk-container news-main-inner">
+      <app-noticias-listar></app-noticias-listar>
+    </div>
+  </main>
+
+  <div class="news-footer-wrap">
+    <app-rodape></app-rodape>
+  </div>
 </div>
-
-
-<div class="uk-container uk-margin-large-top uk-margin-large-bottom">
-
-    <app-noticias-listar></app-noticias-listar>
-
-</div>
-
-
-<app-rodape></app-rodape>

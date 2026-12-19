@@ -25,11 +25,11 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 const PRIMARY_NAV = [
   { path: '/', label: 'Angola Cables' },
+  { path: '/conectividade', label: 'Conectividade' },
+  { path: '/cloud', label: 'Cloud' },
+  { path: '/data-center', label: 'Data Center' },
+  { path: '/seguranca', label: 'Cibersegurança' },
   { path: '/sobre', label: 'Sobre Nós' },
-  { path: '/datacenter', label: 'Data Center' },
-  { path: '/product/ip_transit', label: 'IP Transit' },
-  { path: '/product/clouds2africa', label: 'Clouds2Africa' },
-  { path: '/product/shields2africa', label: 'Shields2Africa' },
   { path: '/trust-center', label: 'Trust Center' },
   { path: '/contacto', label: 'Contacto' },
 ];
@@ -151,11 +151,12 @@ function semanticFallback(route) {
     .join('');
 
   return `<app-root>` +
-    `<main style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">` +
-    `<header><nav aria-label="Navegação principal"><ul>${navLinks}</ul></nav></header>` +
-    `<article><h1>${esc(heading)}</h1><p>${esc(route.description)}</p></article>` +
-    `<section aria-label="Soluções"><ul>${related}</ul></section>` +
-    `</main>` +
+    `<main style="min-height:100vh;background:#02071a;color:#f8fafc;font-family:Poppins,sans-serif;padding:48px 24px;box-sizing:border-box">` +
+    `<div style="max-width:960px;margin:0 auto">` +
+    `<header style="margin-bottom:28px"><nav aria-label="Navegação principal"><ul style="display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0;margin:0">${navLinks}</ul></nav></header>` +
+    `<article><h1 style="font-size:2rem;line-height:1.2;margin:0 0 14px;color:#ffffff">${esc(heading)}</h1><p style="font-size:1.05rem;line-height:1.6;color:#cbd5e1;margin:0 0 28px">${esc(route.description)}</p></article>` +
+    `<section aria-label="Soluções"><ul style="display:grid;gap:8px;list-style:none;padding:0;margin:0">${related}</ul></section>` +
+    `</div></main>` +
     `</app-root>`;
 }
 

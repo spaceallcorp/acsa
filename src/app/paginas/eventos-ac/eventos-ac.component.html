@@ -1,58 +1,93 @@
-<app-menu></app-menu>
-<div class="fundo-cabecalho">
+<div class="evp-page">
+  <app-menu></app-menu>
 
-    <div class=" gradiente-texto-cabecalho">
+  <!-- Obsidian-Navy Events Hero Banner -->
+  <header class="evp-hero" role="banner">
+    <div class="evp-hero-overlay" aria-hidden="true"></div>
+    <div class="evp-hero-content">
+      <div class="uk-container">
+        <div class="evp-hero-inner">
+          <span class="evp-hero-badge">
+            <span class="evp-badge-dot" aria-hidden="true"></span>
+            <span>{{ 'eventos_titulo_pagina' | translate }} &middot; Agenda Global</span>
+          </span>
 
-        <div class="  conteudo-cabecalho uk-margin-medium-top ">
-            <div class="uk-container uk-margin-large-bottom">
-                <img class=" logo-cabecalho-pagina" src="img/layout/logo-cabecalho-pagina.png">
-                <h4 class="" style="color:white">{{ 'eventos_titulo_pagina' | translate }}</h4>
-                <h1 style="color:white; font-weight: bolder;">{{ 'eventos_conectando_mundo' | translate }}</h1>
-            </div>
+          <h1 class="evp-hero-title">
+            {{ 'eventos_conectando_mundo' | translate }}
+          </h1>
 
+          <p class="evp-hero-subtext">
+            {{ 'fique.atento' | translate }}
+            <span class="evp-hero-accent">{{ 'onde.eventos' | translate }}</span>
+            {{ 'onde.presente' | translate }}.
+          </p>
         </div>
+      </div>
+    </div>
+  </header>
 
+  <!-- Dark Obsidian-Navy Editorial Events Stage -->
+  <main class="evp-main">
+    <div class="evp-stage-bg" aria-hidden="true">
+      <div class="evp-horizon-glow"></div>
+
+      <div class="evp-stage-cols">
+        <span class="evp-col-rule"><i class="evp-col-tick"></i></span>
+        <span class="evp-col-rule"><i class="evp-col-tick"></i></span>
+        <span class="evp-col-rule"><i class="evp-col-tick"></i></span>
+        <span class="evp-col-rule"><i class="evp-col-tick"></i></span>
+        <span class="evp-col-rule"><i class="evp-col-tick"></i></span>
+        <span class="evp-col-rule"><i class="evp-col-tick"></i></span>
+      </div>
+
+      <div class="evp-stage-lines"></div>
+      <div class="evp-stage-sweep"></div>
+      <div class="evp-lower-glow"></div>
     </div>
 
-</div>
+    <div class="uk-container evp-main-inner">
+      <!-- Switcher Header Bar -->
+      <div class="evp-bar-head">
+        <nav class="evp-tabs-wrap" aria-label="Categorias de eventos">
+          <ul class="evp-tabs" uk-switcher="connect: #evp-switcher; animation: uk-animation-fade">
+            <li>
+              <button type="button" class="evp-tab">
+                <svg class="evp-tab-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+                <span>{{ 'proximos_eventos' | translate }}</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="evp-tab">
+                <svg class="evp-tab-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8" />
+                </svg>
+                <span>{{ 'paineis_eventos' | translate }}</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
 
+      <!-- Switcher Panels -->
+      <div id="evp-switcher" class="uk-switcher evp-panels">
+        <section class="evp-panel" [attr.aria-label]="'proximos_eventos' | translate">
+          <app-eventos-listar></app-eventos-listar>
+        </section>
 
-<div class="fundo-cronologia-abas ">
-
-    <div class="uk-container">
-
-        <div class="uk-margin-small-left uk-margin-small-right uk-margin-large-top ">
-
-            <ul class="uk-subnav uk-subnav-pill" uk-switcher>
-                <li style="font-weight: bold"><a class="texto-abas-cronologia uk-padding">{{ 'proximos_eventos' | translate }}</a></li>
-                <li><a class="texto-abas-cronologia">{{ 'paineis_eventos' | translate }}</a></li>
-
-
-            </ul>
-
-            <div class="uk-switcher uk-margin ">
-                <div class=" slider-container uk-position-relative uk-margin-large-top uk-margin-large-bottom uk-visible-toggle uk-light"
-                    tabindex="-1" uk-slider="autoplay: true; autoplay-interval: 3000; pause-on-hover: false">
-
-
-                        <app-eventos-listar></app-eventos-listar>
-
-
-                </div>
-
-                <div class=" slider-container uk-position-relative uk-margin-large-top uk-margin-large-bottom uk-visible-toggle uk-light"
-                    tabindex="-1" uk-slider="autoplay: true; autoplay-interval: 3000; pause-on-hover: false">
-
-                <app-paineis-listar></app-paineis-listar>
-
-                </div>
-
-
-
-
-            </div>
-        </div>
-
+        <section class="evp-panel" [attr.aria-label]="'paineis_eventos' | translate">
+          <app-paineis-listar></app-paineis-listar>
+        </section>
+      </div>
     </div>
+  </main>
+
+  <div class="evp-footer-wrap">
+    <app-rodape></app-rodape>
+  </div>
 </div>
-<app-rodape></app-rodape>

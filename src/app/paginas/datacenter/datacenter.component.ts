@@ -1,67 +1,106 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, OnDestroy, ViewChild, signal } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MenuComponent } from '../../layout/menu/menu.component';
 import { RodapeComponent } from '../../layout/rodape/rodape.component';
-import { CommonModule } from '@angular/common';
-import { FormsModule, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TranslatePipe } from '@ngx-translate/core';
-import { TranslateService } from '@ngx-translate/core';
-import { Router } from '@angular/router';
-import UIkit from 'uikit';
 import { Ad2Component } from '../../layout/ad2/ad2.component';
 
 @Component({
   selector: 'app-datacenter',
   imports: [
     TranslatePipe,
+    RouterLink,
     MenuComponent,
     RodapeComponent,
-    CommonModule,
     ReactiveFormsModule,
-    Ad2Component
+    Ad2Component,
   ],
   templateUrl: './datacenter.component.html',
-  styleUrl: './datacenter.component.css'
+  styleUrl: './datacenter.component.css',
 })
-export class DatacenterComponent {
-  useLanguage(language: string): void {
-      this.translate.use(language);
-  }
-  
-  visitForm: FormGroup;
-  constructor(private translate: TranslateService, private fb: FormBuilder, private router: Router) {
+export class DatacenterComponent implements OnDestroy {
+  @ViewChild('visitDialog')
+  private visitDialog?: ElementRef<HTMLDialogElement>;
 
+  readonly visitModalOpen = signal(false);
+  readonly visitForm: FormGroup;
+
+  constructor(
+    private readonly translate: TranslateService,
+    private readonly fb: FormBuilder,
+    private readonly router: Router
+  ) {
     this.visitForm = this.fb.group({
-      nome: ['', Validators.required],
-     
-      email: ['', [Validators.required, Validators.email, Validators.pattern(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/)]],
-  
-
+      nome: ['', [Validators.required, Validators.minLength(2)]],
+      email: [
+        '',
+        [
+          Validators.required,
+          Validators.email,
+          Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/),
+        ],
+      ],
+      datacenter: ['angonap2', Validators.required],
     });
-
-
-
   }
 
+  useLanguage(language: string): void {
+    this.translate.use(language);
+  }
 
-  submitForm(event: Event) {
+  openVisitModal(): void {
+    const dialog = this.visitDialog?.nativeElement;
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
+    this.visitModalOpen.set(true);
+    this.setBodyScrollLock(true);
+  }
+
+  closeVisitModal(): void {
+    const dialog = this.visitDialog?.nativeElement;
+    if (dialog?.open) {
+      dialog.close();
+    }
+    this.visitModalOpen.set(false);
+    this.setBodyScrollLock(false);
+  }
+
+  onVisitDialogClosed(): void {
+    this.visitModalOpen.set(false);
+    this.setBodyScrollLock(false);
+  }
+
+  onVisitBackdropClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) {
+      this.closeVisitModal();
+    }
+  }
+
+  submitForm(event: Event): void {
     event.preventDefault();
-
     this.visitForm.markAllAsTouched();
 
-
     if (this.visitForm.invalid) {
-      window.alert(this.translate.instant('form_preencha_obrigatorios'));
       return;
     }
 
-      // Redirect to the desired URL if the form is valid
-      this.router.navigate(['/angonap2']); // Change to your desired route
+    this.closeVisitModal();
+    this.router.navigate(['/angonap2']);
+  }
 
-       // Close the UIkit modal
-  UIkit.modal('#modal-visita').hide();
+  ngOnDestroy(): void {
+    const dialog = this.visitDialog?.nativeElement;
+    if (dialog?.open) {
+      dialog.close();
+    }
+    this.setBodyScrollLock(false);
+  }
 
-}   
-  
-
-
+  private setBodyScrollLock(locked: boolean): void {
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.style.overflow = locked ? 'hidden' : '';
+    }
+  }
 }

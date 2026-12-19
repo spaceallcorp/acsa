@@ -2,58 +2,84 @@
 <app-slider></app-slider>
 <app-servicos></app-servicos>
 
-<app-angolacables></app-angolacables>
-<app-numeros></app-numeros>
-<app-certificacoes></app-certificacoes>
-
-<app-telcables></app-telcables>
-
-
-<div>
-  <hr style="border: none; height: 8px; background-color: #28C1FD; margin: 20px 0; width: 100%;">
+<div class="home-band">
+  @defer (on viewport; prefetch on idle) {
+    <app-angolacables></app-angolacables>
+  } @placeholder {
+    <div class="home-ph home-ph-light" style="min-height: 460px" aria-hidden="true"></div>
+  }
 </div>
 
-<app-ad></app-ad>
-
-
-<app-eventos></app-eventos>
-
-<app-parceiros></app-parceiros>
-<app-blog></app-blog>
-<app-ad2></app-ad2>
-<app-rodape></app-rodape>
-
-<!-- <app-chat></app-chat>   -->
-
-
-
-
-
-
-<!--
-
-
-<app-angolacables></app-angolacables>
-<div class="uk-container uk-margin-large-top">
-  <img class="border" src="img/ac-partner-banner.jpeg">
+<div class="home-band">
+  @defer (on viewport; prefetch on idle) {
+    <app-numeros></app-numeros>
+  } @placeholder {
+    <div class="home-ph home-ph-dark" style="min-height: 280px" aria-hidden="true"></div>
+  }
 </div>
 
-<app-categorias></app-categorias>
-
-<app-parceiros></app-parceiros>
-<app-blog></app-blog>
-<div  class=" fundo-cta uk-container uk-margin-large-top uk-margin-large-bottom">
-<h1 style="color: white;" class="uk-text-center uk-margin-large-top">Entre em <b>contacto</b></h1>
-<h2 style="color: white;" class="uk-text-center uk-margin-large-top">Qualquer questão que tiver ou informação que precisar,
-  estaremos disponíveis para responder.</h2>
-  <div class="uk-text-center">
-      
-<a href="#"> <button class="  uk-button-large uk-button-primary uk-border-pill">ENTRAR EM CONTACTO</button></a>
-
+<div class="home-band">
+  @defer (on viewport; prefetch on idle) {
+    <app-certificacoes></app-certificacoes>
+  } @placeholder {
+    <div class="home-ph home-ph-light" style="min-height: 360px" aria-hidden="true"></div>
+  }
 </div>
+
+<div class="home-band">
+  @defer (on viewport; prefetch on idle) {
+    <app-telcables></app-telcables>
+  } @placeholder {
+    <div class="home-ph home-ph-dark" style="min-height: 460px" aria-hidden="true"></div>
+  }
 </div>
-<app-rodape></app-rodape>
 
+<div class="ac-divider" aria-hidden="true"></div>
 
+<div class="home-band">
+  @defer (on viewport; prefetch on idle) {
+    <app-ad></app-ad>
+  } @placeholder {
+    <div class="home-ph home-ph-light" style="min-height: 420px" aria-hidden="true"></div>
+  }
+</div>
 
--->
+<div class="home-band">
+  @defer (on viewport; prefetch on idle) {
+    <app-eventos></app-eventos>
+  } @placeholder {
+    <div class="home-ph home-ph-dark" style="min-height: 520px" aria-hidden="true"></div>
+  }
+</div>
+
+<div class="home-band">
+  @defer (on viewport; prefetch on idle) {
+    <app-parceiros></app-parceiros>
+  } @placeholder {
+    <div class="home-ph home-ph-light" style="min-height: 280px" aria-hidden="true"></div>
+  }
+</div>
+
+<div class="home-band">
+  @defer (on viewport; prefetch on idle) {
+    <app-blog></app-blog>
+  } @placeholder {
+    <div class="home-ph home-ph-light" style="min-height: 560px" aria-hidden="true"></div>
+  }
+</div>
+
+<div class="home-band">
+  @defer (on viewport; prefetch on idle) {
+    <app-ad2></app-ad2>
+  } @placeholder {
+    <div class="home-ph home-ph-dark" style="min-height: 320px" aria-hidden="true"></div>
+  }
+</div>
+
+<div class="home-band">
+  @defer (on viewport; prefetch on idle) {
+    <app-rodape></app-rodape>
+  } @placeholder {
+    <div class="home-ph home-ph-dark" style="min-height: 460px" aria-hidden="true"></div>
+  }
+</div>

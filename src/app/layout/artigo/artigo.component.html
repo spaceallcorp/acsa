@@ -1,87 +1,276 @@
-<app-menu></app-menu>
+<div class="art-page">
+  <app-menu></app-menu>
 
-<div *ngIf="post.imageUrl" class="hero-section" [ngStyle]="{'background-image': 'url(' + post.imageUrl + ')'}">
-  <div class="overlay">
-    <div class="uk-container">
-      <h2 class="title">
-        {{ post.title }}
-      </h2>
-    </div>
-  </div>
-</div>
-
-
-
-
-<div>
-  <div class="fundo-artigo" *ngIf="post; else loading">
-
-
-
-    <div class="uk-container">
-      <div class="uk-grid-large uk-margin-large-bottom" uk-grid>
-        <div class="uk-width-expand">
-          <article style="color:white" class="uk-article uk-margin-large-top">
-            <div class="">
-              <p style="font-size: 0.9rem; color: #A2A2B2;">{{ 'artigo.escrito_por' | translate }}:
-                <b style="color: white;"> {{ post.author}} </b>
-              </p>
-
-
-              <p style="color: #A2A2B2;">{{ 'publicado_em' | translate }}: <b style="color: white;"> {{ post.createdAt?.toDate() | date:
-                  'dd/MM/yyyy' }} </b></p>
-
-            </div>
-            <div class="uk-article " [innerHTML]="safeContent"></div>
-          </article>
+  @if (loading()) {
+    <!-- Loading Shimmer Skeleton -->
+    <div class="art-skeleton-hero" aria-busy="true" aria-label="A carregar artigo">
+      <div class="uk-container">
+        <div class="art-skel-pill"></div>
+        <div class="art-skel-title"></div>
+        <div class="art-skel-title art-skel-title--short"></div>
+        <div class="art-skel-meta-row">
+          <div class="art-skel-chip"></div>
+          <div class="art-skel-chip"></div>
+          <div class="art-skel-chip"></div>
         </div>
-
-        <aside style="color:white;padding: 30px; border-radius: 8px;"
-          class="fundo-mais-artigos uk-width-1-3@m uk-margin-large-top uk-margin-left">
-          <h4 style="color:white"><span>{{ 'mais_artigos' | translate }}</span></h4>
-
-          @if (posts$ | async; as posts) {
-          <ul class="uk-list uk-list-divider">
-            @for (relatedPost of posts; track relatedPost.id) {
-            @if (relatedPost.id !== post?.id) {
-            <li>
-              <div>
-                <div class="uk-grid-small" uk-grid>
-                  <div>
-                    <img class="foto-mais-artigos uk-border-rounded" [src]="relatedPost.imageUrl"
-                      alt="Imagem de {{ relatedPost.title }}" width="60" height="60" style="object-fit: cover;" />
-                  </div>
-                  <div class="uk-width-expand">
-                    <a [routerLink]="['/artigo', relatedPost.id]" style="text-decoration: none;">
-                      <p style="color: rgba(40, 193, 253, 1)" class="uk-margin-remove-bottom">
-                        {{ relatedPost.title }}
-                      </p>
-                    </a>
-                    <p [innerHTML]="post.content | truncate:100:true" style="color: #A2A2B2;" class="uk-text-meta uk-margin-remove-top">
-                      
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </li>
-            }
-            }
-
-            <div class="uk-margin uk-text-center">
-              <a class="uk-margin-large-top" style="color: rgba(40, 193, 253, 1);" routerLink="/blog">{{ 'artigo.ver_todos' | translate }}</a>
-            </div>
-          </ul>
-          }
-        </aside>
       </div>
     </div>
-  </div>
 
-  <ng-template #loading>
-    <div class="uk-flex uk-flex-center uk-margin-large-top">
-      <div uk-spinner></div>
+    <div class="art-stage">
+      <div class="uk-container art-stage-inner">
+        <div class="art-layout">
+          <div class="art-skel-body"></div>
+          <div class="art-skel-side"></div>
+        </div>
+      </div>
     </div>
-  </ng-template>
-</div>
+  } @else if (post) {
+    <!-- Command Editorial Hero -->
+    <header
+      class="art-hero"
+      [class.art-hero--no-cover]="!post.imageUrl"
+      [style.backgroundImage]="post.imageUrl ? 'url(' + post.imageUrl + ')' : null"
+      role="banner"
+    >
+      <div class="art-hero-overlay" aria-hidden="true"></div>
+      <div class="art-hero-content">
+        <div class="uk-container">
+          <div class="art-hero-inner">
+            <div class="art-hero-top">
+              <a routerLink="/blog" class="art-back-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+                <span>Blog</span>
+              </a>
 
-<app-rodape></app-rodape>
+              <span class="art-hero-badge">
+                <span>Editorial</span>
+              </span>
+            </div>
+
+            <h1 class="art-hero-title">{{ post.title }}</h1>
+
+            <div class="art-meta-strip">
+              <div class="art-meta-group">
+                <span class="art-meta-chip">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                  <span class="art-meta-label">{{ 'artigo.escrito_por' | translate }}:</span>
+                  <strong class="art-meta-value">{{ post.author || 'Angola Cables' }}</strong>
+                </span>
+
+                @if (post.createdAt) {
+                  <time class="art-meta-chip">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                    <span class="art-meta-label">{{ 'publicado_em' | translate }}:</span>
+                    <strong class="art-meta-value">
+                      {{ (post.createdAt?.toDate ? post.createdAt.toDate() : post.createdAt) | date: 'dd/MM/yyyy' }}
+                    </strong>
+                  </time>
+                }
+
+                <span class="art-meta-chip">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <strong class="art-meta-value">{{ readingMinutes }} min</strong>
+                </span>
+              </div>
+
+              <button type="button" class="art-share-btn" (click)="copyArticleLink()">
+                @if (linkCopied()) {
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Link copiado</span>
+                } @else {
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3" />
+                    <circle cx="6" cy="12" r="3" />
+                    <circle cx="18" cy="19" r="3" />
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                  </svg>
+                  <span>Partilhar</span>
+                }
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Editorial Reading Stage -->
+    <main class="art-stage">
+      <div class="art-stage-bg" aria-hidden="true">
+        <div class="art-horizon-glow"></div>
+        <div class="art-editorial-cols">
+          <span class="art-col-rule"></span>
+          <span class="art-col-rule"></span>
+          <span class="art-col-rule"></span>
+          <span class="art-col-rule"></span>
+        </div>
+        <div class="art-lower-glow"></div>
+      </div>
+
+      <div class="uk-container art-stage-inner">
+        <div class="art-layout">
+          <!-- Main Article Column -->
+          <article class="art-article-shell">
+            @if (post.imageUrl) {
+              <figure class="art-cover-figure">
+                <img class="art-cover-img" [src]="post.imageUrl" [alt]="post.title" />
+              </figure>
+            }
+
+            <div class="art-prose" [innerHTML]="safeContent"></div>
+
+            <!-- Article Footer Actions -->
+            <footer class="art-article-foot">
+              <a routerLink="/blog" class="art-btn art-btn-ghost">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+                <span>{{ 'artigo.ver_todos' | translate }}</span>
+              </a>
+
+              <div class="art-foot-actions">
+                <button type="button" class="art-btn art-btn-ghost" (click)="copyArticleLink()">
+                  @if (linkCopied()) {
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Link copiado</span>
+                  } @else {
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    </svg>
+                    <span>Copiar link</span>
+                  }
+                </button>
+
+                <a routerLink="/contacto" class="art-btn art-btn-primary">
+                  <span>{{ 'contato' | translate }}</span>
+                  <svg class="art-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Sticky Related Articles Sidebar -->
+          <aside class="art-sidebar" [attr.aria-label]="'mais_artigos' | translate">
+            <div class="art-sidebar-card">
+              <div class="art-sidebar-head">
+                <h2 class="art-sidebar-title">{{ 'mais_artigos' | translate }}</h2>
+              </div>
+
+              @if (posts$ | async; as posts) {
+                <ul class="art-related-list">
+                  @for (relatedPost of posts; track relatedPost.id || $index) {
+                    @if (relatedPost.id !== post.id) {
+                      <li>
+                        <a [routerLink]="['/artigo', relatedPost.id]" class="art-related-item">
+                          <div class="art-related-thumb">
+                            @if (relatedPost.imageUrl) {
+                              <img
+                                class="art-related-img"
+                                [src]="relatedPost.imageUrl"
+                                [alt]="relatedPost.title"
+                                loading="lazy"
+                              />
+                            } @else {
+                              <span class="art-related-fallback" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                                  <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z" />
+                                </svg>
+                              </span>
+                            }
+                          </div>
+
+                          <div class="art-related-copy">
+                            <h3 class="art-related-title">{{ relatedPost.title }}</h3>
+                            @if (relatedPost.content) {
+                              <p class="art-related-excerpt" [innerHTML]="relatedPost.content | truncate:90:true"></p>
+                            }
+                          </div>
+                        </a>
+                      </li>
+                    }
+                  }
+                </ul>
+              } @else {
+                <div class="art-related-skeletons" aria-hidden="true">
+                  <div class="art-related-skel"></div>
+                  <div class="art-related-skel"></div>
+                  <div class="art-related-skel"></div>
+                </div>
+              }
+
+              <div class="art-sidebar-foot">
+                <a routerLink="/blog" class="art-sidebar-cta">
+                  <span>{{ 'artigo.ver_todos' | translate }}</span>
+                  <svg class="art-arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  } @else if (notFound()) {
+    <!-- Not Found State -->
+    <main class="art-stage art-stage--empty">
+      <div class="uk-container art-stage-inner">
+        <div class="art-empty-card">
+          <div class="art-empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+              <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z" />
+            </svg>
+          </div>
+          <h1 class="art-empty-title">Artigo não encontrado</h1>
+          <p class="art-empty-text">
+            O conteúdo que procura pode ter sido movido ou removido. Explore todos os artigos publicados no nosso blog.
+          </p>
+          <a routerLink="/blog" class="art-btn art-btn-primary">
+            <span>{{ 'artigo.ver_todos' | translate }}</span>
+            <svg class="art-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </main>
+  }
+
+  <div class="art-footer-wrap">
+    <app-rodape></app-rodape>
+  </div>
+</div>

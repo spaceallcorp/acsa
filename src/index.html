@@ -34,13 +34,16 @@
   <meta name="keywords"
     content="Angola Cables, AC, Angola-cables, ACables, TelCables, TelCables Europe, TelCables Brasil, TelCables Bermudas, TelCables Nigeria, Tel Cables South Africa, Tel Cables Madeira, SACS, Southern Atlantic Cable System, Angola, Telecomunicações, Angonap, Angonix, Fortaleza, Clouds2Africa, Host2Africa, Conectividade, Acesso a Internet, Data Center, IP Exchange, DIA, MPLS, SD-WAN, IPX">
 
+  <!-- Preload Hero LCP image for immediate first paint -->
+  <link rel="preload" as="image" href="/img/mapas/angolacablesmapa-geral-032026.webp" fetchpriority="high" />
+
   <!-- UIkit CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.17/dist/css/uikit.min.css" />
 
-  <!-- Fonts -->
+  <!-- Fonts (only active weights to minimize FOUT and network overhead) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Sora:wght@100..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Network Maps (deferred to avoid blocking first paint) -->
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -72,8 +75,8 @@
 <body>
   <app-root></app-root>
 
-  <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.17/dist/js/uikit.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.17/dist/js/uikit-icons.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/uikit@3.21.17/dist/js/uikit.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/uikit@3.21.17/dist/js/uikit-icons.min.js"></script>
 </body>
 
 </html>

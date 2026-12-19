@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -54,6 +54,7 @@ export interface EnrichedSpotlight {
   imports: [RouterLink, TranslatePipe],
   templateUrl: './servicos.component.html',
   styleUrl: './servicos.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ServicosComponent {
   private readonly translate = inject(TranslateService);
@@ -104,7 +105,7 @@ export class ServicosComponent {
         {
           id: 'ipt',
           productId: 'ip_transit',
-          image: 'img/banner-iptransit-fix-2.jpg',
+          image: 'img/banner-iptransit-fix-2.webp',
           titleKey: 'ipt',
           descKey: 'ipt.desc',
           longDescKey: 'ip_transit_descricao',
@@ -125,7 +126,7 @@ export class ServicosComponent {
         {
           id: 'iplc',
           productId: 'international_private_leased_circuit',
-          image: 'img/iptransit.png',
+          image: 'img/iptransit.webp',
           titleKey: 'iplc',
           descKey: 'iplc.desc',
           longDescKey: 'transporte_descricao',
@@ -145,7 +146,7 @@ export class ServicosComponent {
         {
           id: 'remote-peering',
           productId: 'remote_peering',
-          image: 'img/peering.jpg',
+          image: 'img/peering.webp',
           titleKey: 'remote.peering',
           descKey: 'remote-peering.desc',
           longDescKey: 'remote_peering_descricao',
@@ -231,7 +232,7 @@ export class ServicosComponent {
         {
           id: 'acloud',
           productId: 'acloud_connect',
-          image: 'img/banner-cloud-2.jpg',
+          image: 'img/banner-cloud-2.webp',
           titleKey: 'acloud',
           descKey: 'acloud.desc',
           longDescKey: 'acloud_connect_descricao',
@@ -251,7 +252,7 @@ export class ServicosComponent {
         {
           id: 'data-center',
           productId: 'colocation',
-          image: 'img/datacenter-1.png',
+          image: 'img/datacenter-1.webp',
           titleKey: 'data-center',
           descKey: 'data-center.desc',
           longDescKey: 'angonap_card_descricao',
@@ -319,7 +320,7 @@ export class ServicosComponent {
         {
           id: 'kubernetes',
           productId: 'managed_kubernetes',
-          image: 'img/servicos/kubernetes.png',
+          image: 'img/servicos/kubernetes.webp',
           titleKey: 'kubernetes',
           descKey: 'kubernetes.desc',
           longDescKey: 'kubernetes_descricao',

@@ -1,153 +1,212 @@
-<div class="uk-container uk-margin-top uk-margin-bottom">
-  @if (vagas$ | async; as vagas) {
-  @if (vagas.length > 0) {
-  <div class="uk-grid uk-child-width-1-3@m uk-grid-medium" uk-grid>
-    @for (vaga of vagas; track vaga.id) {
-    <div>
-      <div class="uk-card uk-card-body uk-padding-remove">
-        <div class="uk-height-medium uk-width-medium border uk-background-cover uk-flex uk-flex-bottom uk-light"
-          style="aspect-ratio: 1/1; cursor: pointer;" [style.background-image]="'url(' + vaga.imageUrl + ')'"
-          (click)="openModal(vaga)">
-          <div class="uk-padding-small gradiente-nome-vaga uk-border-rounded uk-text-left">
-            <b style="color:#fff ; " class="uk-card-title uk-text-left">{{ vaga.posicao }}</b>
+<div class="vl-wrap">
+  <div class="uk-container">
+    @if (isLoading()) {
+      <!-- Loading Skeletons -->
+      <div class="vl-grid" aria-busy="true">
+        @for (item of [1, 2, 3]; track item) {
+          <div class="vl-skel">
+            <div class="vl-skel-media"></div>
+            <div class="vl-skel-body">
+              <div class="vl-skel-line vl-skel-sm"></div>
+              <div class="vl-skel-line vl-skel-lg"></div>
+              <div class="vl-skel-line vl-skel-md"></div>
+            </div>
           </div>
-        </div>
+        }
       </div>
-    </div>
+    } @else if (vagas().length > 0) {
+      <!-- Filter & Search Bar -->
+      <div class="vl-toolbar">
+        <div class="vl-search">
+          <svg class="vl-search-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" class="vl-search-in" [value]="searchTerm()" (input)="onSearchInput($event)"
+            placeholder="Pesquisar vaga ou departamento..." aria-label="Pesquisar vaga" />
+        </div>
+
+        @if (departments().length > 1) {
+          <div class="vl-depts" role="tablist" aria-label="Departamentos">
+            <button type="button" role="tab" class="vl-dept" [class.on]="selectedDept() === 'all'"
+              [attr.aria-selected]="selectedDept() === 'all'" (click)="selectDepartment('all')">
+              Todas ({{ vagas().length }})
+            </button>
+            @for (dept of departments(); track dept) {
+              <button type="button" role="tab" class="vl-dept" [class.on]="selectedDept() === dept"
+                [attr.aria-selected]="selectedDept() === dept" (click)="selectDepartment(dept)">
+                {{ dept }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      @if (filteredVagas().length > 0) {
+        <div class="vl-grid">
+          @for (vaga of filteredVagas(); track vaga.id || vaga.posicao) {
+            <button type="button" class="vl-card vl-col" (click)="openVaga(vaga)">
+              <div class="vl-media">
+                <img [src]="vaga.imageUrl || '/img/vaga.webp'" [alt]="vaga.posicao" class="vl-img" loading="lazy" />
+                <div class="vl-scrim" aria-hidden="true"></div>
+                @if (vaga.departamento) {
+                  <span class="vl-dept-badge">{{ vaga.departamento }}</span>
+                }
+              </div>
+
+              <div class="vl-body vl-col">
+                <h3 class="vl-title">{{ vaga.posicao }}</h3>
+                <div class="vl-foot">
+                  <span class="vl-cta">
+                    <span>Ver detalhes</span>
+                    <svg class="vl-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </button>
+          }
+        </div>
+      } @else {
+        <div class="vl-empty vl-col">
+          <p class="vl-empty-t">Nenhuma vaga corresponde aos filtros atuais.</p>
+          <button type="button" class="vl-btn vl-btn-c" (click)="clearFilters()">Limpar filtros</button>
+        </div>
+      }
+    } @else {
+      <!-- Empty State -->
+      <div class="vl-empty vl-col">
+        <span class="vl-empty-ic" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" />
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+          </svg>
+        </span>
+        <h3 class="vl-empty-h">Não existem vagas disponíveis no momento</h3>
+        <p class="vl-empty-t">Regresse noutra altura ou entre em contacto connosco para partilhar o seu perfil profissional.</p>
+        <a routerLink="/contacto" class="vl-btn vl-btn-c">{{ 'contacto_titulo_pagina' | translate }}</a>
+      </div>
     }
   </div>
-  } @else {
-  <div class="uk-text-center uk-margin-large-top uk-margin-large-bottom">
-    <p class="uk-text-large uk-margin-large-top uk-margin-large-bottom">Não existem vagas disponíveis! Regresse noutra
-      altura</p>
-  </div>
-  }
+</div>
 
-  <!-- Modal for vaga details -->
-  @if (selectedVaga) {
-  <div id="vaga-modal" uk-modal>
-    <div class="uk-modal-dialog uk-border-rounded" style="border-radius: 15px; overflow: hidden;">
-      <!-- Modal header with image -->
-      <div class="uk-position-relative uk-background-cover uk-light"
-        [style.background-image]="'url(' + selectedVaga.imageUrl + ')'" style="height: 200px;">
-        <div class="uk-overlay  uk-position-bottom uk-padding-small"
-          style="background: linear-gradient(to top, rgba(0, 0, 78, 0.918), rgba(0, 0, 78, 0.918), rgba(0, 0, 255, 0));">
-          <h2 style="font-weight: 800" class="uk-modal-title uk-margin-small-left">{{ selectedVaga.posicao }}</h2>
-          <p class="uk-margin-remove">{{ selectedVaga.departamento }}</p>
+<!-- Native Top-Layer Job Details & Application Dialog -->
+<dialog #vagaDialog class="vl-dlg" (close)="onDialogClosed()" (click)="onBackdropClick($event)">
+  @if (selectedVaga(); as vaga) {
+    <div class="vl-dlg-shell vl-top vl-col">
+      <!-- Banner Header -->
+      <header class="vl-dlg-hero">
+        <img [src]="vaga.imageUrl || '/img/vaga.webp'" [alt]="vaga.posicao" class="vl-dlg-bg" />
+        <div class="vl-dlg-ov" aria-hidden="true"></div>
+
+        <button type="button" class="vl-close" (click)="closeDialog()" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="vl-dlg-hero-in vl-col">
+          @if (vaga.departamento) {
+            <span class="vl-dept-badge vl-badge-inline">{{ vaga.departamento }}</span>
+          }
+          <h2 class="vl-dlg-title">{{ vaga.posicao }}</h2>
         </div>
-        <button style="color:white; border-radius: 50%;  " class=" uk-modal-close-default uk-border-pill" type="button"
-          uk-close></button>
-      </div>
+      </header>
 
-      <!-- Modal body with responsibilities -->
-      <div class="uk-modal-body uk-padding">
-        <h4 class="uk-text-bold">Principais responsabilidades</h4>
-        <div class="responsibilities-content" [innerHTML]="getSafeContent()"></div>
-      </div>
+      @if (dialogMode() === 'details') {
+        <!-- Step 1: Role Responsibilities -->
+        <div class="vl-dlg-body">
+          <h3 class="vl-dlg-sub">Principais responsabilidades</h3>
+          <div class="vl-prose" [innerHTML]="getSafeContent(vaga)"></div>
+        </div>
 
-      <div class="uk-modal-footer uk-text-center" style="background: transparent; padding-bottom: 20px;">
-        <button uk-toggle="target: #modal-vaga-form-1"
-          class="uk-button uk-button-primary uk-width-1-1 uk-border-pill uk-margin-small-bottom"
-          style="padding: 12px; font-size: 16px; background: #1AB8DD; border: none; color:#02002B"><b>Se candidatar a
-            esta vaga</b></button>
-      </div>
-    </div>
-  </div>
+        <footer class="vl-dlg-ft">
+          <button type="button" class="vl-btn vl-btn-g" (click)="closeDialog()">Fechar</button>
+          <button type="button" class="vl-btn vl-btn-c" (click)="switchToApply()">
+            <span>Candidatar-se a esta vaga</span>
+            <svg class="vl-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </button>
+        </footer>
+      } @else {
+        <!-- Step 2: Application Form -->
+        <div class="vl-dlg-body">
+          @if (applyStatus() === 'success') {
+            <div class="vl-alert vl-alert-ok">
+              <strong>{{ 'success_title' | translate }}</strong>
+              <span>{{ 'somos_rapidos_responder' | translate }}</span>
+            </div>
+          } @else if (applyStatus() === 'error') {
+            <div class="vl-alert vl-alert-err">
+              <strong>{{ 'error_title' | translate }}</strong>
+              <span>{{ 'error_message' | translate }}</span>
+            </div>
+          }
 
-  <div id="modal-vaga-form-1" uk-modal>
-    <div class="uk-modal-dialog uk-border-rounded  fundo-form  " style="border-radius: 15px; overflow: hidden;">
-      <!-- Corpo do modal -->
-      <div class="uk-modal-body ">
-        <div class="uk-width-expand  ">
-          <form [formGroup]="contactForm" (ngSubmit)="submitForm($event)" class="uk-grid-small uk-padding" uk-grid>
-            <h3 style="color:rgba(24, 24, 50, 1); font-weight: bold;">{{ selectedVaga.posicao }}</h3>
+          <form [formGroup]="contactForm" (ngSubmit)="submitForm($event)" class="vl-form vl-col" novalidate>
+            <div class="vl-g2">
+              <div class="vl-field vl-col">
+                <label class="vl-label" for="vl-firstName">{{ 'primeiro_nome_label' | translate }}</label>
+                <input id="vl-firstName" type="text" class="vl-input" [class.vl-err]="hasError('firstName')"
+                  formControlName="firstName" autocomplete="given-name" />
+                @if (hasError('firstName')) {
+                  <span class="vl-err-msg">{{ 'campo_obrigatorio' | translate }}</span>
+                }
+              </div>
 
-            <!-- Primeiro Nome -->
-            <div class="uk-width-1-2@s">
-              <label class="uk-form-label" for="firstName">Primeiro Nome</label>
-              <input style="background-color: #F0F0F8;" class="uk-input uk-border-rounded" id="firstName" type="text"
-                formControlName="firstName" required placeholder="" aria-label="">
-              <div
-                *ngIf="contactForm.get('firstName')?.invalid && (contactForm.get('firstName')?.dirty || contactForm.get('firstName')?.touched)"
-                class="uk-text-danger">
-                <ng-container *ngIf="contactForm.get('firstName')?.errors?.['required']">
-                  {{ 'campo_obrigatorio' | translate }}
-                </ng-container>
-                <ng-container *ngIf="contactForm.get('firstName')?.errors?.['pattern']">
-                  {{ 'formato_invalido' | translate }}
-                </ng-container>
+              <div class="vl-field vl-col">
+                <label class="vl-label" for="vl-lastName">{{ 'ultimo_nome_label' | translate }}</label>
+                <input id="vl-lastName" type="text" class="vl-input" [class.vl-err]="hasError('lastName')"
+                  formControlName="lastName" autocomplete="family-name" />
+                @if (hasError('lastName')) {
+                  <span class="vl-err-msg">{{ 'campo_obrigatorio' | translate }}</span>
+                }
               </div>
             </div>
 
-            <!-- Último Nome -->
-            <div class="uk-width-1-2@s">
-              <label class="uk-form-label" for="lastName">Último Nome</label>
-              <input style="background-color: #F0F0F8;" class="uk-input uk-border-rounded" id="lastName" type="text"
-                formControlName="lastName" required />
-              <div
-                *ngIf="contactForm.get('lastName')?.invalid && (contactForm.get('lastName')?.dirty || contactForm.get('lastName')?.touched)"
-                class="uk-text-danger">
-                <ng-container *ngIf="contactForm.get('lastName')?.errors?.['required']">
-                  {{ 'campo_obrigatorio' | translate }}
-                </ng-container>
-                <ng-container *ngIf="contactForm.get('lastName')?.errors?.['pattern']">
-                  {{ 'formato_invalido' | translate }}
-                </ng-container>
-              </div>
+            <div class="vl-field vl-col">
+              <label class="vl-label" for="vl-email">{{ 'email_label' | translate }}</label>
+              <input id="vl-email" type="email" class="vl-input" [class.vl-err]="hasError('email')"
+                formControlName="email" autocomplete="email" />
+              @if (hasError('email')) {
+                <span class="vl-err-msg">
+                  @if (contactForm.get('email')?.errors?.['required']) {
+                    {{ 'campo_obrigatorio' | translate }}
+                  } @else {
+                    {{ 'formato_invalido_email' | translate }}
+                  }
+                </span>
+              }
             </div>
 
-            <!-- E-mail -->
-            <div class="uk-width-1-1">
-              <label class="uk-form-label" for="email">E-mail</label>
-              <input style="background-color: #F0F0F8;" class="uk-input uk-border-rounded" id="email" type="email"
-                formControlName="email" required />
-              <div
-                *ngIf="contactForm.get('email')?.invalid && (contactForm.get('email')?.dirty || contactForm.get('email')?.touched)"
-                class="uk-text-danger">
-                <ng-container *ngIf="contactForm.get('email')?.errors?.['required']">
-                  {{ 'campo_obrigatorio' | translate }}
-                </ng-container>
-                <ng-container *ngIf="contactForm.get('email')?.errors?.['pattern']">
-                  {{ 'formato_invalido_email' | translate }}
-                </ng-container>
-              </div>
+            <div class="vl-field vl-col">
+              <label class="vl-label" for="vl-message">{{ 'mensagem_label' | translate }}</label>
+              <textarea id="vl-message" rows="5" class="vl-input vl-textarea" [class.vl-err]="hasError('message')"
+                formControlName="message"></textarea>
+              @if (hasError('message')) {
+                <span class="vl-err-msg">{{ 'mensagem_required' | translate }}</span>
+              }
             </div>
 
-            <!-- Mensagem -->
-            <div class="uk-width-1-1">
-              <label class="uk-form-label" for="message"><b>Mensagem</b></label>
-              <textarea style="background-color: #F0F0F8;" class="uk-textarea uk-border-rounded" id="message" rows="5"
-                formControlName="message" required placeholder="" aria-label=""></textarea>
-              <div
-                *ngIf="contactForm.get('message')?.invalid && (contactForm.get('message')?.dirty || contactForm.get('message')?.touched)"
-                class="uk-text-danger">
-                <ng-container *ngIf="contactForm.get('message')?.errors?.['required']">
-                  {{ 'campo_obrigatorio' | translate }}
-                </ng-container>
-                <ng-container *ngIf="contactForm.get('message')?.errors?.['pattern']">
-                  {{ 'formato_invalido' | translate }}
-                </ng-container>
-              </div>
-            </div>
-
-            <div class="uk-width-1-1 uk-flex uk-flex-right">
-              <button style="background-color: #1AB8DD; color:black" class="uk-button uk-button-small uk-border-pill"
-                [disabled]="isSending">
-                <span *ngIf="!isSending"><b>Enviar Candidatura</b></span>
-                <span *ngIf="isSending" uk-spinner></span>
+            <div class="vl-dlg-ft vl-ft-inline">
+              <button type="button" class="vl-btn vl-btn-g" (click)="switchToDetails()">Voltar aos detalhes</button>
+              <button type="submit" class="vl-btn vl-btn-c" [disabled]="isSending()">
+                @if (isSending()) {
+                  <span class="vl-spin" aria-hidden="true"></span>
+                }
+                <span>Enviar Candidatura</span>
               </button>
             </div>
-
-            <progress id="js-progressbar" class="uk-progress" value="0" max="100" hidden></progress>
           </form>
         </div>
-      </div>
+      }
     </div>
-  </div>
   }
-  } @else {
-  <div class="uk-flex uk-flex-center uk-margin-large-top">
-    <div uk-spinner></div>
-  </div>
-  }
-</div>
+</dialog>

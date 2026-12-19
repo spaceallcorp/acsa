@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 export interface OperationUnit {
@@ -15,6 +15,7 @@ export interface OperationUnit {
   imports: [TranslatePipe],
   templateUrl: './telcables.component.html',
   styleUrl: './telcables.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TelcablesComponent {
   readonly operations: readonly OperationUnit[] = [

@@ -36,6 +36,36 @@ const routes = [
     { priority: '1.0', changefreq: 'daily' },
   ),
 
+  // Categorias Principais de Soluções (Menu)
+  page(
+    '/conectividade',
+    'Conectividade Global: IP Transit e DIA | Angola Cables',
+    'Soluções de conectividade submarina e terrestre: IP Transit, IPLC, Remote Peering, DIA, GDI e ACloud Connect via cabos SACS, MONET e WACS com SLA 24/7.',
+    'service',
+    { priority: '0.95', changefreq: 'daily', image: `${SITE_URL}/img/banner-iptransit-fix.webp` },
+  ),
+  page(
+    '/cloud',
+    'Cloud Empresarial e Kubernetes Gerido | Angola Cables',
+    'Serviços de cloud soberana e escalável: Clouds2Africa, Backup2Africa, Managed Kubernetes e Storage-as-a-Service em data centers Tier III com suporte 24/7.',
+    'service',
+    { priority: '0.95', changefreq: 'daily', image: `${SITE_URL}/img/banner-cloud-2.webp` },
+  ),
+  page(
+    '/data-center',
+    'Serviços de Data Center e Colocation | Angola Cables',
+    'Colocation de alta disponibilidade, Managed Services 24/7 e interconexão direta aos cabos SACS e MONET nos data centers Tier III AngoNAP em Luanda e Fortaleza.',
+    'service',
+    { priority: '0.95', changefreq: 'daily', image: `${SITE_URL}/img/servicos/datacenter.webp` },
+  ),
+  page(
+    '/seguranca',
+    'Cibersegurança Gerida, Anti-DDoS e WAF | Angola Cables',
+    'Proteja redes, servidores de origem, aplicações e DNS com Clean Pipe Anti-DDoS, Origin Protection, WAF gerido e DNS Anycast monitorizados 24/7.',
+    'service',
+    { priority: '0.95', changefreq: 'daily', image: `${SITE_URL}/img/produtos/seguranca-hero.jpg` },
+  ),
+
   // Infraestrutura & Data Centers
   page(
     '/datacenter',
@@ -57,7 +87,7 @@ const routes = [
     'ip_transit',
     'IP Transit Global de Baixa Latência | Angola Cables',
     'Acesso à Internet wholesale e corporativo de alta velocidade com rotas redundantes via cabos submarinos SACS, MONET e WACS, SLA garantido e suporte NOC 24/7.',
-    `${SITE_URL}/img/banner-iptransit-fix.jpg`,
+    `${SITE_URL}/img/banner-iptransit-fix.webp`,
   ),
   product(
     'international_private_leased_circuit',
@@ -89,7 +119,7 @@ const routes = [
     'clouds2africa',
     'Clouds2Africa: Plataforma Cloud Corporativa | Angola Cables',
     'Infraestrutura cloud empresarial de computação, rede e armazenamento alojada nos data centers Tier III da Angola Cables, com soberania de dados e suporte local.',
-    `${SITE_URL}/img/clouds2africa.png`,
+    `${SITE_URL}/img/clouds2africa.webp`,
   ),
   product(
     'backup2africa',

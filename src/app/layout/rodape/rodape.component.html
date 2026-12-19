@@ -1,94 +1,387 @@
-<!-- Footer Section -->
-<footer class="site-footer">
-    <div class="container">
-        <div class="footer-content">
+<!-- Angola Cables — Obsidian-Glass Bento Footer -->
+<footer class="ac-footer site-footer" aria-label="Footer">
+    <div class="ac-footer-container">
 
-            <!-- Column 1: Logo and Social Media -->
-            <div class="footer-column">
-                <ul class="footer-links">
+        <!-- Main Bento Grid -->
+        <div class="ac-footer-grid">
+
+            <!-- Card 1: Brand, CTA & Social Media -->
+            <div class="ac-footer-card ac-brand-card">
+                <div class="ac-brand-top">
+                    <a routerLink="/" class="ac-logo-link" aria-label="Angola Cables">
+                        <img class="ac-footer-logo" src="/img/logo-acangolacables-2025-branco.png" alt="Angola Cables Logo">
+                    </a>
+                    <p class="ac-brand-desc">{{ 'menu-angolacables' | translate }}</p>
+                </div>
+
+                <div class="ac-brand-cta-wrap">
+                    <a routerLink="/contacto" class="ac-cta-pill">
+                        <span uk-icon="icon: mail; ratio: 0.82" aria-hidden="true"></span>
+                        <span>{{ 'contato' | translate }}</span>
+                    </a>
+                </div>
+
+                <div class="ac-social-block">
+                    <span class="ac-social-label">{{ 'siga.nos' | translate }}</span>
+                    <div class="ac-social-icons">
+                        <a href="https://web.facebook.com/AngolaCables/" target="_blank" rel="noopener noreferrer"
+                            class="ac-glass-circle" aria-label="Facebook">
+                            <span uk-icon="icon: facebook; ratio: 0.88" aria-hidden="true"></span>
+                        </a>
+                        <a href="https://www.instagram.com/angolacables/" target="_blank" rel="noopener noreferrer"
+                            class="ac-glass-circle" aria-label="Instagram">
+                            <span uk-icon="icon: instagram; ratio: 0.88" aria-hidden="true"></span>
+                        </a>
+                        <a href="https://ao.linkedin.com/company/angola-cables" target="_blank" rel="noopener noreferrer"
+                            class="ac-glass-circle" aria-label="LinkedIn">
+                            <span uk-icon="icon: linkedin; ratio: 0.88" aria-hidden="true"></span>
+                        </a>
+                        <a href="https://www.youtube.com/@AngolaCablesTV" target="_blank" rel="noopener noreferrer"
+                            class="ac-glass-circle" aria-label="YouTube">
+                            <span uk-icon="icon: youtube; ratio: 0.88" aria-hidden="true"></span>
+                        </a>
+                        <a href="https://x.com/angola_cables" target="_blank" rel="noopener noreferrer"
+                            class="ac-glass-circle" aria-label="X (Twitter)">
+                            <span uk-icon="icon: twitter; ratio: 0.88" aria-hidden="true"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Useful Links & Policies -->
+            <div class="ac-footer-card">
+                <div class="ac-cat-head">
+                    <span class="ac-cat-badge" uk-icon="icon: link; ratio: 0.78" aria-hidden="true"></span>
+                    <span class="ac-cat-label">{{ 'link.uteis' | translate }}</span>
+                </div>
+
+                <ul class="ac-footer-list">
                     <li>
-                        <img class="footer-logo" src="img/logo-acangolacables-2025-azul.png" alt="Angola Cables Logo">
+                        <a routerLink="/community-lists" class="ac-footer-link">
+                            <span>{{ 'communityLists.footerLink' | translate }}</span>
+                        </a>
                     </li>
-                    <li class="margem-superior">
-                        <b>{{'siga.nos' | translate }}</b>
-                        <div class="social-icons">
-                            <a href="https://web.facebook.com/AngolaCables/" uk-icon="facebook"></a>
-                            <a href="https://www.instagram.com/angolacables/" uk-icon="instagram"></a>
-                            <a href="https://ao.linkedin.com/company/angola-cables" uk-icon="linkedin"></a>
-                            <a href="https://www.youtube.com/@AngolaCablesTV" uk-icon="youtube"></a>
-                            <a href="https://x.com/angola_cables" uk-icon="twitter"></a>
-                        </div>
+                    <li>
+                        <a href="https://www.angonix.net/" target="_blank" rel="noopener noreferrer" class="ac-footer-link">
+                            <span>Angonix</span>
+                            <span class="ac-ext-arrow" uk-icon="icon: arrow-right; ratio: 0.72" aria-hidden="true"></span>
+                        </a>
                     </li>
-                    <li class="copyright">
-                        &copy; Copyright 2025<br>
-                        <a routerLink="/">Angola Cables, SA</a>
+                    <li>
+                        <a href="https://clouds2africa.com/#!/" target="_blank" rel="noopener noreferrer" class="ac-footer-link">
+                            <span>Clouds2Africa</span>
+                            <span class="ac-ext-arrow" uk-icon="icon: arrow-right; ratio: 0.72" aria-hidden="true"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="ac-footer-link ac-footer-link-static">
+                            <span>{{ 'termos.condicoes' | translate }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://portaldenuncias.angolacables.co.ao/" target="_blank" rel="noopener noreferrer"
+                            class="ac-footer-link">
+                            <span>{{ 'canal.denuncias' | translate }}</span>
+                            <span class="ac-ext-arrow" uk-icon="icon: arrow-right; ratio: 0.72" aria-hidden="true"></span>
+                        </a>
+                    </li>
+                </ul>
+
+                <button
+                    type="button"
+                    class="ac-policies-trigger"
+                    aria-haspopup="dialog"
+                    [attr.aria-expanded]="policiesModalOpen()"
+                    aria-controls="ac-policies-modal"
+                    (click)="openPoliciesModal()"
+                >
+                    <span class="ac-policies-title">
+                        <span class="ac-policies-icon" uk-icon="icon: file-text; ratio: 0.78" aria-hidden="true"></span>
+                        <span>{{ 'ourpolicies' | translate }}</span>
+                    </span>
+                    <span class="ac-policies-meta">
+                        <span class="ac-policies-count">10</span>
+                        <svg class="ac-policies-open-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M7 17L17 7M9 7h8v8" />
+                        </svg>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Card 3: About Us -->
+            <div class="ac-footer-card">
+                <div class="ac-cat-head">
+                    <span class="ac-cat-badge" uk-icon="icon: info; ratio: 0.78" aria-hidden="true"></span>
+                    <span class="ac-cat-label">{{ 'sobre.nos' | translate }}</span>
+                </div>
+
+                <ul class="ac-footer-list">
+                    <li>
+                        <a routerLink="/sobre" class="ac-footer-link">
+                            <span>{{ 'menu-conheca' | translate }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/eventos" class="ac-footer-link">
+                            <span>{{ 'menu-eventos' | translate }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/blog" class="ac-footer-link">
+                            <span>{{ 'menu-blog' | translate }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/noticias" class="ac-footer-link">
+                            <span>{{ 'menu-noticias' | translate }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/trust-center" class="ac-footer-link">
+                            <span>{{ 'menu-trust' | translate }}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/recrutamento" class="ac-footer-link">
+                            <span>{{ 'menu-recrutamento' | translate }}</span>
+                        </a>
                     </li>
                 </ul>
             </div>
 
-            <!-- Column 2: Useful Links -->
-            <div class="footer-column">
-                <ul class="footer-links">
-                    <li><b>{{'link.uteis' | translate }}</b></li>
-                    <li><a routerLink="/community-lists">{{ 'communityLists.footerLink' | translate }}</a></li>
-                    <li><a href="https://www.angonix.net/">Angonix</a></li>
-                    <li><a href="https://clouds2africa.com/#!/">Clouds2Africa</a></li>
-                    <li><a> {{'termos.condicoes' | translate }}</a></li>
-                    <li class="uk-margin-small-top" >
-                        <details class="policies-accordion">
-                            <summary>> {{'ourpolicies' | translate }} </summary>
-                            <ul class="policies-submenu">
-                                <li><a routerLink="/privacy-policies">Política de Privacidade</a></li>
-                                <li><a routerLink="/cookies-policies">Política de Cookies</a></li>
-                                <li><button type="button" class="cookie-footer-btn" (click)="openCookieSettings()">{{ 'cookies.manage_cookies' | translate }}</button></li>
-                                <li><a href="https://angolacables.com/sgi" target="_blank" rel="noopener noreferrer">Política do Sistema de Gestão Integrado</a></li>
-                                <li><a href="https://angolacables.com/anti" target="_blank" rel="noopener noreferrer">Política Anti-Suborno</a></li>
-                                <li><a href="https://angolacables.com/politicas-cont-negocios" target="_blank" rel="noopener noreferrer">Política de Continuidade de Negócios</a></li>
-                                <li><a href="https://angolacables.com/politicas-contrat" target="_blank" rel="noopener noreferrer">Política de Aquisição e Relacionamento com Fornecedores</a></li>
-                                <li><a href="https://angolacables.com/politicas-id-dued" target="_blank" rel="noopener noreferrer">Política de Identificação, Aceitação e Due Diligence de Clientes e Parceiros</a></li>
-                                <li><a href="https://angolacables.com/politicas-seginf" target="_blank" rel="noopener noreferrer">Política de Segurança da Informação para Fornecedores e Prestadores</a></li>
-                                <li><a routerLink="/community-lists">{{ 'communityLists.footerLink' | translate }}</a></li>
-                            </ul>
-                        </details>
-                    </li>
+            <!-- Card 4: Global Offices -->
+            <div class="ac-footer-card ac-offices-card">
+                <div class="ac-cat-head">
+                    <span class="ac-cat-badge" uk-icon="icon: world; ratio: 0.78" aria-hidden="true"></span>
+                    <span class="ac-cat-label">{{ 'escritorios' | translate }}</span>
+                    <span class="ac-pulse-dot" aria-hidden="true"></span>
+                </div>
 
-                    <li><a target="_blank" href="https://portaldenuncias.angolacables.co.ao/">{{'canal.denuncias' |
-                            translate }}</a></li>
-
-
-                </ul>
+                <div class="ac-offices-grid">
+                    <a href="https://angolacables.com/" target="_blank" rel="noopener noreferrer" class="ac-office-chip">
+                        <span>Angola</span>
+                    </a>
+                    <a href="https://telcables.co.za/" target="_blank" rel="noopener noreferrer" class="ac-office-chip">
+                        <span>África do Sul</span>
+                    </a>
+                    <a href="https://telcables.com.br/" target="_blank" rel="noopener noreferrer" class="ac-office-chip">
+                        <span>Brasil</span>
+                    </a>
+                    <a href="https://telcables.ng/" target="_blank" rel="noopener noreferrer" class="ac-office-chip">
+                        <span>Nigéria</span>
+                    </a>
+                    <a href="https://telcables.pt/" target="_blank" rel="noopener noreferrer" class="ac-office-chip">
+                        <span>Portugal</span>
+                    </a>
+                </div>
             </div>
 
-            <!-- Column 3: About Us -->
-            <div class="footer-column">
-                <ul class="footer-links">
-                    <li><b>{{'sobre.nos' | translate }}</b></li>
-                    <li><a routerLink="/sobre">{{'menu-conheca' | translate }}</a></li>
-                    <li><a routerLink="/eventos">{{'menu-eventos' | translate }}</a></li>
-                    <li><a routerLink="/blog">{{'menu-blog' | translate }}</a></li>
-                    <li><a routerLink="/noticias">{{'menu-noticias' | translate }}</a></li>
-                    <li><a routerLink="/trust-center">{{'menu-trust' | translate }}</a></li>
-                    <li><a routerLink="/recrutamento">{{'menu-recrutamento' | translate }}</a></li>
-                </ul>
-            </div>
-
-            <!-- Column 4: Offices -->
-            <div class="footer-column">
-                <ul class="footer-links">
-                    <li><b>{{'escritorios' | translate }}</b></li>
-                    <li><a href="https://angolacables.com/">Angola</a></li>
-                    <li><a href="https://telcables.co.za/">África do Sul</a></li>
-                    <li><a href="https://telcables.com.br/">Brasil</a></li>
-                    <li><a href="https://telcables.net/">EUA</a></li>
-                    <li><a href="https://telcables.ng/">Nigeria</a></li>
-                    <li><a href="https://telcables.pt/">Portugal</a></li>
-                </ul>
-            </div>
-
-            <!-- Column 5: Image/Linked Content 
-            <div class="footer-column">
-                <img src="img/linked.png" alt="Additional footer image" style="max-width: 100%; height: auto;">
-            </div>-->
         </div>
+
+        <!-- Bottom Quick-Utility & Copyright Bar -->
+        <div class="ac-footer-bottom">
+            <div class="ac-copyright">
+                <span>&copy; Copyright {{ currentYear }}</span>
+                <span class="ac-sep" aria-hidden="true">&middot;</span>
+                <a routerLink="/" class="ac-copyright-link">Angola Cables, SA</a>
+            </div>
+
+            <div class="ac-footer-tools">
+                <a target="_blank" rel="noopener noreferrer"
+                    href="https://acservices.atlanticconnect.com.br/latencies/round-trip/" class="ac-tool-chip">
+                    <span uk-icon="icon: bolt; ratio: 0.74" aria-hidden="true"></span>
+                    <span>{{ 'menu-latencias' | translate }}</span>
+                </a>
+                <a target="_blank" rel="noopener noreferrer" href="https://lg.angolacables.co.ao/" class="ac-tool-chip">
+                    <span uk-icon="icon: world; ratio: 0.74" aria-hidden="true"></span>
+                    <span>{{ 'menu-looking-glass' | translate }}</span>
+                </a>
+                <button type="button" class="ac-tool-chip ac-tool-chip-btn" (click)="openCookieSettings()">
+                    <span uk-icon="icon: cog; ratio: 0.74" aria-hidden="true"></span>
+                    <span>{{ 'cookies.manage_cookies' | translate }}</span>
+                </button>
+            </div>
+        </div>
+
     </div>
 </footer>
+
+<!-- Obsidian-Glass Categorized Policies Modal (Native Top-Layer Dialog) -->
+<dialog
+    #policiesDialog
+    id="ac-policies-modal"
+    class="ac-policies-dialog-host"
+    aria-labelledby="ac-policies-modal-title"
+    (click)="onPoliciesBackdropClick($event)"
+    (close)="onDialogClosed()"
+>
+    <div class="ac-policies-dialog">
+            <!-- Modal Header -->
+            <div class="ac-policies-dialog-head">
+                <div class="ac-policies-dialog-title-wrap">
+                    <span class="ac-policies-dialog-badge" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg>
+                    </span>
+                    <div class="ac-policies-dialog-headings">
+                        <span class="ac-policies-dialog-kicker">Angola Cables · Trust & Compliance</span>
+                        <h2 id="ac-policies-modal-title" class="ac-policies-dialog-title">{{ 'ourpolicies' | translate }}</h2>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    class="ac-policies-close"
+                    aria-label="Fechar"
+                    (click)="closePoliciesModal()"
+                >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="ac-policies-dialog-body">
+                <!-- Group 1: Privacidade & Dados -->
+                <section class="ac-policy-group" aria-labelledby="ac-group-privacy">
+                    <div class="ac-policy-group-head">
+                        <h3 id="ac-group-privacy" class="ac-policy-group-title">Privacidade, Dados &amp; Rede</h3>
+                    </div>
+
+                    <div class="ac-policy-grid">
+                        <a routerLink="/privacy-policies" class="ac-policy-card" (click)="closePoliciesModal()">
+                            <span class="ac-policy-card-text">Política de Privacidade</span>
+                            <svg class="ac-policy-card-arr" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
+                        </a>
+
+                        <a routerLink="/cookies-policies" class="ac-policy-card" (click)="closePoliciesModal()">
+                            <span class="ac-policy-card-text">Política de Cookies</span>
+                            <svg class="ac-policy-card-arr" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
+                        </a>
+
+                        <button type="button" class="ac-policy-card ac-policy-card-btn" (click)="openCookieSettings()">
+                            <span class="ac-policy-card-text">{{ 'cookies.manage_cookies' | translate }}</span>
+                            <svg class="ac-policy-card-arr" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <circle cx="12" cy="12" r="3" />
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                            </svg>
+                        </button>
+
+                        <a routerLink="/community-lists" class="ac-policy-card" (click)="closePoliciesModal()">
+                            <span class="ac-policy-card-text">{{ 'communityLists.footerLink' | translate }}</span>
+                            <svg class="ac-policy-card-arr" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Group 2: Governança & Conformidade -->
+                <section class="ac-policy-group" aria-labelledby="ac-group-governance">
+                    <div class="ac-policy-group-head">
+                        <h3 id="ac-group-governance" class="ac-policy-group-title">Governança &amp; Conformidade</h3>
+                    </div>
+
+                    <div class="ac-policy-grid">
+                        <a routerLink="/sgi" class="ac-policy-card" (click)="closePoliciesModal()">
+                            <span class="ac-policy-card-text">Política do Sistema de Gestão Integrado</span>
+                            <svg class="ac-policy-card-arr" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
+                        </a>
+
+                        <a routerLink="/anti" class="ac-policy-card" (click)="closePoliciesModal()">
+                            <span class="ac-policy-card-text">Política Anti-Suborno</span>
+                            <svg class="ac-policy-card-arr" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
+                        </a>
+
+                        <a routerLink="/politicas-cont-negocios" class="ac-policy-card" (click)="closePoliciesModal()">
+                            <span class="ac-policy-card-text">Política de Continuidade de Negócios</span>
+                            <svg class="ac-policy-card-arr" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
+                        </a>
+
+                        <a routerLink="/politicas-contrat" class="ac-policy-card" (click)="closePoliciesModal()">
+                            <span class="ac-policy-card-text">Política de Aquisição e Relacionamento com Fornecedores</span>
+                            <svg class="ac-policy-card-arr" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
+                        </a>
+
+                        <a routerLink="/politicas-id-dued" class="ac-policy-card" (click)="closePoliciesModal()">
+                            <span class="ac-policy-card-text">Política de Identificação, Aceitação e Due Diligence de Clientes e Parceiros</span>
+                            <svg class="ac-policy-card-arr" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
+                        </a>
+
+                        <a routerLink="/politicas-seginf" class="ac-policy-card" (click)="closePoliciesModal()">
+                            <span class="ac-policy-card-text">Política de Segurança da Informação para Fornecedores e Prestadores</span>
+                            <svg class="ac-policy-card-arr" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="ac-policies-dialog-foot">
+                <div class="ac-policies-foot-links">
+                    <a routerLink="/trust-center" class="ac-policies-foot-link" (click)="closePoliciesModal()">
+                        <span>{{ 'menu-trust' | translate }}</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                    <a href="https://portaldenuncias.angolacables.co.ao/" target="_blank" rel="noopener noreferrer"
+                        class="ac-policies-foot-link">
+                        <span>{{ 'canal.denuncias' | translate }}</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7M9 7h8v8" />
+                        </svg>
+                    </a>
+                </div>
+
+                <button type="button" class="ac-policies-done-btn" (click)="closePoliciesModal()">
+                    Fechar
+                </button>
+            </div>
+        </div>
+</dialog>

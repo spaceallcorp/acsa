@@ -74,11 +74,11 @@
 }
 
 /* Specific slide background images */
-.gradient-clouds { background-image: url('/img/adslider/clouds2africa.png'); }
-.gradient-host2 { background-image: url('/img/adslider/host2africa.png'); }
-.gradient-partners { background-image: url('/img/adslider/2.png'); }
-.gradient-acelera { background-image: url('/img/adslider/aceleranet.png'); }
-.gradient-ecobizz { background-image: url('/img/adslider/ecobizz.png'); }
+.gradient-clouds { background-image: url('/img/adslider/clouds2africa.webp'); }
+.gradient-host2 { background-image: url('/img/adslider/host2africa.webp'); }
+.gradient-partners { background-image: url('/img/adslider/2.webp'); }
+.gradient-acelera { background-image: url('/img/adslider/aceleranet.webp'); }
+.gradient-ecobizz { background-image: url('/img/adslider/ecobizz.webp'); }
 
 /* Darkened contrast overlay ensuring crisp text legibility across all photos */
 .gradient-card::before {

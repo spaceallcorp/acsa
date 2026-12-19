@@ -30,7 +30,7 @@ const PRODUCT_SEO_PRESETS: Record<string, { title: string; description: string; 
     title: 'IP Transit Global de Baixa Latência | Angola Cables',
     description:
       'Acesso à Internet wholesale e corporativo de alta velocidade com rotas redundantes via cabos submarinos SACS, MONET e WACS, SLA garantido e suporte NOC 24/7.',
-    image: '/img/banner-iptransit-fix.jpg',
+    image: '/img/banner-iptransit-fix.webp',
   },
   international_private_leased_circuit: {
     title: 'IPLC: Circuito Privado Internacional | Angola Cables',
@@ -62,7 +62,7 @@ const PRODUCT_SEO_PRESETS: Record<string, { title: string; description: string; 
     title: 'Clouds2Africa: Plataforma Cloud Corporativa | Angola Cables',
     description:
       'Infraestrutura cloud empresarial de computação, rede e armazenamento alojada nos data centers Tier III da Angola Cables, com soberania de dados e suporte local.',
-    image: '/img/clouds2africa.png',
+    image: '/img/clouds2africa.webp',
   },
   backup2africa: {
     title: 'Backup2Africa: Backup e Disaster Recovery | Angola Cables',

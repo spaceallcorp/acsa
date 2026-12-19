@@ -1,4 +1,4 @@
-<section class="ev-section">
+<section class="ev-section" aria-labelledby="ev-heading">
   <div class="uk-container">
     <!-- Section Header -->
     <header class="ev-head">
@@ -8,7 +8,7 @@
           <span>{{ 'em.destaque' | translate }}</span>
         </span>
 
-        <h2 class="ev-title">
+        <h2 id="ev-heading" class="ev-title">
           {{ 'fique.atento' | translate }}
           <span class="ev-accent">{{ 'onde.eventos' | translate }}</span>
           {{ 'onde.presente' | translate }}
@@ -27,82 +27,123 @@
     <!-- Events Stage -->
     @if (eventos$ | async; as eventos) {
       @if (eventos.length === 1) {
-        <!-- Single Featured Event -->
+        <!-- Single Featured Event Spotlight -->
+        @let evento = eventos[0];
         <div class="ev-single">
-          @if (eventos[0].eventoUrl) {
-            <a class="ev-card ev-card-featured" [href]="eventos[0].eventoUrl" target="_blank" rel="noopener noreferrer"
-              [attr.aria-label]="eventos[0].title || ('em.destaque' | translate)">
-              <div class="ev-media">
-                <img class="ev-img" [src]="eventos[0].imageUrl" [alt]="eventos[0].title || 'Imagem do evento'" />
-              </div>
-              @if (eventos[0].title) {
-                <div class="ev-caption">
-                  <span class="ev-card-title">{{ eventos[0].title }}</span>
-                  <svg class="ev-ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17L17 7M9 7h8v8" />
+          <article class="ev-card ev-card--featured" [class.ev-card--linked]="!!evento.eventoUrl">
+            @if (evento.eventoUrl) {
+              <a class="ev-card-link" [href]="evento.eventoUrl" target="_blank" rel="noopener noreferrer"
+                [attr.aria-label]="evento.title || ('em.destaque' | translate)"></a>
+            }
+
+            <div class="ev-media">
+              @if (evento.imageUrl) {
+                <img class="ev-img" [src]="evento.imageUrl" [alt]="evento.title || 'Imagem do evento'"
+                  loading="lazy" decoding="async" />
+              } @else {
+                <div class="ev-fallback" aria-hidden="true">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="3" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
                   </svg>
                 </div>
               }
-            </a>
-          } @else {
-            <article class="ev-card ev-card-featured">
-              <div class="ev-media">
-                <img class="ev-img" [src]="eventos[0].imageUrl" [alt]="eventos[0].title || 'Imagem do evento'" />
-              </div>
-              @if (eventos[0].title) {
-                <div class="ev-caption">
-                  <span class="ev-card-title">{{ eventos[0].title }}</span>
+            </div>
+
+            @if (evento.title || evento.author || evento.organizacao) {
+              <div class="ev-caption">
+                <div class="ev-caption-copy">
+                  @if (evento.author || evento.organizacao) {
+                    <span class="ev-org">{{ evento.author || evento.organizacao }}</span>
+                  }
+                  @if (evento.title) {
+                    <h3 class="ev-card-title">{{ evento.title }}</h3>
+                  }
                 </div>
-              }
-            </article>
-          }
+                @if (evento.eventoUrl) {
+                  <span class="ev-ext-badge" aria-hidden="true">
+                    <svg class="ev-ext" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 17L17 7M9 7h8v8" />
+                    </svg>
+                  </span>
+                }
+              </div>
+            }
+          </article>
         </div>
       } @else if (eventos.length > 1) {
         <!-- Multi-Event Carousel -->
-        <div class="ev-slider uk-position-relative uk-visible-toggle uk-light" tabindex="-1"
-          uk-slider="autoplay: true; autoplay-interval: 4000; pause-on-hover: true; infinite: true">
-          <div class="ev-slider-viewport">
-            <ul class="uk-slider-items uk-child-width-1-1 uk-child-width-1-2@s uk-child-width-1-3@m uk-grid uk-grid-medium">
-              @for (evento of eventos; track evento.id || $index) {
-                <li>
-                  @if (evento.eventoUrl) {
-                    <a class="ev-card" [href]="evento.eventoUrl" target="_blank" rel="noopener noreferrer"
-                      [attr.aria-label]="evento.title || ('em.destaque' | translate)">
-                      <div class="ev-media">
-                        <img class="ev-img" [src]="evento.imageUrl" [alt]="evento.title || 'Imagem do evento'" />
-                      </div>
-                      @if (evento.title) {
-                        <div class="ev-caption">
-                          <span class="ev-card-title">{{ evento.title }}</span>
-                          <svg class="ev-ext" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M7 17L17 7M9 7h8v8" />
-                          </svg>
-                        </div>
+        <div class="ev-slider" tabindex="-1"
+          uk-slider="autoplay: true; autoplay-interval: 4500; pause-on-hover: true; infinite: true">
+          <div class="ev-slider-stage">
+            <div class="uk-slider-container ev-slider-viewport">
+              <ul class="uk-slider-items ev-slider-items uk-child-width-1-1 uk-child-width-1-2@s"
+                [class.uk-child-width-1-3@m]="eventos.length >= 3">
+                @for (evento of eventos; track evento.id || $index) {
+                  <li>
+                    <article class="ev-card" [class.ev-card--linked]="!!evento.eventoUrl">
+                      @if (evento.eventoUrl) {
+                        <a class="ev-card-link" [href]="evento.eventoUrl" target="_blank" rel="noopener noreferrer"
+                          [attr.aria-label]="evento.title || ('em.destaque' | translate)"></a>
                       }
-                    </a>
-                  } @else {
-                    <article class="ev-card">
+
                       <div class="ev-media">
-                        <img class="ev-img" [src]="evento.imageUrl" [alt]="evento.title || 'Imagem do evento'" />
+                        @if (evento.imageUrl) {
+                          <img class="ev-img" [src]="evento.imageUrl" [alt]="evento.title || 'Imagem do evento'"
+                            loading="lazy" decoding="async" />
+                        } @else {
+                          <div class="ev-fallback" aria-hidden="true">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                              <rect x="3" y="4" width="18" height="18" rx="3" />
+                              <path d="M16 2v4M8 2v4M3 10h18" />
+                            </svg>
+                          </div>
+                        }
                       </div>
-                      @if (evento.title) {
+
+                      @if (evento.title || evento.author || evento.organizacao) {
                         <div class="ev-caption">
-                          <span class="ev-card-title">{{ evento.title }}</span>
+                          <div class="ev-caption-copy">
+                            @if (evento.author || evento.organizacao) {
+                              <span class="ev-org">{{ evento.author || evento.organizacao }}</span>
+                            }
+                            @if (evento.title) {
+                              <h3 class="ev-card-title">{{ evento.title }}</h3>
+                            }
+                          </div>
+                          @if (evento.eventoUrl) {
+                            <span class="ev-ext-badge" aria-hidden="true">
+                              <svg class="ev-ext" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 17L17 7M9 7h8v8" />
+                              </svg>
+                            </span>
+                          }
                         </div>
                       }
                     </article>
-                  }
-                </li>
-              }
-            </ul>
-          </div>
+                  </li>
+                }
+              </ul>
+            </div>
 
-          <a class="ev-nav ev-prev uk-position-center-left" href uk-slidenav-previous uk-slider-item="previous"
-            aria-label="Previous event"></a>
-          <a class="ev-nav ev-next uk-position-center-right" href uk-slidenav-next uk-slider-item="next"
-            aria-label="Next event"></a>
+            <button type="button" class="ev-nav ev-prev" uk-slider-item="previous" aria-label="Evento anterior">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+
+            <button type="button" class="ev-nav ev-next" uk-slider-item="next" aria-label="Próximo evento">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
 
           <ul class="uk-slider-nav uk-dotnav ev-dots"></ul>
         </div>
@@ -116,12 +157,12 @@
               <path d="M16 2v4M8 2v4M3 10h18" />
             </svg>
           </div>
-          <p class="ev-empty-text">Não existem eventos agendados. Actualizaremos tão cedo que tenhamos novidades.</p>
+          <p class="ev-empty-text">Não existem eventos agendados. Actualizaremos assim que tenhamos novidades.</p>
         </div>
       }
     } @else {
       <!-- Loading Skeleton -->
-      <div class="ev-skeleton-grid" aria-hidden="true">
+      <div class="ev-skeleton-grid" role="status" aria-busy="true" aria-label="A carregar eventos">
         <div class="ev-skeleton"></div>
         <div class="ev-skeleton"></div>
         <div class="ev-skeleton"></div>

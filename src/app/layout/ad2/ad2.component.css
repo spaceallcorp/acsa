@@ -25,7 +25,7 @@
   background-image:
     radial-gradient(65% 110% at 15% 0%, rgba(40, 193, 253, 0.24), transparent 64%),
     linear-gradient(105deg, rgba(3, 10, 32, 0.94) 12%, rgba(5, 16, 46, 0.84) 55%, rgba(3, 12, 38, 0.72) 100%),
-    url('/img/fundo-cta.png');
+    url('/img/fundo-cta.webp');
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;

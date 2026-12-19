@@ -1,51 +1,34 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { BlogService } from '../../services/blog.service';
-import { AsyncPipe, CommonModule, DatePipe, NgFor, NgIf } from '@angular/common';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { AsyncPipe, DatePipe, SlicePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs/operators';
+import { BlogService } from '../../services/blog.service';
+import { TruncatePipe } from '../../pipes/truncate.pipe';
 
 @Component({
   selector: 'app-blog',
-  imports: [
-    AsyncPipe,
-    CommonModule,
-    DatePipe,
-    NgIf,
-    TranslatePipe,
-    RouterLink
-  ],
+  imports: [AsyncPipe, DatePipe, SlicePipe, TranslatePipe, TruncatePipe, RouterLink],
   templateUrl: './blog.component.html',
-  styleUrl: './blog.component.css'
+  styleUrl: './blog.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BlogComponent implements OnInit {
-  safeContent: SafeHtml = '';
-  private blogService = inject(BlogService);
-  
-  // Modified to sort posts by date in descending order
-  posts$ = this.blogService.getPosts().pipe(
-    map(posts => posts.sort((a, b) => {
-      const dateA = a.createdAt?.toDate().getTime() || 0;
-      const dateB = b.createdAt?.toDate().getTime() || 0;
-      return dateB - dateA; // For descending order (newest first)
-    }))
+export class BlogComponent {
+  private readonly blogService = inject(BlogService);
+
+  readonly posts$ = this.blogService.getPosts().pipe(
+    map((posts) =>
+      [...posts].sort((a, b) => {
+        const dateA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : new Date(a.createdAt || 0).getTime();
+        const dateB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : new Date(b.createdAt || 0).getTime();
+        return dateB - dateA;
+      })
+    )
   );
 
-  constructor(
-    private translate: TranslateService,
-    private sanitizer: DomSanitizer
-  ) { }
+  constructor(private readonly translate: TranslateService) {}
 
   useLanguage(language: string): void {
     this.translate.use(language);
-  }
-
-  ngOnInit() {
-    this.posts$.subscribe(posts => {
-      if (posts.length > 0) {
-        this.safeContent = this.sanitizer.bypassSecurityTrustHtml(posts[0].content);
-      }
-    });
   }
 }

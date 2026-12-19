@@ -1,41 +1,276 @@
-<div class="uk-container uk-margin-top">
+<section class="nl-section" aria-label="Notícias e Comunicados de Imprensa">
   @if (noticias$ | async; as noticias) {
-    <div class="uk-grid uk-child-width-1-3@m uk-grid-medium uk-grid-match" uk-grid>
-      @for (noticia of noticias; track noticia.id) {
-        <div>
-          <div class="uk-card uk-border-rounded uk-text-left card-noticia">
+    @if (noticias.length > 0) {
+      <!-- Editorial Newsroom Meta Bar -->
+      <header class="nl-header">
+        <span class="nl-kicker">
+          <span>Sala de Imprensa</span>
+        </span>
+        <span class="nl-count">
+          {{ noticias.length }} {{ noticias.length === 1 ? 'publicação' : 'publicações' }}
+        </span>
+      </header>
 
-            <!-- Featured Image -->
-            <div *ngIf="noticia.imageUrl" class="uk-card-media-top card-image-wrapper">
-              <img [src]="noticia.imageUrl" alt="Imagem de destaque" />
+      <!-- Lead Spotlight Story (Most Recent) -->
+      @let featured = noticias[0];
+      @if (featured.noticiaUrl) {
+        <a
+          class="nl-featured nl-featured--link"
+          [href]="featured.noticiaUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'Ler notícia em destaque: ' + featured.title"
+        >
+          <div class="nl-featured-media">
+            @if (featured.imageUrl) {
+              <img class="nl-featured-img" [src]="featured.imageUrl" [alt]="featured.title" />
+            } @else {
+              <div class="nl-fallback-cover" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                  <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z" />
+                </svg>
+              </div>
+            }
+            <div class="nl-featured-scrim" aria-hidden="true"></div>
+            <span class="nl-featured-badge">
+                  <span>Última Notícia</span>
+            </span>
+          </div>
+
+          <div class="nl-featured-body">
+            <div class="nl-featured-top">
+              <div class="nl-meta-row">
+                @if (featured.createdAt) {
+                  <time class="nl-meta-chip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                    <span>{{ (featured.createdAt?.toDate ? featured.createdAt.toDate() : featured.createdAt) | date: 'dd/MM/yyyy' }}</span>
+                  </time>
+                }
+                <span class="nl-meta-tag">Destaque</span>
+              </div>
+
+              <h2 class="nl-featured-title">{{ featured.title }}</h2>
             </div>
 
-            <div class="card-content">
-              <p class="uk-text-meta uk-margin-remove-top">
-                {{ noticia.createdAt?.toDate() | date: 'dd/MM/yyyy ' }}
-              </p>
-              <a href="{{ noticia.noticiaUrl }}">
-                <p class="uk-light">{{ noticia.title }}</p>
-              </a>
-              <div class="uk-child-width-expand@s" uk-grid>
-                <div>
-                  <p class="uk-text-left card-author">{{ noticia.author }}</p>
-                </div>
-                <div>
-                  <a href="{{ noticia.noticiaUrl }}" target="_blank" class="card-readmore">
-                    Ler Mais
-                  </a>
-                </div>
+            <div class="nl-featured-foot">
+              <div class="nl-author">
+                <span class="nl-author-avatar" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
+                <span class="nl-author-name">{{ featured.author || 'Angola Cables' }}</span>
+              </div>
+
+              <span class="nl-cta-btn">
+                <span>Ler mais</span>
+                <svg class="nl-ext" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M9 7h8v8" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+      } @else {
+        <article class="nl-featured">
+          <div class="nl-featured-media">
+            @if (featured.imageUrl) {
+              <img class="nl-featured-img" [src]="featured.imageUrl" [alt]="featured.title" />
+            } @else {
+              <div class="nl-fallback-cover" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                  <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z" />
+                </svg>
+              </div>
+            }
+            <div class="nl-featured-scrim" aria-hidden="true"></div>
+            <span class="nl-featured-badge">
+                  <span>Última Notícia</span>
+            </span>
+          </div>
+
+          <div class="nl-featured-body">
+            <div class="nl-featured-top">
+              <div class="nl-meta-row">
+                @if (featured.createdAt) {
+                  <time class="nl-meta-chip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                    <span>{{ (featured.createdAt?.toDate ? featured.createdAt.toDate() : featured.createdAt) | date: 'dd/MM/yyyy' }}</span>
+                  </time>
+                }
+                <span class="nl-meta-tag">Destaque</span>
+              </div>
+
+              <h2 class="nl-featured-title">{{ featured.title }}</h2>
+            </div>
+
+            <div class="nl-featured-foot">
+              <div class="nl-author">
+                <span class="nl-author-avatar" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
+                <span class="nl-author-name">{{ featured.author || 'Angola Cables' }}</span>
               </div>
             </div>
-
           </div>
+        </article>
+      }
+
+      <!-- Press Archive Grid -->
+      @if (noticias.length > 1) {
+        <div class="nl-subhead">
+          <span class="nl-subhead-label">Mais Notícias</span>
+          <span class="nl-subhead-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="nl-grid">
+          @for (noticia of noticias | slice:1; track noticia.id || $index) {
+            @if (noticia.noticiaUrl) {
+              <a
+                class="nl-card nl-card--link"
+                [href]="noticia.noticiaUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="'Ler notícia: ' + noticia.title"
+              >
+                <div class="nl-card-media">
+                  @if (noticia.imageUrl) {
+                    <img class="nl-card-img" [src]="noticia.imageUrl" [alt]="noticia.title" loading="lazy" />
+                  } @else {
+                    <div class="nl-fallback-cover nl-fallback-cover--sm" aria-hidden="true">
+                      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                        <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z" />
+                      </svg>
+                    </div>
+                  }
+                  <div class="nl-card-scrim" aria-hidden="true"></div>
+                  @if (noticia.createdAt) {
+                    <time class="nl-date-pill">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                      </svg>
+                      <span>{{ (noticia.createdAt?.toDate ? noticia.createdAt.toDate() : noticia.createdAt) | date: 'dd/MM/yyyy' }}</span>
+                    </time>
+                  }
+                </div>
+
+                <div class="nl-card-body">
+                  <h3 class="nl-card-title">{{ noticia.title }}</h3>
+
+                  <div class="nl-card-foot">
+                    <span class="nl-card-author">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                      <span class="nl-card-author-text">{{ noticia.author || 'Angola Cables' }}</span>
+                    </span>
+
+                    <span class="nl-readmore">
+                      <span>Ler mais</span>
+                      <svg class="nl-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M9 7h8v8" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </a>
+            } @else {
+              <article class="nl-card">
+                <div class="nl-card-media">
+                  @if (noticia.imageUrl) {
+                    <img class="nl-card-img" [src]="noticia.imageUrl" [alt]="noticia.title" loading="lazy" />
+                  } @else {
+                    <div class="nl-fallback-cover nl-fallback-cover--sm" aria-hidden="true">
+                      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                        <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z" />
+                      </svg>
+                    </div>
+                  }
+                  <div class="nl-card-scrim" aria-hidden="true"></div>
+                  @if (noticia.createdAt) {
+                    <time class="nl-date-pill">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                      </svg>
+                      <span>{{ (noticia.createdAt?.toDate ? noticia.createdAt.toDate() : noticia.createdAt) | date: 'dd/MM/yyyy' }}</span>
+                    </time>
+                  }
+                </div>
+
+                <div class="nl-card-body">
+                  <h3 class="nl-card-title">{{ noticia.title }}</h3>
+
+                  <div class="nl-card-foot">
+                    <span class="nl-card-author">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                      <span class="nl-card-author-text">{{ noticia.author || 'Angola Cables' }}</span>
+                    </span>
+                  </div>
+                </div>
+              </article>
+            }
+          }
         </div>
       }
-    </div>
+    } @else {
+      <!-- Empty State -->
+      <div class="nl-empty">
+        <div class="nl-empty-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+            <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z" />
+          </svg>
+        </div>
+        <h3 class="nl-empty-title">Sem notícias publicadas</h3>
+        <p class="nl-empty-text">
+          De momento não existem comunicados disponíveis. Actualizaremos assim que tenhamos novidades.
+        </p>
+      </div>
+    }
   } @else {
-    <div class="uk-flex uk-flex-center uk-margin-large-top">
-      <div uk-spinner></div>
+    <!-- Loading Shimmer Skeleton -->
+    <div class="nl-skeleton-wrap" aria-busy="true" aria-label="A carregar notícias">
+      <div class="nl-skeleton-featured"></div>
+      <div class="nl-skeleton-grid">
+        <div class="nl-skeleton-card"></div>
+        <div class="nl-skeleton-card"></div>
+        <div class="nl-skeleton-card"></div>
+      </div>
     </div>
   }
-</div>
+</section>

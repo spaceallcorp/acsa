@@ -1,1099 +1,341 @@
 <app-menu></app-menu>
-<div class="fundo-cabecalho">
-    <div class="gradiente-texto-cabecalho">
-        <div class="conteudo-cabecalho uk-margin-medium-top">
-            <div class="uk-container uk-margin-large-bottom">
-                <img class="logo-cabecalho-pagina" src="img/layout/logo-cabecalho-pagina.png">
-                <h4 style="font-size: 1.1rem; color:white">{{ 'empresa.page_title' | translate }}</h4>
-                <h1 style="color:white; font-size: 2.4rem; font-weight: 800; margin-top: 20px;">{{
-                    'empresa.header_title' | translate }}</h1>
-            </div>
+
+<!-- Band 1: Command Obsidian-Navy Corporate Hero -->
+<header class="a-hero" role="banner">
+  <div class="a-scrim a-hero-ov" aria-hidden="true"></div>
+  <div class="a-scrim a-hero-fx" aria-hidden="true"></div>
+  <div class="a-hero-in">
+    <div class="uk-container">
+      <div class="a-col a-gap16 a-mw900">
+        <div class="a-row a-wrap">
+          <img class="a-mark" src="/img/layout/logo-cabecalho-pagina.png" alt="Angola Cables" />
+          <span class="a-pill a-badge"><span>{{ 'empresa.page_title' | translate }}</span></span>
         </div>
+
+        <h1 class="a-h1">{{ 'empresa.header_title' | translate }}</h1>
+        <p class="a-lead">{{ 'ac.presenca' | translate }}</p>
+
+        <div class="a-row a-wrap a-stack-sm">
+          <a routerLink="/contacto" class="a-btn a-btn-c">
+            <span>{{ 'contato' | translate }}</span>
+            <svg class="a-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+          </a>
+          <a routerLink="/trust-center" class="a-btn a-btn-g">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+            <span>{{ 'menu-trust' | translate }}</span>
+          </a>
+        </div>
+      </div>
     </div>
-</div>
+  </div>
+</header>
 
-<div class="fundo-cronologia">
-    <div class=" uk-container fundo-linha">
-        <div class="">
-            <h2 class="uk-margin-large-top"
-                style="font-size: 1.6rem; font-weight: bolder; color: rgba(0, 0, 78, 0.918)">
-                <b>{{ 'empresa.historia.title' | translate }}</b>
-            </h2>
-            <div class="">
-                <p style="font-size: 1.4rem;"><b style="color:#28C1FD">Angola Cables</b> {{
-                    'empresa.historia.description' | translate }}</p>
-            </div>
+<!-- Floating Corporate KPI Telemetry Strip -->
+<section class="a-kpi-wrap" aria-label="Indicadores Corporativos">
+  <div class="uk-container">
+    <div class="a-g4 a-kpi-bar a-top">
+      @for (kpi of corporateKpis; track kpi.value) {
+        <div class="a-col a-kpi-cell">
+          <span class="a-kpi-v">{{ kpi.value }}</span>
+          <span class="a-kpi-l">
+            @if (kpi.labelKey) { {{ kpi.labelKey | translate }} } @else { {{ kpi.fallbackLabel }} }
+          </span>
         </div>
+      }
     </div>
-</div>
+  </div>
+</section>
 
-
-
-<div class="fundo-cronologia-abas">
-    <div class="uk-container ">
-        <div class="uk-padding">
-            <!-- Slider Navigation -->
-            <div uk-slider>
-                <div class="uk-position-relative ">
-                    <!-- Navigation Arrows -->
-                    <a class="uk-position-center-left-out uk-hidden-hover" href="#" uk-slidenav-previous
-                        uk-slider-item="previous"></a>
-                    <a class="uk-position-center-right-out  uk-hidden-hover" href="#" uk-slidenav-next
-                        uk-slider-item="next"></a>
-
-                    <!-- Slider Container -->
-                    <div class="uk-slider-container">
-                        <ul class="uk-slider-items uk-child-width-auto uk-grid uk-grid-small"
-                            uk-switcher="connect: .timeline-content">
-                            <li><a class="texto-abas-cronologia" style="font-weight: bolder">2009</a></li>
-                            <li><a class="texto-abas-cronologia">2010</a></li>
-                            <li><a class="texto-abas-cronologia">2011</a></li>
-                            <li><a class="texto-abas-cronologia">2012</a></li>
-                            <li><a class="texto-abas-cronologia">2013</a></li>
-                            <li><a class="texto-abas-cronologia">2014</a></li>
-                            <li><a class="texto-abas-cronologia">2015</a></li>
-                            <li><a class="texto-abas-cronologia">2016</a></li>
-                            <li><a class="texto-abas-cronologia">2017</a></li>
-                            <li><a class="texto-abas-cronologia">2018</a></li>
-                            <li><a class="texto-abas-cronologia">2019</a></li>
-                            <li><a class="texto-abas-cronologia">2021</a></li>
-                            <li><a class="texto-abas-cronologia">2022</a></li>
-                            <li><a class="texto-abas-cronologia">2023</a></li>
-                            <li><a class="texto-abas-cronologia">2024</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Content Switcher -->
-            <div style="align-items: center; justify-content: center ; margin-left: 25px; margin-right: 0px;"
-                class="timeline-content uk-switcher uk-margin">
-                <!-- 2009 -->
-                <div style="background-color: white;" class="" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2009</h2>
-                            <p class="">
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/ac-simbolo.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-start">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2009' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2010 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2010</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/back-bone.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-start">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2010' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2011 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2011</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/data-center.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-start">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2011' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2012 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2012</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/icones_0000s_0011_CABOS.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-start">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2012' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2013 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2013</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/premio.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-middle">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2013' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2014 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2014</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/monet-fortaleza.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-margin-small-left uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-middle">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2014' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2015 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2015</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/apresentacao.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-middle">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2015' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2016 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2016</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/monet-fortaleza.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-middle">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2016' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2017 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2017</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/icones_0000s_0006_PREDIO.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-middle">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2017' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2018 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2018</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/icones_0000s_0011_CABOS.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-middle">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2018' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2019 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2019</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/certificacao.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-middle">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2019' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2021 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2021</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/anti-ddos.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-middle">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2021' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2022 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2022</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/clouds.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-middle">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2022' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2023 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2023</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/certificacao.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-middle">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2023' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2024 -->
-                <div style="background-color: white;" class="uk-child-width-expand@s" uk-grid>
-                    <div class="uk-grid-item-match uk-width-auto@m">
-                        <div class="uk-card uk-card-body">
-                            <h2 style="font-weight: bolder;">2024</h2>
-                            <p>
-                                <img height="200px" width="200px" class="uk-border-rounded"
-                                    src="img/cronologia/ac-simbolo.png">
-                            </p>
-                        </div>
-                    </div>
-                    <div class="uk-flex uk-flex-middle uk-width-1-2@m" style="padding: 0;">
-                        <div class="uk-flex uk-flex-middle">
-                            <h4 style="font-weight: bold;" class="uk-padding">
-                                {{ 'empresa.timeline.2024' | translate }}
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- Sticky Internal Section Navigation Bar -->
+<nav class="a-sub-wrap" aria-label="Navegação da página Sobre">
+  <div class="uk-container">
+    <div class="a-scroll a-sub-scroll">
+      <div class="a-bar a-sub">
+        @for (nav of sectionNav; track nav.id) {
+          <button
+            type="button"
+            class="a-tab a-sub-tab"
+            [class.on]="activeSection() === nav.id"
+            [attr.aria-current]="activeSection() === nav.id ? 'location' : null"
+            (click)="scrollToSection(nav.id)"
+          >
+            <span class="a-sub-ic" aria-hidden="true">
+              @switch (nav.icon) {
+                @case ('history') {
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                }
+                @case ('values') {
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                }
+                @case ('shareholders') {
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" /></svg>
+                }
+                @case ('leadership') {
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+                }
+                @case ('csr') {
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
+                }
+              }
+            </span>
+            <span>{{ nav.labelKey | translate }}</span>
+          </button>
+        }
+      </div>
     </div>
-</div>
+  </div>
+</nav>
 
-
-
-
-
-
-<div class="fundo-valores">
-    <div class="uk-container uk-padding">
-        <div style="margin-top: 60px;" class="uk-child-width-expand@s" uk-grid>
-            <div class="uk-grid-item-match">
-                <div class="uk-flex  uk-flex-column  uk-flex-center">
-                    <h1 style="color: rgba(40, 193, 253, 1); font-size: 2.3rem; font-weight: bolder;">
-                        {{ 'empresa.valores.missao.title' | translate }}
-                    </h1>
-                    <h4 style="color:white">
-                        {{ 'empresa.valores.missao.text' | translate }}
-                    </h4>
-                </div>
-            </div>
-            <div>
-                <img style="border-radius: 20px;" class="uk-border-rounded missao-imagem" src="img/ac-missao.jpg">
-            </div>
-        </div>
+<!-- Band 2: History & Interactive Timeline -->
+<section class="a-sec" id="historia" aria-labelledby="ab-history-title">
+  <div class="uk-container">
+    <div class="a-col a-gap12 a-mw900 a-mb32">
+      <span class="a-pill a-kicker"><span>2009 &ndash; 2024</span></span>
+      <h2 id="ab-history-title" class="a-h2">{{ 'empresa.historia.title' | translate }}</h2>
+      <p class="a-hist-p"><strong class="a-cyan">Angola Cables</strong> {{ 'empresa.historia.description' | translate }}</p>
     </div>
 
-    <div class="uk-container uk-padding">
-        <div class="uk-child-width-expand@s" uk-grid>
-            <div>
-                <img style="border-radius: 20px;" class=" missao-imagem" src="img/ac-visao.jpg">
-            </div>
-            <div class="uk-grid-item-match">
-                <div class="uk-card uk-margin-small-top  uk-flex  uk-flex-column  uk-flex-center ">
+    <div class="a-col a-gap24">
+      <div class="a-bar a-tl-bar">
+        <button type="button" class="a-rnd a-rnd-g" aria-label="Ano anterior" (click)="prevMilestone()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
 
-                    <h1
-                        style="color: rgba(40, 193, 253, 1); font-weight: bolder; font-size: 2.3rem; font-weight: bolder;">
-                        {{ 'empresa.valores.visao.title' | translate }}
-                    </h1>
-
-
-                    <h4 style="color: white;">
-                        {{ 'empresa.valores.visao.text' | translate }}
-                    </h4>
-
-
-                </div>
-            </div>
+        <div class="a-scroll a-flex1" role="tablist" aria-label="Linha do tempo Angola Cables">
+          <div class="a-row">
+            @for (item of milestones; track item.year; let i = $index) {
+              <button
+                type="button"
+                role="tab"
+                class="a-tab a-yr"
+                [class.on]="activeMilestoneIndex() === i"
+                [attr.aria-selected]="activeMilestoneIndex() === i"
+                (click)="selectMilestone(i)"
+              >{{ item.year }}</button>
+            }
+          </div>
         </div>
+
+        <button type="button" class="a-rnd a-rnd-g" aria-label="Próximo ano" (click)="nextMilestone()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+      </div>
+
+      @if (activeMilestone; as milestone) {
+        <article class="a-panel a-top a-ms" role="tabpanel">
+          <div class="a-ms-vis">
+            <span class="a-ms-bg" aria-hidden="true">{{ milestone.year }}</span>
+            <img class="a-ms-img" [src]="milestone.image" [alt]="'Marco ' + milestone.year" />
+          </div>
+
+          <div class="a-col a-gap12">
+            <div class="a-between a-ms-meta">
+              <span class="a-ms-yr">{{ milestone.year }}</span>
+              <span class="a-ms-step">{{ activeMilestoneIndex() + 1 }} / {{ milestones.length }}</span>
+            </div>
+            <p class="a-ms-txt">{{ milestone.textKey | translate }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Band 3: Mission, Vision, Values & Global Operations -->
+<section class="a-sec a-dark" id="valores" aria-label="Missão, Visão e Valores">
+  <div class="uk-container">
+    <div class="a-col a-mv-stack">
+      <article class="a-g2 a-mv-row">
+        <div class="a-col a-gap16">
+          <span class="a-pill a-badge"><span>01 &middot; {{ 'empresa.valores.missao.title' | translate }}</span></span>
+          <h2 class="a-h2 a-w">{{ 'empresa.valores.missao.title' | translate }}</h2>
+          <p class="a-lead">{{ 'empresa.valores.missao.text' | translate }}</p>
+        </div>
+        <div class="a-mv-media">
+          <img class="a-cover" src="/img/ac-missao.webp" [alt]="'empresa.valores.missao.title' | translate" loading="lazy" />
+        </div>
+      </article>
+
+      <article class="a-g2 a-mv-row a-rev">
+        <div class="a-mv-media">
+          <img class="a-cover" src="/img/ac-visao.webp" [alt]="'empresa.valores.visao.title' | translate" loading="lazy" />
+        </div>
+        <div class="a-col a-gap16">
+          <span class="a-pill a-badge"><span>02 &middot; {{ 'empresa.valores.visao.title' | translate }}</span></span>
+          <h2 class="a-h2 a-w">{{ 'empresa.valores.visao.title' | translate }}</h2>
+          <p class="a-lead">{{ 'empresa.valores.visao.text' | translate }}</p>
+        </div>
+      </article>
     </div>
 
-    <div class="uk-container uk-padding">
-        <div style="padding-bottom: 15px;">
-            <h1 style="color: rgba(40, 193, 253, 1); font-weight: bolder; font-size: 2.3rem; margin-bottom: 35px;">
-                {{ 'empresa.valores.title' | translate }}
-            </h1>
-        </div>
-        <div class="uk-child-width-expand@s uk-grid-match" uk-grid>
-            <div>
-                <div class="uk-card fundo-card-valores uk-card-body uk-border-rounded">
-                    <h2 style="color: rgba(40, 193, 253, 1); font-weight: bolder; font-size: 1.7rem;">
+    <div class="a-col a-gap24 a-mt64">
+      <div class="a-col a-gap12">
+        <span class="a-pill a-badge"><span>Cultura &amp; ADN</span></span>
+        <h2 class="a-h2 a-w">{{ 'empresa.valores.title' | translate }}</h2>
+      </div>
 
-                        <span class="uk-margin-small-right" uk-icon="icon: heart; ratio:2"></span>
-                        {{ 'empresa.valores.paixao.title' | translate }}
-                    </h2>
-                    <div style="margin-top: 10px;">
-                        <p style="color:white">
-                            {{ 'empresa.valores.paixao.text' | translate }}
-                        </p>
-                    </div>
-                </div>
+      <div class="a-g2 a-gap20">
+        @for (val of values; track val.id) {
+          <article class="a-col a-gap12 a-val-card a-top">
+            <div class="a-val-ic" aria-hidden="true">
+              @switch (val.icon) {
+                @case ('heart') {
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+                }
+                @case ('sustainability') {
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
+                }
+                @case ('star') {
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                }
+                @case ('cog') {
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+                }
+              }
             </div>
-            <div class="uk-grid-item-match">
-                <div class="uk-card fundo-card-valores uk-card-body uk-border-rounded">
-
-                    <h2 style="color: rgba(40, 193, 253, 1); font-weight: bolder; font-size: 1.7rem;">
-                        <span class="uk-margin-small-right" uk-icon="icon: lifesaver; ratio:2"></span>
-                        {{ 'empresa.valores.sustentabilidade.title' | translate }}
-                    </h2>
-                    <div style="margin-top: 10px;">
-                        <p style="color:white">
-                            {{ 'empresa.valores.sustentabilidade.text' | translate }}
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="uk-child-width-expand@s uk-grid-match" uk-grid>
-            <div>
-                <div class="uk-card fundo-card-valores uk-card-body uk-border-rounded">
-                    <h2 style="color: rgba(40, 193, 253, 1); font-weight: bolder; font-size: 1.7rem;">
-                        <span class="uk-margin-small-right" uk-icon="icon: star; ratio:2"></span>
-                        {{ 'empresa.valores.talento.title' | translate }}
-                    </h2>
-                    <div style="margin-top: 10px;">
-                        <p style="color:white">
-                            {{ 'empresa.valores.talento.text' | translate }}
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="uk-grid-item-match">
-                <div class="uk-card fundo-card-valores uk-card-body uk-border-rounded">
-                    <h2 style="color: rgba(40, 193, 253, 1); font-weight: bolder; font-size: 1.7rem;">
-                        <span class="uk-margin-small-right" uk-icon="icon: cog; ratio:2"></span>
-                        {{ 'empresa.valores.eficiencia.title' | translate }}
-                    </h2>
-                    <div style="margin-top:10px">
-                        <p style="color:white">
-                            {{ 'empresa.valores.eficiencia.text' | translate }}
-                        </p>
-
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="fundo-valores">
-    <app-telcables></app-telcables>
-</div>
-
-
-<div class="fundo-accionistas uk-container uk-margin-medium-top uk-margin-medium-bottom">
-
-
-    <div class="uk-padding padding-mobile uk-child-width-expand@s  " uk-grid>
-
-        <div class="uk-margin-medium-top">
-            <div class="">
-                <h2 style="color: rgba(5, 5, 51, 1); font-weight: bolder;">{{ "estrutura.accionista" | translate }}
-                </h2>
-                <div style="margin-top: 15px">
-
-                    <p>{{ "accionistas.description" | translate }} </p>
-
-                </div>
-                <div class="uk-margin-medium-top">
-                    <img src="img/layout/participacao.svg">
-                </div>
-            </div>
-        </div>
-        <div class="">
-            <img src="img/layout/acionistas-ac.svg">
-
-        </div>
-
-    </div>
-</div>
-
-<div class="fundo-equipa">
-
-    <div class="uk-padding uk-container">
-        <h2 class="uk-text-center" style="color: rgba(5, 5, 51, 1); font-weight: 800;">{{ "equipa.title" | translate }}
-        </h2>
-        <p style="color: rgba(5, 5, 51, 1); margin-right: 20%; margin-left:20%;" class="uk-text-center">
-            {{ "equipa.description" | translate }}
-        </p>
+            <h3 class="a-val-t">{{ val.titleKey | translate }}</h3>
+            <p class="a-val-p">{{ val.textKey | translate }}</p>
+          </article>
+        }
+      </div>
     </div>
 
-    <div class="uk-container uk-padding">
+    <div class="a-mt40">
+      <app-telcables></app-telcables>
+    </div>
+  </div>
+</section>
 
-        <!-- First Row -->
-        <div class="uk-child-width-expand@s" uk-grid>
-            <!-- Angelo Gama -->
-            <div>
-                <div style="background-color: white; border-radius: 20px;"
-                    class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                    data-src="img/equipa/angelo-gama-min.png" uk-img>
-                    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
-                        class="uk-padding gradiente-nome-equipa">
-                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{ "equipa.angelo_gama.name" |
-                            translate }}</b>
-                        <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
-                            "equipa.angelo_gama.position" | translate }}</p>
-                        <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
-                            type="button" uk-toggle="target: #modal-angelo">{{ "equipa.bio_button" | translate
-                            }}</button>
-                    </div>
-                </div>
+<!-- Band 4: Shareholder Structure -->
+<section class="a-sec" id="accionistas" aria-labelledby="ab-shareholders-title">
+  <div class="uk-container">
+    <div class="a-panel a-top a-g2">
+      <div class="a-col a-gap16">
+        <span class="a-pill a-kicker"><span>{{ 'accionistas' | translate }}</span></span>
+        <h2 id="ab-shareholders-title" class="a-h2">{{ 'estrutura.accionista' | translate }}</h2>
+        <p class="a-body-p">{{ 'accionistas.description' | translate }}</p>
+        <img class="a-svg" src="/img/layout/participacao.svg" alt="Participação accionista" loading="lazy" />
+      </div>
+      <div class="a-sh-chart">
+        <img class="a-svg" src="/img/layout/acionistas-ac.svg" alt="Estrutura accionista Angola Cables" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Band 5: Executive Leadership Team -->
+<section class="a-sec a-team-sec" id="lideranca" aria-labelledby="ab-team-title">
+  <div class="uk-container">
+    <header class="a-col a-gap12 a-sec-hd">
+      <span class="a-pill a-kicker"><span>{{ 'lideranca' | translate }}</span></span>
+      <h2 id="ab-team-title" class="a-h2">{{ 'equipa.title' | translate }}</h2>
+      <p class="a-body-p a-mw660">{{ 'equipa.description' | translate }}</p>
+    </header>
+
+    <div class="a-g4 a-gap20 a-team-grid">
+      @for (leader of leaders; track leader.id) {
+        <article class="a-ldr">
+          <div class="a-ldr-med">
+            <img class="a-cover a-ldr-img" [src]="leader.image" [alt]="leader.nameKey | translate" loading="lazy" />
+            <div class="a-scrim a-ldr-ov" aria-hidden="true"></div>
+            <div class="a-col a-gap12 a-ldr-cap">
+              <div class="a-col a-gap4">
+                <h3 class="a-ldr-n">{{ leader.nameKey | translate }}</h3>
+                <p class="a-ldr-r">{{ leader.positionKey | translate }}</p>
+              </div>
+              <button type="button" class="a-bio-btn" aria-haspopup="dialog" (click)="openLeaderBio(leader)">
+                <span>{{ 'equipa.bio_button' | translate }}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+              </button>
             </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
 
-            <!-- Laura Carneiro -->
-            <div>
-                <div style="background-color: white; border-radius: 20px;"
-                    class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light "
-                    data-src="img/equipa/laura-carneiro-min.png" uk-img>
-                    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
-                        class="uk-padding gradiente-nome-equipa  ">
-                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{ "equipa.laura_carneiro.name" |
-                            translate }}</b>
-                        <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
-                            "equipa.laura_carneiro.position" | translate }}</p>
-                        <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
-                            type="button" uk-toggle="target: #modal-laura">{{ "equipa.bio_button" | translate
-                            }}</button>
-                    </div>
-                </div>
-            </div>
+<!-- Band 6: Social Responsibility Showcase -->
+<section class="a-sec" id="responsabilidade-social" aria-labelledby="ab-csr-title">
+  <div class="uk-container">
+    <div class="a-between a-wrap a-csr-hd">
+      <div class="a-col a-gap12">
+        <span class="a-pill a-kicker"><span>ESG &amp; Impacto</span></span>
+        <h2 id="ab-csr-title" class="a-h2">{{ 'responsabilidade.social' | translate }}</h2>
+      </div>
 
-            <!-- Rui Faria -->
-            <div>
-                <div style="background-color: white; border-radius: 20px;"
-                    class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                    data-src="img/equipa/rui-faria-min.png" uk-img>
-                    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
-                        class="uk-padding gradiente-nome-equipa uk-border-rounded">
-                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{ "equipa.rui_faria.name" |
-                            translate }}</b>
-                        <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
-                            "equipa.rui_faria.position" | translate }}</p>
-                        <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
-                            type="button" uk-toggle="target: #modal-rui">{{ "equipa.bio_button" | translate }}</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Sergio Pozuelo -->
-            <div>
-
-                <div style="background-color: white;border-radius: 20px;"
-                    class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                    data-src="img/equipa/virgilio-alves.png" uk-img>
-                    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
-                        class="uk-padding gradiente-nome-equipa uk-border-rounded">
-                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{ "equipa.virgilio_alves.name" |
-                            translate }}</b>
-                        <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
-                            "equipa.virgilio_alves.position" | translate }}</p>
-                        <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
-                            type="button" uk-toggle="target: #modal-virgilio">{{ "equipa.bio_button" | translate
-                            }}</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Second Row -->
-        <div class="uk-child-width-expand@s uk-grid-match" uk-grid>
-            <!-- Adriano Caldevilla -->
-            <div>
-                <div style="background-color: white; border-radius: 20px;"
-                    class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                    data-src="img/equipa/adriano-caldevilla-min.png" uk-img>
-                    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
-                        class="uk-padding gradiente-nome-equipa uk-border-rounded">
-                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{ "adriano-caldevilla-name"
-                            | translate }}</b>
-                        <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
-                            "adriano-caldevilla-position" | translate }}</p>
-                        <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
-                            type="button" uk-toggle="target: #modal-adriano">{{ "equipa.bio_button" | translate
-                            }}</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Julio Chilela -->
-            <div>
-                <div style="background-color: white; border-radius: 20px;"
-                    class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                    data-src="img/equipa/julio-chilela-min.png" uk-img>
-                    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
-                        class="uk-padding gradiente-nome-equipa uk-border-rounded">
-                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{ "equipa.julio_chilela.name" |
-                            translate }}</b>
-                        <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
-                            "equipa.julio_chilela.position" | translate }}</p>
-                        <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
-                            type="button" uk-toggle="target: #modal-julio">{{ "equipa.bio_button" | translate
-                            }}</button>
-                    </div>
-                </div>
-            </div>
-
-
-            <!-- Frederico Oliveira -->
-            <div>
-
-
-                <div style="background-color: white; border-radius: 20px;"
-                    class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                    data-src="img/equipa/arlindo-min.png" uk-img>
-                    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
-                        class="uk-padding gradiente-nome-equipa uk-border-rounded">
-                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{ "equipa.arlindo.name" |
-                            translate }}</b>
-                        <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
-                            "equipa.arlindo.position" | translate }}</p>
-                        <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
-                            type="button" uk-toggle="target: #modal-arlindo">{{ "equipa.bio_button" | translate
-                            }}</button>
-                    </div>
-                </div>
-
-            </div>
-
-
-            <!-- Virgilio Alves  -->
-            <div>
-                <div style="background-color: white; border-radius: 20px;"
-                    class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                    data-src="img/equipa/samuel-carvalho-min.png" uk-img>
-                    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
-                        class="uk-padding gradiente-nome-equipa uk-border-rounded">
-                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{ "equipa.samuel_carvalho.name"
-                            | translate }}</b>
-                        <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
-                            "equipa.samuel_carvalho.position" | translate }}</p>
-                        <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
-                            type="button" uk-toggle="target: #modal-samuel">{{ "equipa.bio_button" | translate
-                            }}</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Third Row -->
-        <div class="uk-child-width-expand@s uk-grid-match" uk-grid>
-
-
-
-
-
-            <!-- Samuel Carvalho -->
-            <div>
-   <div style="background-color: white; border-radius: 20px;"
-                    class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                    data-src="img/equipa/artur-mendes-min.png" uk-img>
-                    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
-                        class="uk-padding gradiente-nome-equipa uk-border-rounded">
-                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{ "equipa.artur_mendes.name" |
-                            translate }}</b>
-                        <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
-                            "equipa.artur_mendes.position" | translate }}</p>
-                        <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
-                            type="button" uk-toggle="target: #modal-artur">{{ "equipa.bio_button" | translate
-                            }}</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Artur Mendes -->
-            <div>
-              <div style="background-color: white; border-radius: 20px;"
-                    class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                    data-src="img/equipa/fernando-fernandes-min.png" uk-img>
-                    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
-                        class="uk-padding gradiente-nome-equipa uk-border-rounded">
-                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{
-                            "equipa.fernando_fernandes.name" | translate }}</b>
-                        <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
-                            "equipa.fernando_fernandes.position" | translate }}</p>
-                        <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
-                            type="button" uk-toggle="target: #modal-fernando">{{ "equipa.bio_button" | translate
-                            }}</button>
-                    </div>
-                </div>
-            </div>
-
-            <div>
-               <div style="background-color: white; border-radius: 20px;"
-                    class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                    data-src="img/equipa/suddhir-juggernath-min.png" uk-img>
-                    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
-                        class="uk-padding gradiente-nome-equipa uk-border-rounded">
-                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{
-                            "equipa.sudhir_juggernath.name" | translate }}</b>
-                        <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
-                            "equipa.sudhir_juggernath.position" | translate }}</p>
-                        <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
-                            type="button" uk-toggle="target: #modal-sudhir">{{ "equipa.bio_button" | translate
-                            }}</button>
-                    </div>
-                </div>
-            </div>
-            <div>
-                <div style="background-color: white; border-radius: 20px;"
-                    class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                    data-src="img/equipa/mahen-naidu-min.png" uk-img>
-                    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
-                        class="uk-padding gradiente-nome-equipa uk-border-rounded">
-                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{ "equipa.mahen_mahido.name" |
-                            translate }}</b>
-                        <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
-                            "equipa.mahen_mahido.position" | translate }}</p>
-                        <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
-                            type="button" uk-toggle="target: #modal-mahen">{{ "equipa.bio_button" | translate
-                            }}</button>
-                    </div>
-                </div>
-            </div>
-
-
-
-
-
-
-
-
-        </div>
-
-        <!-- Fourth Row -->
-        <div class="uk-child-width-expand@s uk-grid-match" uk-grid>
-
-
-
-            <!-- Mahen -->
-            <div>
-                
-            </div>
-
-            <!-- Guilherme Vieira -->
-            <div>
-                <!--
-                Plachelder
-
-                -->
-            </div>
-
-
-            <!-- Fernando Fernandes -->
-            <div>
-
-            </div>
-            <!-- Sudhir Juggernath -->
-            <div>
-
-            </div>
-
-
-        </div>
+      <div class="a-row">
+        <button type="button" class="a-rnd a-rnd-n" aria-label="Slide anterior" (click)="prevCsrSlide()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+        <span class="a-csr-cnt">{{ activeCsrSlide() + 1 }} / 2</span>
+        <button type="button" class="a-rnd a-rnd-n" aria-label="Próximo slide" (click)="nextCsrSlide()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+      </div>
     </div>
 
-    <!-- All Modals -->
-    <div id="modal-angelo" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.angelo_gama.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'equipa.angelo_gama.bio' | translate"></p>
-            <button class="uk-modal-close-default" type="button" uk-close></button>
-            <div class="uk-margin-medium-top">
-                {{ "conectar-texto" | translate }} <a target="_blank"
-                    href="https://www.linkedin.com/in/%C3%A2ngelo-gama-943a071"><img
-                        src="img/social-icons/linkedin.png"> </a>
-            </div>
+    <div class="a-csr-stage">
+      @if (activeCsrSlide() === 0) {
+        <div class="a-csr-slide">
+          <video class="a-cover a-abs" autoplay loop muted playsinline>
+            <source src="https://marketing.host2africa.com/files/tartaruga-sangano.mp4" type="video/mp4" />
+            {{ 'slideshow.video_alt_text' | translate }}
+          </video>
+          <div class="a-scrim a-csr-ov" aria-hidden="true"></div>
+          <div class="a-col a-gap12 a-csr-cap">
+            <span class="a-pill a-badge"><span>Preservação Marinha &middot; Kitabanga</span></span>
+            <h3 class="a-csr-t">{{ 'slideshow.slide1.title' | translate }}</h3>
+            <p class="a-val-p">{{ 'slideshow.slide1.description' | translate }}</p>
+          </div>
         </div>
+      } @else {
+        <div class="a-csr-slide">
+          <img class="a-cover a-abs" src="/img/sangano-escola-new.webp" alt="Projecto Escola de Sangano" />
+          <div class="a-scrim a-csr-ov2" aria-hidden="true"></div>
+          <div class="a-col a-gap12 a-csr-cap">
+            <span class="a-pill a-badge"><span>Educação &amp; Comunidade &middot; Sangano</span></span>
+          </div>
+        </div>
+      }
     </div>
 
-    <div id="modal-laura" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.laura_carneiro.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'equipa.laura_carneiro.bio' | translate"></p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top">
-                {{ "conectar-texto" | translate }} <a target="_blank"
-                    href="https://www.linkedin.com/in/laura-carneiro-25251755">
-                    <img src="img/social-icons/linkedin.png"> </a>
-            </div>
-        </div>
+    <div class="a-csr-dots" role="tablist" aria-label="Iniciativas de responsabilidade social">
+      <button type="button" role="tab" class="a-csr-dot" [class.on]="activeCsrSlide() === 0" [attr.aria-selected]="activeCsrSlide() === 0" aria-label="Slide 1" (click)="selectCsrSlide(0)"></button>
+      <button type="button" role="tab" class="a-csr-dot" [class.on]="activeCsrSlide() === 1" [attr.aria-selected]="activeCsrSlide() === 1" aria-label="Slide 2" (click)="selectCsrSlide(1)"></button>
     </div>
+  </div>
+</section>
 
-    <div id="modal-rui" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.rui_faria.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'equipa.rui_faria.bio' | translate"></p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top">
-                {{ "conectar-texto" | translate }} <a target="_blank"
-                    href="https://www.linkedin.com/in/rui-a-faria-18610419">
-                    <img src="img/social-icons/linkedin.png"> </a>
-            </div>
-        </div>
-    </div>
-
-
-
-
-    <div id="modal-adriano" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "adriano-caldevilla-name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'adriano-caldevilla-bio' | translate"></p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top">
-                {{ "conectar-texto" | translate }} <a target="_blank"
-                    href="https://www.linkedin.com/in/adrianocaldevilla/"> <img src="img/social-icons/linkedin.png">
-                </a></div>
-        </div>
-    </div>
-
-    <div id="modal-julio" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.julio_chilela.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'equipa.julio_chilela.bio' | translate"></p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top">
-                {{ "conectar-texto" | translate }} <a target="_blank"
-                    href="https://www.linkedin.com/in/julio-gabriel-chilela-016578b4"> <img
-                        src="img/social-icons/linkedin.png"> </a> </div>
-        </div>
-    </div>
-
-    <div id="modal-artur" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.artur_mendes.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'equipa.artur_mendes.bio' | translate"></p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top"> {{ "conectar-texto" | translate }} <a target="_blank"
-                    href="https://www.linkedin.com/in/artur-mendes-0023ba">
-                    <img src="img/social-icons/linkedin.png"> </a></div>
-        </div>
-    </div>
-
-    
-    <div id="modal-samuel" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.samuel_carvalho.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'equipa.samuel_carvalho.bio' | translate"></p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top">
-                {{ "conectar-texto" | translate }} <a target="_blank"
-                    href="https://www.linkedin.com/in/samuel-carvalhobranddirector2"> <img
-                        src="img/social-icons/linkedin.png"> </a></div>
-        </div>
-    </div>
-
-    <div id="modal-gomes" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.hugo_gomes.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'equipa.hugo_gomes.bio' | translate"></p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top">
-                {{ "conectar-texto" | translate }} <a target="_blank"
-                    href="https://www.linkedin.com/in/hugo-gomes-a92b5a25/"> <img src="img/social-icons/linkedin.png">
-                </a></div>
-        </div>
-    </div>
-
-    <div id="modal-fernando" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.fernando_fernandes.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'equipa.fernando_fernandes.bio' | translate"></p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top">
-                {{ "conectar-texto" | translate }} <a target="_blank"
-                    href="https://www.linkedin.com/in/fernando-fernandes-677241a8/">
-                    <img src="img/social-icons/linkedin.png"> </a> </div>
-        </div>
-    </div>
-
-    <div id="modal-arlindo" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.arlindo.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;" [innerHTML]="'equipa.arlindo.bio' | translate">
-            </p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top">
-                {{ "conectar" | translate }} <a target="_blank"
-                    href="https://www.linkedin.com/in/arlindo-alves-8208891b"> <img src="img/social-icons/linkedin.png">
-                </a> </div>
-        </div>
-    </div>
-
-
-    <div id="modal-virgilio" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.virgilio_alves.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'equipa.virgilio_alves.bio' | translate"></p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top">
-                {{ "conectar" | translate }} <a target="_blank" href="https://www.linkedin.com/in/virgiliotalves"> <img
-                        src="img/social-icons/linkedin.png"> </a> </div>
-        </div>
-    </div>
-
-    <div id="modal-sudhir" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.sudhir_juggernath.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'equipa.sudhir_juggernath.bio' | translate"></p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top">
-                {{ "conectar" | translate }} <a target="_blank"
-                    href="https://www.linkedin.com/in/sudhir-juggernath-7545068"> <img
-                        src="img/social-icons/linkedin.png">
-                </a></div>
-        </div>
-    </div>
-
-    <div id="modal-mahen" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.mahen_mahido.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'equipa.mahen_mahido.bio' | translate"></p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top">
-                {{ "conectar" | translate }} <a target="_blank" href="https://www.linkedin.com/in/mahen-naidu-aab8595a">
-                    <img src="img/social-icons/linkedin.png"> </a> </div>
-        </div>
-    </div>
-
-    <div id="modal-guilherme" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.guilherme_vieira.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'equipa.guilherme_vieira.bio' | translate"></p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top">
-                {{ "conectar" | translate }}
-                <a target="_blank" href="https://www.linkedin.com/in/guilherme-vieira-31561b4">
-                    <img src="img/social-icons/linkedin.png">
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-sergio" uk-modal>
-        <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
-            <h2 class="uk-modal-title"><b>{{ "equipa.sergio_pozuelo.name" | translate }}</b></h2>
-            <p class="uk-margin-small-top" style="text-align: justify;"
-                [innerHTML]="'equipa.sergio_pozuelo.bio' | translate"></p>
-            <p class="uk-text-right">
-                <button class="uk-modal-close-default" type="button" uk-close></button>
-            </p>
-            <div class="uk-margin-medium-top">
-                {{ "conectar-texto" | translate }} <a target="_blank" href="https://www.linkedin.com/in/sergiopozuelo">
-                    <img src="img/social-icons/linkedin.png"> </a>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<div class="uk-margin-medium-top uk-container" style="height: 80vh;">
-    <div class="uk-position-relative uk-visible-toggle uk-light" tabindex="-1" uk-slider="center: true">
-
-        <div class="uk-slider-items uk-grid" uk-grid>
-            <div class="uk-width-1-1">
-                <div class="uk-panel">
-                    <div class="video-container">
-                        <video autoplay loop muted id="backgroundVideo" class="background-video"
-                            style="  border-radius: 20px;">
-                            <source src="https://marketing.host2africa.com/files/tartaruga-sangano.mp4"
-                                type="video/mp4">
-                            {{ 'slideshow.video_alt_text' | translate }}
-                        </video>
-                        <div class="uk-position-left uk-position-small uk-text-left uk-light uk-padding">
-                            <h4 class="uk-margin-remove responsive-title">
-                                {{ 'slideshow.slide1.title' | translate }}
-                            </h4>
-                        </div>
-                        <div class="uk-position-bottom uk-position-small uk-text-left uk-light uk-padding">
-                            <p class="uk-margin-remove responsive-description">
-                                {{ 'slideshow.slide1.description' | translate }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-            <!-- Slide 2: Image -->
-            <div class="uk-width-1-1">
-                <div>
-                    <img src="img/sangano-escola-new.png" alt="" style="  border-radius: 20px; margin-left: 10px;"
-                        uk-cover>
-                    <!-- You can add text overlays here if needed -->
-                </div>
-            </div>
-
-            <!-- Add more slides as needed -->
-
-
-            <!--
-            <div class="uk-width-3-4">
-                <div class="uk-panel">
-                    <img src="images/photo3.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px;">
-                    <div class="uk-position-center uk-panel"><h1>Optional Text</h1></div>
-                </div>
-            </div>
-            -->
+<!-- Native Top-Layer Executive Bio Modal -->
+<dialog #bioDialog class="a-dlg-host" aria-labelledby="ab-bio-title" (click)="onBioBackdropClick($event)" (close)="onBioDialogClosed()">
+  @if (selectedLeader(); as leader) {
+    <div class="a-col a-dlg a-top">
+      <div class="a-between a-dlg-hd">
+        <div class="a-row a-min0">
+          <img class="a-dlg-av" [src]="leader.image" [alt]="leader.nameKey | translate" />
+          <div class="a-col a-gap4 a-min0">
+            <h2 id="ab-bio-title" class="a-dlg-n">{{ leader.nameKey | translate }}</h2>
+            <p class="a-ldr-r">{{ leader.positionKey | translate }}</p>
+          </div>
         </div>
 
-        <!-- Navigation Arrows with circular blue background -->
-        <a class="uk-position-center-left-out uk-position-small  uk-border-circle uk-background-primary uk-padding-small"
-            href uk-slidenav-previous uk-slider-item="previous"></a>
-        <a class="uk-position-center-right-out uk-position-small  uk-border-circle uk-background-primary uk-padding-small"
-            href uk-slidenav-next uk-slider-item="next"></a>
+        <button type="button" class="a-rnd a-rnd-g" aria-label="Fechar" (click)="closeLeaderBio()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="a-dlg-bd" [innerHTML]="leader.bioKey | translate"></div>
+
+      <div class="a-between a-wrap a-stack-sm a-dlg-ft">
+        <a [href]="leader.linkedin" target="_blank" rel="noopener noreferrer" class="a-btn a-btn-c">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" /></svg>
+          <span>{{ 'conectar-texto' | translate }} LinkedIn</span>
+        </a>
+        <button type="button" class="a-btn a-btn-g" (click)="closeLeaderBio()">Fechar</button>
+      </div>
     </div>
-</div>
+  }
+</dialog>
+
 <app-rodape></app-rodape>

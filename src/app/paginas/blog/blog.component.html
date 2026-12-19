@@ -1,66 +1,53 @@
-<app-menu></app-menu>
-<div class="fundo-cabecalho">
-    <div class=" gradiente-texto-cabecalho">
-        <div class="conteudo-cabecalho uk-margin-medium-top ">
-            <div class="uk-container uk-margin-large-bottom">
-                <h4 class="" style="color:white">{{ 'blog_titulo' | translate }}</h4>
-                <h1 style="color:rgba(39, 200, 227, 1); font-weight: bolder;"> {{ 'blog_subtitulo' | translate }} </h1>
-            </div>
+<div class="blog-page">
+  <app-menu></app-menu>
+
+  <!-- Obsidian-Navy Blog Hero Banner -->
+  <header class="blog-hero" role="banner">
+    <div class="blog-hero-overlay" aria-hidden="true"></div>
+    <div class="blog-hero-content">
+      <div class="uk-container">
+        <div class="blog-hero-inner">
+          <span class="blog-hero-badge">
+            <span>{{ 'blog_titulo' | translate }} &middot; Insights &amp; Tech</span>
+          </span>
+
+          <h1 class="blog-hero-title">
+            {{ 'blog_subtitulo' | translate }}
+          </h1>
+
+          <p class="blog-hero-subtext">
+            Análises técnicas, tendências de conectividade submarina, cloud soberana, data centers e cibersegurança.
+          </p>
         </div>
+      </div>
     </div>
+  </header>
+
+  <!-- Dark Broadsheet Editorial Blog Stage -->
+  <main class="blog-main">
+    <div class="blog-stage-bg" aria-hidden="true">
+      <div class="blog-horizon-glow"></div>
+
+      <div class="blog-broadsheet-cols">
+        <span class="blog-col-rule"><i class="blog-col-tick"></i></span>
+        <span class="blog-col-rule"><i class="blog-col-tick"></i></span>
+        <span class="blog-col-rule"><i class="blog-col-tick"></i></span>
+        <span class="blog-col-rule"><i class="blog-col-tick"></i></span>
+        <span class="blog-col-rule"><i class="blog-col-tick"></i></span>
+        <span class="blog-col-rule"><i class="blog-col-tick"></i></span>
+      </div>
+
+      <div class="blog-editorial-lines"></div>
+      <div class="blog-broadcast-sweep"></div>
+      <div class="blog-lower-glow"></div>
+    </div>
+
+    <div class="uk-container blog-main-inner">
+      <app-artigo-lista></app-artigo-lista>
+    </div>
+  </main>
+
+  <div class="blog-footer-wrap">
+    <app-rodape></app-rodape>
+  </div>
 </div>
-
-<app-artigo-lista></app-artigo-lista>
-<!-- 
-<div class="uk-container uk-margin-large-top uk-margin-large-bottom">
-
-    <div class="uk-child-width-1-3@m uk-grid-small uk-grid-match " uk-grid>
-        <div>
-            <img routerLink="/artigos/ip-transit-chave" class="border " src="img/iptransit-2.jpg" alt="">
-
-            <div class="uk-card-body">
-                <p>Domingo , 30 Mar 2025</p>
-                <a routerLink="/artigos/ip-transit-chave">
-                    <h3 class="uk-card-title">Trânsito IP: A Chave para a
-                        Eficiência e Fiabilidade na
-                        Transferência de Dados
-                        Globais</h3>
-                </a>
-            </div>
-        </div>
-        <div>
-
-            <img class="border" src="img/cybersecurity-2.jpg" alt="">
-
-            <div class="uk-card-body">
-                <p> 30 Março 2025</p>
-                <a routerLink="/artigos/ciberseguranca">
-                    <h3 class="uk-card-title">Cibersegurança: importante
-                        para o presente,
-                        imprescindível para o futuro</h3>
-                </a>
-            </div>
-        </div>
-        <div>
-            <img class="border" src="img/peering-blogs2.jpg" width="1800" height="1200" alt="">
-
-            <div class="uk-card  uk-card-body">
-                <p>Domingo , 30 Março 2025</p>
-
-                <a routerLink="cloud2-como-montar">
-                    <h3 class="uk-card-title">Acordos de Peering eficazes:
-                        Essenciais para o nosso
-                        mundo digital conectado.</h3>
-                </a>
-            </div>
-        </div>
-    </div>
-    <div class="uk-text-center">
-        <button class="uk-button uk-button-large uk-button-default uk-border-rounded uk-button-width-large "> {{'ver.todos' |
-            translate }} </button>
-
-    </div>
-</div>
-
--->
-<app-rodape></app-rodape>

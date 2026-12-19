@@ -1,292 +1,289 @@
 <app-menu></app-menu>
-<div class="fundo-cabecalho">
 
-  <div class=" gradiente-texto-cabecalho">
+<main class="ct-page">
+  <!-- Band 1: Command Obsidian-Navy Hero -->
+  <section class="ct-hero">
+    <div class="ct-abs ct-hero-ov" aria-hidden="true"></div>
+    <div class="ct-abs ct-hero-fx" aria-hidden="true"></div>
 
-    <div class=" conteudo-cabecalho uk-margin-medium-top ">
-      <div class="uk-container uk-margin-large-bottom">
-
-        <h4 class="" style="color:white; font-size: 1.1rem;">{{ 'contacto_titulo_pagina' | translate }}</h4>
-        <h1 style="color:rgba(39, 200, 227, 1); font-weight: 800; margin-top: 20px; font-size: 2.43rem;"> {{
-          'contacto_subtitulo_pagina' | translate }}</h1>
+    <div class="ct-hero-in">
+      <div class="uk-container">
+        <div class="ct-col ct-gap16 ct-mw720">
+          <span class="ct-pill ct-badge">{{ 'contacto_titulo_pagina' | translate }}</span>
+          <h1 class="ct-h1">{{ 'contacto_subtitulo_pagina' | translate }}</h1>
+          <p class="ct-lead">{{ 'somos_rapidos_responder' | translate }}</p>
+        </div>
       </div>
-
     </div>
+  </section>
 
-  </div>
+  <!-- Band 2: Contact Command Deck -->
+  <section class="ct-main">
+    <div class="uk-container">
+      <div class="ct-deck">
+        <!-- Left Column: Regional Offices Panel -->
+        <aside class="ct-aside ct-top ct-col ct-gap24">
+          <div class="ct-col ct-gap12">
+            <span class="ct-aside-label">{{ 'pais_regiao' | translate }}</span>
 
-</div>
-
-
-<div class="fundo-artigo ">
-  <div class="uk-container ">
-    <div class="uk-grid-large uk-margin-large-bottom uk-flex-middle" uk-grid>
-
-      <aside style="color:white; border-radius: 8px;" class="uk-width-1-3@m uk-margin-large-top ">
-
-        <div class="uk-grid-small  uk-grid-match" uk-grid>
-
-          <div class="uk-width-expand uk-flex uk-flex-column uk-flex-bottom">
-            <div style="margin-bottom: 8px;">
-              <p style="color:white; margin-bottom: 0;"><span>{{ 'pais_regiao' | translate }}</span></p>
-
-            </div>
-            <div uk-form-custom="target: > * > span:first-child" style="margin-top: 8px;">
-              <div class="uk-form-controls">
-                <select class="uk-select uk-border-rounded uk-width-1-1" style="background-color: rgba(240, 240, 248, 1); text-align: left;
-                               padding: 5px 25px !important; text-transform: capitalize;
-                               /* These border/radius styles for the native select are typically not seen */
-                               /* border: 1px solid #28C1FD !important; */
-                               /* border-radius: 10px; */" (change)="onCountryChange($event)">
-                  @for (country of countries; track country.value) {
-                  <option [value]="country.name" [selected]="country.name === selectedCountry">
-                    {{ country.name }}
-                  </option>
-                  }
-                </select>
-              </div>
-
-              <button class="uk-button uk-button-secondary uk-width-1-1 uk-flex uk-flex-middle uk-flex-between"
-                type="button" tabindex="-1" style="
-        background-color: rgba(240, 240, 248, 0.113); /* Match background */
-        border: 1px solid #28C1FD !important; /* This will make the border visible on the button */
-        border-radius: 10px; /* This will round the corners of the visible button */
-        padding: 5px 25px !important; /* Ensure consistent padding on the visible button */
-        color: #28C1FD; /* Default text color for the button, adjust if needed */
-        text-transform: capitalize; /* Apply text capitalization if needed for consistency */
-    ">
-                <span style="padding-left: 15px;">{{ selectedCountry }}</span>
-                <span uk-icon="icon: chevron-down"></span>
-              </button>
+            <div class="ct-tabs" role="tablist" [attr.aria-label]="'pais_regiao' | translate">
+              @for (country of countries; track country) {
+                <button type="button" role="tab" class="ct-tab" [class.on]="selectedCountry() === country"
+                  [attr.aria-selected]="selectedCountry() === country" (click)="selectCountry(country)">
+                  {{ country }}
+                </button>
+              }
             </div>
           </div>
-        </div>
 
+          <div class="ct-offices ct-col ct-gap14">
+            @for (office of currentAddresses(); track office.title) {
+              <article class="ct-office ct-col ct-gap8">
+                <div class="ct-row ct-gap10">
+                  <span class="ct-pin" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <h2 class="ct-office-t">{{ office.title }}</h2>
+                </div>
 
-        <ul class="uk-list">
-          @for (address of getCountryAddresses(selectedCountry); track address.title) {
-          <li>
-            <div class="uk-grid-small uk-flex-bottom" uk-grid uk-height-match="target: > div">
-              <div>
-                <div class="rectangulo-vertical"></div>
-              </div>
-              <div style="margin-top:30px" class="uk-width-expand ">
-                <p style="color: white; font-weight: 600;font-size: 21px;" class="uk-margin-remove-bottom">{{
-                  address.title }}</p>
-                <p style="margin-top: 50px !important" class="uk-margin-small-top" style="color: rgb(216, 216, 216);"
-                  [innerHTML]="address.address"></p>
-                @if (address.phone) {
-                <p style="color: rgb(216, 216, 216);">{{ address.phone }}</p>
+                <div class="ct-office-addr ct-col">
+                  @for (line of office.lines; track line) {
+                    <span>{{ line }}</span>
+                  }
+                </div>
+
+                @if (office.phone) {
+                  <a class="ct-phone-link" [href]="formatTelHref(office.phone)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>{{ office.phone }}</span>
+                  </a>
+                }
+              </article>
+            }
+          </div>
+
+          <div class="ct-social-wrap ct-col ct-gap12">
+            <span class="ct-social-label">{{ 'conectar-texto' | translate }}</span>
+            <div class="ct-socials">
+              <a class="ct-soc" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/AngolaCables/"
+                aria-label="Facebook">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z" />
+                </svg>
+              </a>
+              <a class="ct-soc" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/angolacables/"
+                aria-label="Instagram">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a class="ct-soc" target="_blank" rel="noopener noreferrer"
+                href="https://www.linkedin.com/company/angola-cables/" aria-label="LinkedIn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6.9 8.5H3.6V20h3.3V8.5zM5.3 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.4c0-3.1-1.7-5.1-4.4-5.1-1.6 0-2.7.9-3.1 1.7V8.5H9.6V20h3.3v-6.1c0-1.6.8-2.6 2.1-2.6 1.3 0 2 .9 2 2.6V20h3.4v-6.6z" />
+                </svg>
+              </a>
+              <a class="ct-soc" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@AngolaCablesTV"
+                aria-label="YouTube">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.5 3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1c.3-1.5.4-3 .4-4.5s-.1-3-.4-4.5zM9.8 15.2V8.8l5.8 3.2-5.8 3.2z" />
+                </svg>
+              </a>
+              <a class="ct-soc" target="_blank" rel="noopener noreferrer" href="https://x.com/angola_cables"
+                aria-label="X">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.9l-5.4-7-6.1 7H1.2l7.9-9.1L.7 2h7l4.9 6.4L18.2 2zm-1.2 18h1.9L6.8 3.9H4.8L17 20z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Column: Editorial Contact Form Sheet -->
+        <div class="ct-form-card ct-top">
+          <form [formGroup]="contactForm" (ngSubmit)="submitForm($event)" class="ct-col ct-gap20" novalidate>
+            <div class="ct-form-hd">
+              <h2 class="ct-form-h2">{{ 'somos_rapidos_responder' | translate }}</h2>
+            </div>
+
+            <div class="ct-g2">
+              <!-- First Name -->
+              <div class="ct-field ct-col">
+                <label class="ct-label" for="ct-firstName">{{ 'primeiro_nome_label' | translate }}</label>
+                <input id="ct-firstName" class="ct-input" [class.ct-err]="hasError('firstName')"
+                  formControlName="firstName" type="text" autocomplete="given-name" />
+                @if (hasError('firstName')) {
+                  <span class="ct-err-msg">{{ 'primeiro_nome_required' | translate }}</span>
                 }
               </div>
-            </div>
-          </li>
-          }
 
-          <li>
-            <div class="uk-margin-medium-top">
-              <a target="_blank" href="https://www.facebook.com/AngolaCables/" class="uk-margin-medium-right"
-                uk-icon="facebook"></a>
-              <a target="_blank" href="https://www.instagram.com/angolacables/" class="uk-margin-medium-right"
-                uk-icon="instagram"></a>
-              <a target="_blank" href="https://www.linkedin.com/company/angola-cables/" class="uk-margin-medium-right"
-                uk-icon="linkedin"></a>
-              <a target="_blank" href="https://www.youtube.com/@AngolaCablesTV" class="uk-margin-medium-right"
-                uk-icon="youtube"></a>
-              <a target="_blank" class="uk-margin-medium-right" href="https://x.com/angola_cables"
-                uk-icon="twitter"></a>
-            </div>
-          </li>
-        </ul>
-      </aside>
+              <!-- Last Name -->
+              <div class="ct-field ct-col">
+                <label class="ct-label" for="ct-lastName">{{ 'ultimo_nome_label' | translate }}</label>
+                <input id="ct-lastName" class="ct-input" [class.ct-err]="hasError('lastName')"
+                  formControlName="lastName" type="text" autocomplete="family-name" />
+                @if (hasError('lastName')) {
+                  <span class="ct-err-msg">{{ 'ultimo_nome_required' | translate }}</span>
+                }
+              </div>
 
-      <div class="uk-width-expand uk-margin ">
+              <!-- Phone -->
+              <div class="ct-field ct-col">
+                <label class="ct-label" for="ct-phone">{{ 'numero_telefone_label' | translate }}</label>
+                <input id="ct-phone" class="ct-input" [class.ct-err]="hasError('phone')" formControlName="phone"
+                  type="tel" placeholder="+244900000000" autocomplete="tel"
+                  (keypress)="blockInvalidPhoneChars($event)" (input)="sanitizePhoneInput()" />
+                @if (hasError('phone')) {
+                  <span class="ct-err-msg">
+                    @if (contactForm.get('phone')?.errors?.['required']) {
+                      {{ 'numero_telefone_required' | translate }}
+                    } @else {
+                      {{ 'phone_invalid' | translate }}
+                    }
+                  </span>
+                }
+              </div>
 
-        <form [formGroup]="contactForm" (ngSubmit)="submitForm($event)" class="uk-grid-small uk-padding fundo-form"
-          uk-grid>
-          <div class="uk-width-1-1">
-            <h3 style="color:rgba(24, 24, 50, 1); font-weight: bold;">{{ 'somos_rapidos_responder' | translate }}</h3>
-          </div>
+              <!-- Email -->
+              <div class="ct-field ct-col">
+                <label class="ct-label" for="ct-email">{{ 'email_label' | translate }}</label>
+                <input id="ct-email" class="ct-input" [class.ct-err]="hasError('email')" formControlName="email"
+                  type="email" autocomplete="email" />
+                @if (hasError('email')) {
+                  <span class="ct-err-msg">{{ 'email_invalid' | translate }}</span>
+                }
+              </div>
 
-          <div class="uk-width-1-2@s">
-            <p style="color: #1B1B1B; font-weight: 600;">{{ 'primeiro_nome_label' | translate }}</p>
-            <input class="uk-input input-contacto"
-              [class.uk-form-danger]="contactForm.get('firstName')?.invalid && contactForm.get('firstName')?.touched"
-              formControlName="firstName" type="text" aria-label="First Name">
-            <small class="uk-text-danger"
-              *ngIf="contactForm.get('firstName')?.invalid && contactForm.get('firstName')?.touched">
-              {{ 'primeiro_nome_required' | translate }}
-            </small>
-          </div>
-
-          <div class="uk-width-1-2@s">
-            <p style="color: #1B1B1B; font-weight: 600;">{{ 'ultimo_nome_label' | translate }}</p>
-            <input class="uk-input input-contacto"
-              [class.uk-form-danger]="contactForm.get('lastName')?.invalid && contactForm.get('lastName')?.touched"
-              formControlName="lastName" type="text" aria-label="Last Name">
-            <small class="uk-text-danger"
-              *ngIf="contactForm.get('lastName')?.invalid && contactForm.get('lastName')?.touched">
-              {{ 'ultimo_nome_required' | translate }}
-            </small>
-          </div>
-          <div class="uk-width-1-2@s">
-            <p style="color: #1B1B1B; font-weight: 600;">{{ 'numero_telefone_label' | translate }}</p>
-            <input class="uk-input input-contacto"
-              [class.uk-form-danger]="contactForm.get('phone')?.invalid && contactForm.get('phone')?.touched"
-              formControlName="phone" type="text" aria-label="Phone Number" (keypress)="blockInvalidPhoneChars($event)"
-              (input)="sanitizePhoneInput()" placeholder="+1234567890">
-            <small class="uk-text-danger"
-              *ngIf="contactForm.get('phone')?.invalid && contactForm.get('phone')?.touched">
-              {{ 'numero_telefone_required' | translate }}
-            </small>
-            <small class="uk-text-danger" *ngIf="contactForm.get('phone')?.errors?.['pattern']">
-              {{ 'phone_invalid' | translate }}
-            </small>
-          </div>
-
-          <div class="uk-width-1-2@s">
-            <p style="color: #1B1B1B; font-weight: 600;">{{ 'regiao_label' | translate }}</p>
-            <div>
-              <div class="uk-form-controls">
-                <select class="uk-select input-contacto"
-                  [class.uk-form-danger]="contactForm.get('region')?.invalid && contactForm.get('region')?.touched"
-                  formControlName="region" style="background-color: rgba(240, 240, 248, 1); height: 45px;">
+              <!-- Region -->
+              <div class="ct-field ct-col">
+                <label class="ct-label" for="ct-region">{{ 'regiao_label' | translate }}</label>
+                <select id="ct-region" class="ct-input ct-select" [class.ct-err]="hasError('region')"
+                  formControlName="region">
                   <option value="" disabled>{{ 'selecionar_regiao_option' | translate }}</option>
-                  <option value="África Austral">{{ 'africa_austral_oriental_option' | translate }}</option>
-                  <option value="África Subsaariana">{{ 'africa_subsariana_option' | translate }}</option>
-                  <option value="África Ocidental">{{ 'africa_ocidental_option' | translate }}</option>
-                  <option value="América do Norte">{{ 'america_norte_option' | translate }}</option>
-                  <option value="América Latina">{{ 'america_latina_option' | translate }}</option>
-                  <option value="Portugal">{{ 'europa_option' | translate }}</option>
+                  @for (reg of regions; track reg.value) {
+                    <option [value]="reg.value">{{ reg.labelKey | translate }}</option>
+                  }
                 </select>
-                <small class="uk-text-danger"
-                  *ngIf="contactForm.get('region')?.invalid && contactForm.get('region')?.touched">
-                  {{ 'regiao_required' | translate }}
-                </small>
+                @if (hasError('region')) {
+                  <span class="ct-err-msg">{{ 'regiao_required' | translate }}</span>
+                }
               </div>
-            </div>
-          </div>
 
-          <div class="uk-width-1-2@s">
-            <p style="color: #1B1B1B; font-weight: 600;">{{ 'departamento_label' | translate }}</p>
-            <div>
-              <div class="uk-form-controls">
-                <select class="uk-select input-contacto"
-                  [class.uk-form-danger]="contactForm.get('department')?.invalid && contactForm.get('department')?.touched"
-                  formControlName="department" style="background-color: rgba(240, 240, 248, 1); height: 45px;">
+              <!-- Department -->
+              <div class="ct-field ct-col">
+                <label class="ct-label" for="ct-department">{{ 'departamento_label' | translate }}</label>
+                <select id="ct-department" class="ct-input ct-select" [class.ct-err]="hasError('department')"
+                  formControlName="department">
                   <option value="" disabled>{{ 'selecione_departamento_option' | translate }}</option>
-                  <option value="vendas">{{ 'vendas_option' | translate }}</option>
-                  <option value="procurement">{{ 'procurement_option' | translate }}</option>
-                  <option value="recursos_humanos">{{ 'recursos_humanos_option' | translate }}</option>
-                  <option value="suporte">{{ 'suporte_option' | translate }}</option>
-
-                  <option value="outro">{{ 'outro_departamento_option' | translate }}</option>
+                  @for (dep of departments; track dep.value) {
+                    <option [value]="dep.value">{{ dep.labelKey | translate }}</option>
+                  }
                 </select>
-                <small class="uk-text-danger"
-                  *ngIf="contactForm.get('department')?.invalid && contactForm.get('department')?.touched">
-                  {{ 'departamento_required' | translate }}
-                </small>
+                @if (hasError('department')) {
+                  <span class="ct-err-msg">{{ 'departamento_required' | translate }}</span>
+                }
+              </div>
+
+              <!-- Company Name -->
+              <div class="ct-field ct-col">
+                <label class="ct-label" for="ct-companyName">{{ 'nome_empresa_label' | translate }}</label>
+                <input id="ct-companyName" class="ct-input" formControlName="companyName" type="text"
+                  autocomplete="organization" />
+              </div>
+
+              <!-- Company Position -->
+              <div class="ct-field ct-col">
+                <label class="ct-label" for="ct-companyPosition">{{ 'cargo_empresa_label' | translate }}</label>
+                <input id="ct-companyPosition" class="ct-input" formControlName="companyPosition" type="text"
+                  autocomplete="organization-title" />
               </div>
             </div>
-          </div>
 
-          <div class="uk-width-1-2@s">
-            <p style="color: #1B1B1B; font-weight: 600;">{{ 'nome_empresa_label' | translate }}</p>
-            <input class="uk-input input-contacto" formControlName="companyName" type="text" aria-label="Company Name">
-          </div>
+            <!-- Message -->
+            <div class="ct-field ct-col">
+              <label class="ct-label" for="ct-message">{{ 'mensagem_label' | translate }}</label>
+              <textarea id="ct-message" class="ct-input ct-textarea" [class.ct-err]="hasError('message')"
+                formControlName="message" rows="5"></textarea>
+              @if (hasError('message')) {
+                <span class="ct-err-msg">{{ 'mensagem_required' | translate }}</span>
+              }
+            </div>
 
-          <div class="uk-width-1-2@s">
-            <p style="color: #1B1B1B; font-weight: 600;">{{ 'cargo_empresa_label' | translate }}</p>
-            <input class="uk-input input-contacto" formControlName="companyPosition" type="text"
-              aria-label="Company Position">
-          </div>
-
-          <div class="uk-width-1-1">
-            <p style="color: #1B1B1B; font-weight: 600;">{{ 'email_label' | translate }}</p>
-            <input class="uk-input input-contacto"
-              [class.uk-form-danger]="contactForm.get('email')?.invalid && contactForm.get('email')?.touched"
-              formControlName="email" type="email" aria-label="Email">
-            <small class="uk-text-danger"
-              *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
-              {{ 'email_invalid' | translate }}
-            </small>
-          </div>
-
-          <div class="uk-width-1-1">
-            <p style="color: #1B1B1B; font-weight: 600;">{{ 'mensagem_label' | translate }}</p>
-            <textarea class="uk-textarea input-mensagem"
-              [class.uk-form-danger]="contactForm.get('message')?.invalid && contactForm.get('message')?.touched"
-              formControlName="message" rows="5" aria-label="Message"></textarea>
-            <small class="uk-text-danger"
-              *ngIf="contactForm.get('message')?.invalid && contactForm.get('message')?.touched">
-              {{ 'mensagem_required' | translate }}
-            </small>
-          </div>
-
-          <div class="uk-width-1-1@s uk-text-right">
-            <button type="submit" [disabled]="contactForm.invalid" style="padding: 2px; width: 150px;"
-              class="uk-button bt-enviar uk-button-large uk-border-pill">
-              <b>{{ 'enviar_botao' | translate }}</b>
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-
-
-    <!-- Loading Modal -->
-    <div id="loading-modal" uk-modal>
-      <div style="border-radius: 20px;" class="uk-modal-dialog uk-modal-body uk-text-center">
-        <div uk-spinner="ratio: 2"></div>
-        <p class="uk-margin-top">{{ 'enviando' | translate }}</p>
-      </div>
-    </div>
-
-    <!-- Success Modal -->
-    <div id="success-modal" uk-modal>
-      <div style="border-radius: 20px;" class="uk-modal-dialog uk-modal-body">
-        <button class="uk-modal-close-default" type="button" uk-close></button>
-        <h2 class="uk-modal-title">{{ 'success_title' | translate }}</h2>
-        <div class="uk-text-right">
-          <button class="uk-button uk-button-default uk-border-rounded uk-modal-close" type="button">{{ 'ok' | translate
-            }}</button>
+            <div class="ct-actions">
+              <button type="submit" class="ct-submit" [disabled]="isSubmitting()">
+                @if (isSubmitting()) {
+                  <span class="ct-spin" aria-hidden="true"></span>
+                }
+                <span>{{ 'enviar_botao' | translate }}</span>
+                @if (!isSubmitting()) {
+                  <svg class="ct-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                }
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
+  </section>
+</main>
 
-    <!-- Error Modal -->
-    <div id="error-modal" uk-modal>
-      <div style="border-radius: 20px;" class="uk-modal-dialog uk-modal-body">
-        <button class="uk-modal-close-default" type="button" uk-close></button>
-        <h2 class="uk-modal-title">{{ 'error_title' | translate }}</h2>
-        <p>{{ 'error_message' | translate }}</p>
-        <div class="uk-text-right">
-          <button class="uk-button uk-button-default uk-border-rounded uk-modal-close" type="button">{{ 'ok' | translate
-            }}</button>
+<!-- Native Top-Layer Feedback Dialog -->
+<dialog #feedbackDialog class="ct-dlg" (close)="onDialogClosed()" (click)="onBackdropClick($event)">
+  @if (feedbackState(); as state) {
+    <div class="ct-dlg-card ct-top ct-col ct-gap16">
+      <div class="ct-dlg-hd">
+        <span class="ct-dlg-ic" [class.ct-dlg-ok]="state === 'success'" [class.ct-dlg-warn]="state !== 'success'"
+          aria-hidden="true">
+          @if (state === 'success') {
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m20 6-11 11-5-5" />
+            </svg>
+          } @else {
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>
+          }
+        </span>
+
+        <div class="ct-col ct-gap6">
+          <h3 class="ct-dlg-t">
+            @switch (state) {
+              @case ('success') { {{ 'success_title' | translate }} }
+              @case ('validation') { {{ 'form_invalid_title' | translate }} }
+              @default { {{ 'error_title' | translate }} }
+            }
+          </h3>
+          <p class="ct-dlg-p">
+            @switch (state) {
+              @case ('success') { {{ 'somos_rapidos_responder' | translate }} }
+              @case ('validation') { {{ 'form_invalid_message' | translate }} }
+              @default { {{ 'error_message' | translate }} }
+            }
+          </p>
         </div>
       </div>
-    </div>
 
-    <!-- Validation Error Modal -->
-    <div id="validation-modal" uk-modal>
-      <div style="border-radius: 20px;" class="uk-modal-dialog uk-modal-body">
-        <button class="uk-modal-close-default" type="button" uk-close></button>
-        <h2 class="uk-modal-title">{{ 'form_invalid_title' | translate }}</h2>
-        <p>{{ 'form_invalid_message' | translate }}</p>
-        <div class="uk-text-right">
-          <button class="uk-button uk-button-default uk-border-rounded uk-modal-close" type="button">{{ 'ok' | translate
-            }}</button>
-        </div>
+      <div class="ct-actions">
+        <button type="button" class="ct-submit" (click)="closeFeedback()">{{ 'ok' | translate }}</button>
       </div>
     </div>
-
-
-  </div>
-</div>
-
-
-
-
+  }
+</dialog>
 
 <app-rodape></app-rodape>

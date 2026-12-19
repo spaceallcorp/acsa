@@ -15,6 +15,10 @@ DirectorySlash Off
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
+  # Enforce canonical apex host (www.angolacables.com -> angolacables.com)
+  RewriteCond %{HTTP_HOST} ^www\.angolacables\.com$ [NC]
+  RewriteRule ^ https://angolacables.com%{REQUEST_URI} [R=301,L]
+
   # Legacy WordPress URLs no longer exist: mark them as permanently gone
   # so Google drops them instead of indexing the SPA shell under /co.ao paths.
   RewriteRule ^wp-(admin|content|includes|json)(/|$) - [G,L]
@@ -24,8 +28,10 @@ DirectorySlash Off
   RewriteCond %{QUERY_STRING} (^|&)p=[0-9]+(&|$) [NC]
   RewriteRule ^ - [G,L]
 
-  # Redirect duplicate homepage alias /inicio -> /
+  # Redirect duplicate homepage alias /inicio -> / and English category aliases
   RewriteRule ^inicio/?$ / [R=301,L]
+  RewriteRule ^connectivity/?$ /conectividade [R=301,L]
+  RewriteRule ^security/?$ /seguranca [R=301,L]
 
   # Normalize trailing slash on non-root routes to match canonical URLs (no trailing slash)
   RewriteCond %{REQUEST_FILENAME} !-f

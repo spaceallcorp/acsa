@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
@@ -7,6 +7,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
   imports: [TranslatePipe, RouterLink],
   templateUrl: './ad2.component.html',
   styleUrl: './ad2.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Ad2Component {
   constructor(private translate: TranslateService) {}

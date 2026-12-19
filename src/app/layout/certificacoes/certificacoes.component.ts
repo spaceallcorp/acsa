@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
@@ -20,6 +20,7 @@ export interface IsoCertification {
   imports: [TranslatePipe, RouterLink],
   templateUrl: './certificacoes.component.html',
   styleUrl: './certificacoes.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CertificacoesComponent {
   private readonly caidaUrl = 'https://asrank.caida.org/orgs/70bfa7d681';

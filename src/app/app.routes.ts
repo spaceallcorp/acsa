@@ -1,37 +1,12 @@
 import { Routes } from '@angular/router';
-import { InicioComponent } from './paginas/inicio/inicio.component';
-import { SignupComponent } from './paginas/signup/signup.component';
-import { IndicadorComponent } from './paginas/indicador/indicador.component';
-import { AgenteComponent } from './paginas/agente/agente.component';
-import { DatacenterComponent } from './paginas/datacenter/datacenter.component';
-import { Angonap2Component } from './paginas/angonap2/angonap2.component';
-import { AcercaComponent } from './paginas/acerca/acerca.component';
-import { EventosAcComponent } from './paginas/eventos-ac/eventos-ac.component';
-import { BlogComponent } from './paginas/blog/blog.component';
-import { ArtigoComponent } from './templates/artigo/artigo.component';
-import { ConectividadeComponent } from './paginas/conectividade/conectividade.component';
-import { CloudservicesComponent } from './paginas/cloudservices/cloudservices.component';
-import { DatacentersevicesComponent } from './paginas/datacentersevices/datacentersevices.component';
-import { SegurancaComponent } from './paginas/seguranca/seguranca.component';
-import { NoticiasComponent } from './paginas/noticias/noticias.component';
-import { ContactoComponent } from './paginas/contacto/contacto.component';
-import { RecrutamentoComponent } from './paginas/recrutamento/recrutamento.component';
-import { VirtualizacaoComponent } from './paginas/virtualizacao/virtualizacao.component';
-import { ErpComponent } from './paginas/erp/erp.component';
-import { TrustCenterComponent } from './paginas/trust-center/trust-center.component';
-import { IptransitComponent } from './dummy/artigos/iptransit/iptransit.component';
-import { CibersecComponent } from './dummy/artigos/cibersec/cibersec.component';
-import { Cloud2MontagemComponent } from './dummy/artigos/cloud2-montagem/cloud2-montagem.component';
-import { DashboardComponent } from './paginas/dashboard/dashboard.component';
-import { ProductDetailComponent } from './layout/product-detail/product-detail.component';
 import { productResolver } from './resolvers/produtc-resolver';
-import { LoginComponent } from './paginas/login/login.component';
 import { AuthGuard } from './guards/auth.guards';
 
 export const routes: Routes = [
   {
     path: '',
-    component: InicioComponent,
+    loadComponent: () =>
+      import('./paginas/inicio/inicio.component').then((m) => m.InicioComponent),
     title: 'Angola Cables | Conectividade, Cloud e Data Centers',
     data: {
       seo: {
@@ -48,7 +23,8 @@ export const routes: Routes = [
   },
   {
     path: 'sobre',
-    component: AcercaComponent,
+    loadComponent: () =>
+      import('./paginas/acerca/acerca.component').then((m) => m.AcercaComponent),
     title: 'Sobre a Angola Cables | Backbone Global e Cabos Submarinos',
     data: {
       seo: {
@@ -60,13 +36,15 @@ export const routes: Routes = [
   },
   {
     path: 'conta',
-    component: SignupComponent,
+    loadComponent: () =>
+      import('./paginas/signup/signup.component').then((m) => m.SignupComponent),
     title: 'Criar Conta - Angola Cables',
     data: { seo: { noindex: true } },
   },
   {
     path: 'indicador',
-    component: IndicadorComponent,
+    loadComponent: () =>
+      import('./paginas/indicador/indicador.component').then((m) => m.IndicadorComponent),
     title: 'Indicadores - Angola Cables',
     data: {
       seo: {
@@ -78,7 +56,8 @@ export const routes: Routes = [
   },
   {
     path: 'agente',
-    component: AgenteComponent,
+    loadComponent: () =>
+      import('./paginas/agente/agente.component').then((m) => m.AgenteComponent),
     title: 'Seja um Agente - Angola Cables',
     data: {
       seo: {
@@ -90,7 +69,8 @@ export const routes: Routes = [
   },
   {
     path: 'datacenter',
-    component: DatacenterComponent,
+    loadComponent: () =>
+      import('./paginas/datacenter/datacenter.component').then((m) => m.DatacenterComponent),
     title: 'Data Centers Tier III em Luanda e Fortaleza | Angola Cables',
     data: {
       seo: {
@@ -102,7 +82,8 @@ export const routes: Routes = [
   },
   {
     path: 'angonap2',
-    component: Angonap2Component,
+    loadComponent: () =>
+      import('./paginas/angonap2/angonap2.component').then((m) => m.Angonap2Component),
     title: 'AngoNAP Fortaleza | Data Center e Hub de Interconexão',
     data: {
       seo: {
@@ -114,7 +95,8 @@ export const routes: Routes = [
   },
   {
     path: 'eventos',
-    component: EventosAcComponent,
+    loadComponent: () =>
+      import('./paginas/eventos-ac/eventos-ac.component').then((m) => m.EventosAcComponent),
     title: 'Eventos - Angola Cables',
     data: {
       seo: {
@@ -126,7 +108,8 @@ export const routes: Routes = [
   },
   {
     path: 'blog',
-    component: BlogComponent,
+    loadComponent: () =>
+      import('./paginas/blog/blog.component').then((m) => m.BlogComponent),
     title: 'Blog - Angola Cables',
     data: {
       seo: {
@@ -138,7 +121,8 @@ export const routes: Routes = [
   },
   {
     path: 'artigo',
-    component: ArtigoComponent,
+    loadComponent: () =>
+      import('./templates/artigo/artigo.component').then((m) => m.ArtigoComponent),
     title: 'Artigo - Angola Cables',
     data: {
       seo: {
@@ -150,57 +134,76 @@ export const routes: Routes = [
   },
   {
     path: 'conectividade',
-    component: ConectividadeComponent,
-    title: 'Conectividade - Angola Cables',
+    loadComponent: () =>
+      import('./paginas/conectividade/conectividade.component').then((m) => m.ConectividadeComponent),
+    title: 'Conectividade Global: IP Transit e DIA | Angola Cables',
     data: {
       seo: {
         description:
-          'Soluções de conectividade internacional: IP Transit, circuitos privados, remote peering e acesso direto à Internet com redundância e SLA.',
+          'Soluções de conectividade submarina e terrestre: IP Transit, IPLC, Remote Peering, DIA, GDI e ACloud Connect via cabos SACS, MONET e WACS com SLA 24/7.',
+        image: '/img/banner-iptransit-fix.webp',
         type: 'service',
       },
     },
   },
   {
+    path: 'connectivity',
+    redirectTo: 'conectividade',
+    pathMatch: 'full',
+  },
+  {
     path: 'cloud',
-    component: CloudservicesComponent,
-    title: 'Cloud Services - Angola Cables',
+    loadComponent: () =>
+      import('./paginas/cloudservices/cloudservices.component').then((m) => m.CloudservicesComponent),
+    title: 'Cloud Empresarial e Kubernetes Gerido | Angola Cables',
     data: {
       seo: {
         description:
-          'Serviços de cloud híbrida, computação, armazenamento e recuperação de desastres com presença em Angola, Brasil e Estados Unidos.',
-        image: '/img/banner-cloud-2.jpg',
+          'Serviços de cloud soberana e escalável: Clouds2Africa, Backup2Africa, Managed Kubernetes e Storage-as-a-Service em data centers Tier III com suporte 24/7.',
+        image: '/img/banner-cloud-2.webp',
         type: 'service',
       },
     },
   },
   {
     path: 'data-center',
-    component: DatacentersevicesComponent,
-    title: 'Serviços de Data Center - Angola Cables',
+    loadComponent: () =>
+      import('./paginas/datacentersevices/datacentersevices.component').then(
+        (m) => m.DatacentersevicesComponent,
+      ),
+    title: 'Serviços de Data Center e Colocation | Angola Cables',
     data: {
       seo: {
         description:
-          'Colocation, interconexão e serviços geridos nos data centers Tier III da Angola Cables em Luanda, Fortaleza e Miami.',
+          'Colocation de alta disponibilidade, Managed Services 24/7 e interconexão direta aos cabos SACS e MONET nos data centers Tier III AngoNAP em Luanda e Fortaleza.',
+        image: '/img/servicos/datacenter.webp',
         type: 'service',
       },
     },
   },
   {
     path: 'seguranca',
-    component: SegurancaComponent,
-    title: 'Cibersegurança - Angola Cables',
+    loadComponent: () =>
+      import('./paginas/seguranca/seguranca.component').then((m) => m.SegurancaComponent),
+    title: 'Cibersegurança Gerida, Anti-DDoS e WAF | Angola Cables',
     data: {
       seo: {
         description:
-          'Proteção de infraestruturas e aplicações com Anti-DDoS, proteção de DNS, WAF e serviços de segurança geridos.',
-        image: '/img/cyber.png',
+          'Proteja redes, servidores de origem, aplicações e DNS com Clean Pipe Anti-DDoS, Origin Protection, WAF gerido e DNS Anycast monitorizados 24/7.',
+        image: '/img/produtos/seguranca-hero.jpg',
         type: 'service',
       },
     },
   },
   {
+    path: 'security',
+    redirectTo: 'seguranca',
+    pathMatch: 'full',
+  },
+  {
     path: 'noticias',
-    component: NoticiasComponent,
+    loadComponent: () =>
+      import('./paginas/noticias/noticias.component').then((m) => m.NoticiasComponent),
     title: 'Notícias - Angola Cables',
     data: {
       seo: {
@@ -212,7 +215,8 @@ export const routes: Routes = [
   },
   {
     path: 'contacto',
-    component: ContactoComponent,
+    loadComponent: () =>
+      import('./paginas/contacto/contacto.component').then((m) => m.ContactoComponent),
     title: 'Contacte a Angola Cables | Vendas B2B e Suporte 24/7',
     data: {
       seo: {
@@ -224,7 +228,8 @@ export const routes: Routes = [
   },
   {
     path: 'recrutamento',
-    component: RecrutamentoComponent,
+    loadComponent: () =>
+      import('./paginas/recrutamento/recrutamento.component').then((m) => m.RecrutamentoComponent),
     title: 'Recrutamento - Angola Cables',
     data: {
       seo: {
@@ -236,7 +241,8 @@ export const routes: Routes = [
   },
   {
     path: 'virtualizacao',
-    component: VirtualizacaoComponent,
+    loadComponent: () =>
+      import('./paginas/virtualizacao/virtualizacao.component').then((m) => m.VirtualizacaoComponent),
     title: 'Virtualização - Angola Cables',
     data: {
       seo: {
@@ -248,7 +254,8 @@ export const routes: Routes = [
   },
   {
     path: 'erp',
-    component: ErpComponent,
+    loadComponent: () =>
+      import('./paginas/erp/erp.component').then((m) => m.ErpComponent),
     title: 'Cloud2ERP - Angola Cables',
     data: {
       seo: {
@@ -260,7 +267,8 @@ export const routes: Routes = [
   },
   {
     path: 'trust-center',
-    component: TrustCenterComponent,
+    loadComponent: () =>
+      import('./paginas/trust-center/trust-center.component').then((m) => m.TrustCenterComponent),
     title: 'Trust Center | Certificações ISO e Segurança | Angola Cables',
     data: {
       seo: {
@@ -272,65 +280,76 @@ export const routes: Routes = [
   },
   {
     path: 'artigos/ip-transit-chave',
-    component: IptransitComponent,
+    loadComponent: () =>
+      import('./dummy/artigos/iptransit/iptransit.component').then((m) => m.IptransitComponent),
     title: 'IP Transit: o que é e como escolher - Angola Cables',
     data: {
       seo: {
         description:
           'Guia sobre IP Transit: como funciona, que critérios considerar e por que a redundância de rotas é essencial.',
-        image: '/img/banner-iptransit.jpg',
+        image: '/img/banner-iptransit.webp',
         type: 'article',
       },
     },
   },
   {
     path: 'artigos/ciberseguranca',
-    component: CibersecComponent,
+    loadComponent: () =>
+      import('./dummy/artigos/cibersec/cibersec.component').then((m) => m.CibersecComponent),
     title: 'Cibersegurança para redes empresariais - Angola Cables',
     data: {
       seo: {
         description:
           'Boas práticas de cibersegurança para proteger redes e aplicações empresariais contra ataques e indisponibilidade.',
-        image: '/img/cybersecurity-2.jpg',
+        image: '/img/produtos/seguranca-hero.jpg',
         type: 'article',
       },
     },
   },
   {
     path: 'artigos/cloud2-como-montar',
-    component: Cloud2MontagemComponent,
+    loadComponent: () =>
+      import('./dummy/artigos/cloud2-montagem/cloud2-montagem.component').then(
+        (m) => m.Cloud2MontagemComponent,
+      ),
     title: 'Cloud2Africa: como montar sua cloud - Angola Cables',
     data: {
       seo: {
         description:
           'Passo a passo para implementar uma infraestrutura cloud com a plataforma Cloud2Africa da Angola Cables.',
-        image: '/img/banner-cloud-2.jpg',
+        image: '/img/banner-cloud-2.webp',
         type: 'article',
       },
     },
   },
   {
     path: 'mkt-proibido',
-    component: DashboardComponent,
+    loadComponent: () =>
+      import('./paginas/dashboard/dashboard.component').then((m) => m.DashboardComponent),
     title: 'Marketing - Angola Cables',
     data: { seo: { noindex: true } },
   },
   {
     path: 'dashboard',
-    component: DashboardComponent,
+    loadComponent: () =>
+      import('./paginas/dashboard/dashboard.component').then((m) => m.DashboardComponent),
     title: 'Dashboard - Angola Cables',
     canActivate: [AuthGuard.canActivate],
     data: { seo: { noindex: true } },
   },
   {
     path: 'login',
-    component: LoginComponent,
+    loadComponent: () =>
+      import('./paginas/login/login.component').then((m) => m.LoginComponent),
     title: 'Login - Angola Cables',
     data: { seo: { noindex: true } },
   },
   {
     path: 'product/:id',
-    component: ProductDetailComponent,
+    loadComponent: () =>
+      import('./layout/product-detail/product-detail.component').then(
+        (m) => m.ProductDetailComponent,
+      ),
     resolve: {
       productName: productResolver,
     },

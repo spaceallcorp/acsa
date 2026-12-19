@@ -1,60 +1,59 @@
-import { ApplicationConfig, provideAppInitializer, inject,  provideZoneChangeDetection } from "@angular/core";
-import { provideRouter, withInMemoryScrolling } from "@angular/router";
-import { provideAuth0 } from "@auth0/auth0-angular";
+import { ApplicationConfig, inject, provideAppInitializer, provideZoneChangeDetection } from '@angular/core';
+import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
+import { HttpClient, provideHttpClient, withFetch } from '@angular/common/http';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
-import { routes } from "./app.routes";
-import { HttpClient, provideHttpClient } from "@angular/common/http";
-import { TranslateLoader, provideTranslateService } from "@ngx-translate/core";
-import { TranslateHttpLoader } from "@ngx-translate/http-loader";
-
+import { provideAuth } from '@angular/fire/auth';
+import { getAuth } from 'firebase/auth';
+import { TranslateLoader, TranslateService, provideTranslateService } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { catchError, firstValueFrom, of } from 'rxjs';
+import { routes } from './app.routes';
 import { environment } from '../environments/environment';
 import {
-    buildFallbackFirebaseConfig,
-    hasValidFirebaseConfig,
-    resolveFirebaseConfig
+  buildFallbackFirebaseConfig,
+  hasValidFirebaseConfig,
+  resolveFirebaseConfig,
 } from './services/firebase-config.helper';
-import { provideAuth } from "@angular/fire/auth";
-import { getAuth } from "firebase/auth";
 
-
-const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (http: HttpClient) =>
-    new TranslateHttpLoader(http, "./i18n/", ".json");
+const httpLoaderFactory = (http: HttpClient): TranslateHttpLoader =>
+  new TranslateHttpLoader(http, './i18n/', '.json');
 
 export const appConfig: ApplicationConfig = {
-    providers: [
-        provideZoneChangeDetection({ eventCoalescing: true }),
-        provideRouter(
-            routes,
-            withInMemoryScrolling({
-                scrollPositionRestoration: 'top', // This makes the page scroll to top on navigation
-                anchorScrolling: 'enabled' // Optional: enables anchor scrolling
-            })
-        ),
-        provideHttpClient(),
-        provideTranslateService({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: httpLoaderFactory,
-                deps: [HttpClient]
-            }
-        }),
-        provideAuth0({
-            domain: environment.auth0.domain,
-            clientId: environment.auth0.clientId,
-            authorizationParams: {
-                redirect_uri: window.location.origin
-            },
-        }),
-        provideFirebaseApp(() => {
-            const config = resolveFirebaseConfig((environment as any).fbPayload ?? (environment as any).firebase);
-            if (!hasValidFirebaseConfig(config)) {
-                console.warn('Firebase configuration is missing (expected in local production builds without injected secrets).');
-                return initializeApp(buildFallbackFirebaseConfig());
-            }
-            return initializeApp(config);
-        }),
-        provideAuth(() => getAuth()),
-        provideFirestore(() => getFirestore())
-    ],
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true, runCoalescing: true }),
+    provideRouter(
+      routes,
+      withInMemoryScrolling({
+        scrollPositionRestoration: 'top',
+        anchorScrolling: 'enabled',
+      }),
+      withViewTransitions({ skipInitialTransition: true }),
+    ),
+    provideHttpClient(withFetch()),
+    provideTranslateService({
+      defaultLanguage: 'pt',
+      loader: {
+        provide: TranslateLoader,
+        useFactory: httpLoaderFactory,
+        deps: [HttpClient],
+      },
+    }),
+    provideAppInitializer(() => {
+      const translate = inject(TranslateService);
+      translate.addLangs(['pt', 'en', 'fr']);
+      translate.setDefaultLang('pt');
+      return firstValueFrom(translate.use('pt').pipe(catchError(() => of(null))));
+    }),
+    provideFirebaseApp(() => {
+      const config = resolveFirebaseConfig((environment as any).fbPayload ?? (environment as any).firebase);
+      if (!hasValidFirebaseConfig(config)) {
+        console.warn('Firebase configuration is missing (expected in local production builds without injected secrets).');
+        return initializeApp(buildFallbackFirebaseConfig());
+      }
+      return initializeApp(config);
+    }),
+    provideAuth(() => getAuth()),
+    provideFirestore(() => getFirestore()),
+  ],
 };

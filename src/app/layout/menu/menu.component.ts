@@ -1,43 +1,24 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AuthService } from '@auth0/auth0-angular';
-import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
-import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'app-menu',
-  imports: [RouterLink, CommonModule, TranslateModule,],
+  imports: [RouterLink, CommonModule, TranslateModule],
   templateUrl: './menu.component.html',
-  styleUrl: './menu.component.css'
+  styleUrl: './menu.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MenuComponent implements OnInit {
-  private preloadFlags() {
-    ['ao', 'usa', 'fr'].forEach(flag => {
-      new Image().src = `/img/bandeiras/${flag}.png`;
-    });
-  }
+  private readonly translate = inject(TranslateService);
+  private readonly cdr = inject(ChangeDetectorRef);
 
-  constructor(
-    public auth: AuthService,
-    private router: Router,
-    private translate: TranslateService,
-    private cdr: ChangeDetectorRef
-
-  ) { }
+  selectedFlag = 'img/bandeiras/ao.png';
+  selectedLanguage = 'PT';
 
   ngOnInit(): void {
-    this.preloadFlags();
-    this.auth.isAuthenticated$.subscribe(isAuthenticated => {
-      if (isAuthenticated) {
-        this.router.navigate(['/painel']);
-        console.log('Usuário Autenticado');
-      } else {
-        console.log('Usuário Não Autenticado');
-      }
-    });
+    this.updateLanguageDisplay(this.translate.currentLang || 'pt');
   }
 
   useLanguage(language: string): void {
@@ -50,30 +31,17 @@ export class MenuComponent implements OnInit {
     this.useLanguage(selectedValue);
   }
 
-
-  selectedFlag: string = 'img/bandeiras/ao.png'; // Default flag for PT
-  selectedLanguage: string = 'PT'; // Default language text
   private updateLanguageDisplay(language: string): void {
-    if (language === 'pt') {
-      this.selectedFlag = 'img/bandeiras/ao.png';
-      this.selectedLanguage = 'PT';
-    } else if (language === 'en') {
+    if (language === 'en') {
       this.selectedFlag = 'img/bandeiras/usa.png';
       this.selectedLanguage = 'EN';
     } else if (language === 'fr') {
       this.selectedFlag = 'img/bandeiras/fr.png';
       this.selectedLanguage = 'FR';
+    } else {
+      this.selectedFlag = 'img/bandeiras/ao.png';
+      this.selectedLanguage = 'PT';
     }
-
-
-
-    this.cdr.detectChanges();
-  }
-  login(): void {
-    this.auth.loginWithRedirect();
-  }
-
-  logout(): void {
-    this.auth.logout();
+    this.cdr.markForCheck();
   }
 }

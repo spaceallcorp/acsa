@@ -1,59 +1,159 @@
-.fundo-cabecalho{
-    background-image: url('/img/recrutamento-banner.jpeg');
-
-    position: relative;
-    min-height: 400px; /* Adjust based on design */
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    background-color: #000;
-    position: relative;
-    min-height: 400px; /* Adjust based on design */
-    margin-top: 67px;
+:host {
+  --nd: #02071a;
+  --n: #050d26;
+  --c: #28C1FD;
+  --cd: #0ea5e9;
+  --ci: #0284c7;
+  --in: #6366f1;
+  --sf: #f4f7fb;
+  --c14: rgba(40, 193, 253, .14);
+  --c36: rgba(40, 193, 253, .36);
+  --w8: rgba(255, 255, 255, .08);
+  --w14: rgba(255, 255, 255, .16);
+  --t8: rgba(226, 232, 240, .86);
+  --shd: 0 24px 52px -18px rgba(0, 2, 16, .68);
+  --e: .24s cubic-bezier(.4, 0, .2, 1);
+  display: block;
+  background: var(--sf);
+  color: #0f172a;
+  overflow-x: clip;
 }
 
-.logo-cabecalho-pagina{
-    height: 40px;
-    width: auto;
+.rc-col { display: flex; flex-direction: column; }
+.rc-row { display: flex; align-items: center; }
+.rc-wrap { flex-wrap: wrap; }
+.rc-gap10 { gap: 10px; }
+.rc-gap12 { gap: 12px; }
+.rc-gap20 { gap: 20px; }
+.rc-mw660 { max-width: 660px; }
+.rc-mw760 { max-width: 760px; }
+.rc-abs { position: absolute; inset: 0; pointer-events: none; }
+.rc-g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
+.rc-top { position: relative; }
+.rc-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 24px auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--c), var(--in), transparent);
+  pointer-events: none;
+  z-index: 3;
 }
 
-.conteudo-cabecalho{
-    
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    background: linear-gradient(to top, rgba(0, 0, 78, 0.918), rgba(0, 0, 78, 0.918), rgba(0, 0, 255, 0)); /* Blue to transparent */
+.rc-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font: 700 .74rem/1.2 inherit;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  background: var(--c14);
+  border: 1px solid var(--c36);
+}
+.rc-badge { color: var(--c); backdrop-filter: blur(10px); }
+.rc-kicker { color: var(--ci); }
+
+.rc-btn {
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 700 .88rem/1.2 inherit;
+  text-decoration: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: var(--e);
+}
+.rc-btn-c { border: 0; background: linear-gradient(135deg, var(--c), var(--cd)); color: #02122b !important; box-shadow: 0 8px 22px var(--c36); }
+.rc-btn-g { background: var(--w8); border: 1px solid var(--w14); color: #fff !important; backdrop-filter: blur(10px); }
+.rc-btn:hover { transform: translateY(-2px); }
+.rc-btn-g:hover { background: var(--c14); border-color: var(--c); }
+.rc-arr { transition: transform var(--e); }
+.rc-btn:hover .rc-arr { transform: translateX(3px); }
+
+/* Hero */
+.rc-hero {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 0 0 32px 32px;
+  background: var(--nd) url('/img/recrutamento-banner.webp') center/cover no-repeat;
+}
+.rc-hero-ov {
+  background:
+    radial-gradient(60% 72% at 15% 20%, rgba(40, 193, 253, .24), transparent 65%),
+    linear-gradient(180deg, rgba(2, 7, 26, .68), rgba(4, 15, 48, .88) 58%, rgba(2, 9, 32, .96));
+}
+.rc-hero-fx {
+  z-index: 1;
+  background:
+    linear-gradient(rgba(40, 193, 253, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 193, 253, .05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .65), transparent 90%);
+}
+.rc-hero-in { position: relative; z-index: 2; width: 100%; padding: 136px 0 108px; }
+.rc-h1 { color: #fff; font: 800 clamp(1.9rem, 3.8vw, 2.95rem)/1.14 inherit; letter-spacing: -.025em; }
+.rc-lead { color: var(--t8); font: 400 clamp(.98rem, 1.25vw, 1.1rem)/1.65 inherit; }
+
+/* Floating KPI Strip */
+.rc-kpi-wrap { position: relative; z-index: 6; margin-top: -52px; }
+.rc-kpi-bar {
+  overflow: hidden;
+  border-radius: 22px;
+  background: #02081c;
+  border: 1px solid rgba(40, 193, 253, .22);
+  box-shadow: var(--shd);
+}
+.rc-kpi-cell { gap: 6px; padding: 22px 24px; border-right: 1px solid var(--w8); transition: background var(--e); }
+.rc-kpi-cell:last-child { border-right: 0; }
+.rc-kpi-cell:hover { background: #061334; }
+.rc-kpi-v { font: 800 clamp(1.35rem, 2.1vw, 1.85rem)/1.1 inherit; color: var(--c); }
+.rc-kpi-l { font: 500 .82rem/1.38 inherit; color: var(--t8); }
+
+/* Jobs Section */
+.rc-jobs-sec { padding-top: clamp(48px, 6vw, 76px); scroll-margin-top: 90px; }
+.rc-sec-hd { align-items: center; text-align: center; margin-bottom: clamp(18px, 2.5vw, 28px); }
+.rc-h2 { color: var(--n); font: 800 clamp(1.5rem, 2.6vw, 2.2rem)/1.18 inherit; letter-spacing: -.025em; }
+.rc-w { color: #fff; }
+
+/* CTA Banner */
+.rc-cta-sec { padding-block: clamp(20px, 3vw, 40px) clamp(56px, 7vw, 88px); }
+.rc-cta-card {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: 26px;
+  background:
+    radial-gradient(60% 60% at 8% 12%, rgba(40, 193, 253, .18), transparent 65%),
+    linear-gradient(135deg, #040d28, #02071a);
+  border: 1px solid var(--c36);
+  box-shadow: var(--shd);
 }
 
-.fundo-recrutamento{
-    background-color: rgba(247, 247, 247, 1);
+@media (max-width: 1024px) {
+  .rc-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rc-kpi-cell:nth-child(2) { border-right: 0; }
+  .rc-kpi-cell:nth-child(1), .rc-kpi-cell:nth-child(2) { border-bottom: 1px solid var(--w8); }
+  .rc-cta-card { flex-direction: column; align-items: flex-start; }
 }
 
-.botao-pesquisar{
-   background-color: rgba(40, 193, 253, 1);
-   color: rgba(5, 5, 51, 1);
-}
-
-.gradiente-nome-equipa{
-    background: linear-gradient(to top, rgba(0, 0, 78, 0.918), rgba(0, 0, 78, 0.918), rgba(0, 0, 255, 0)); /* Blue to transparent */
-    border-radius: 30px;
-    
-}
-
-
-.gradiente-nome-vaga{
-    background: linear-gradient(to top, rgba(0, 0, 78, 0.918), rgba(0, 0, 78, 0.918), rgba(0, 0, 255, 0)); /* Blue to transparent */
-    border-bottom-right-radius: 30px;
-    border-bottom-left-radius: 30px;
-    width: 100%;
-    
-}
-
-.fundo-form{
-    background-color: rgba(255, 255, 255, 1);
-    border-radius: 20px;
-    box-shadow: 0px -8px 0px rgba(39, 200, 227, 1);
+@media (max-width: 640px) {
+  .rc-hero { min-height: 410px; border-radius: 0 0 24px 24px; }
+  .rc-hero-in { padding: 112px 0 84px; }
+  .rc-kpi-wrap { margin-top: -36px; }
+  .rc-kpi-cell { padding: 16px; }
+  .rc-cta-card { padding: 24px 20px; border-radius: 20px; }
 }

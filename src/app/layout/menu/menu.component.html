@@ -71,11 +71,13 @@
                         <div class="ac-services-grid">
                             <!-- Pillar 1: Connectivity -->
                             <div class="ac-bento-card">
-                                <div class="ac-cat-head">
+                                <a routerLink="/conectividade" class="ac-cat-head ac-cat-link">
                                     <span class="ac-cat-badge" uk-icon="icon: link; ratio: 0.78"
                                         aria-hidden="true"></span>
-                                    <span>{{ 'menu-conectividade' | translate }}</span>
-                                </div>
+                                    <span class="ac-cat-label">{{ 'menu-conectividade' | translate }}</span>
+                                    <span class="ac-cat-arrow" uk-icon="icon: chevron-right; ratio: 0.75"
+                                        aria-hidden="true"></span>
+                                </a>
                                 <ul class="uk-nav uk-navbar-dropdown-nav ac-service-list">
                                     <li><a routerLink="/product/ip_transit" class="ac-drop-item">IP Transit</a></li>
                                     <li><a routerLink="/product/international_private_leased_circuit"
@@ -94,11 +96,13 @@
                             <!-- Pillar 2: Cloud, Web Hosting & ERP -->
                             <div class="ac-bento-col">
                                 <div class="ac-bento-card">
-                                    <div class="ac-cat-head">
+                                    <a routerLink="/cloud" class="ac-cat-head ac-cat-link">
                                         <span class="ac-cat-badge" uk-icon="icon: cloud-upload; ratio: 0.78"
                                             aria-hidden="true"></span>
-                                        <span>{{ 'menu-cloud' | translate }}</span>
-                                    </div>
+                                        <span class="ac-cat-label">{{ 'menu-cloud' | translate }}</span>
+                                        <span class="ac-cat-arrow" uk-icon="icon: chevron-right; ratio: 0.75"
+                                            aria-hidden="true"></span>
+                                    </a>
                                     <ul class="uk-nav uk-navbar-dropdown-nav ac-service-list">
                                         <li><a routerLink="/product/clouds2africa"
                                                 class="ac-drop-item">Clouds2Africa</a></li>
@@ -152,11 +156,13 @@
                             <!-- Pillar 3: Security & Data Center -->
                             <div class="ac-bento-col">
                                 <div class="ac-bento-card">
-                                    <div class="ac-cat-head">
+                                    <a routerLink="/seguranca" class="ac-cat-head ac-cat-link">
                                         <span class="ac-cat-badge" uk-icon="icon: lock; ratio: 0.78"
                                             aria-hidden="true"></span>
-                                        <span>{{ 'menu-seguranca' | translate }}</span>
-                                    </div>
+                                        <span class="ac-cat-label">{{ 'menu-seguranca' | translate }}</span>
+                                        <span class="ac-cat-arrow" uk-icon="icon: chevron-right; ratio: 0.75"
+                                            aria-hidden="true"></span>
+                                    </a>
                                     <ul class="uk-nav uk-navbar-dropdown-nav ac-service-list">
                                         <li><a routerLink="/product/cleanpipe_-_anti-ddos" class="ac-drop-item">Clean
                                                 Pipe - Anti-DDoS</a></li>
@@ -170,11 +176,13 @@
                                 </div>
 
                                 <div class="ac-bento-card">
-                                    <div class="ac-cat-head">
+                                    <a routerLink="/data-center" class="ac-cat-head ac-cat-link">
                                         <span class="ac-cat-badge" uk-icon="icon: server; ratio: 0.78"
                                             aria-hidden="true"></span>
-                                        <span>{{ 'menu-datacenter' | translate }}</span>
-                                    </div>
+                                        <span class="ac-cat-label">{{ 'menu-datacenter' | translate }}</span>
+                                        <span class="ac-cat-arrow" uk-icon="icon: chevron-right; ratio: 0.75"
+                                            aria-hidden="true"></span>
+                                    </a>
                                     <ul class="uk-nav uk-navbar-dropdown-nav ac-service-list">
                                         <li><a routerLink="/product/colocation" class="ac-drop-item">Co-Location</a>
                                         </li>
@@ -428,7 +436,12 @@
                         <span uk-nav-parent-icon></span>
                     </a>
                     <ul class="uk-nav-sub ac-drawer-sub">
-                        <li class="uk-nav-header ac-drawer-cat">{{ 'menu-conectividade' | translate }}</li>
+                        <li class="uk-nav-header ac-drawer-cat">
+                            <a routerLink="/conectividade" class="ac-drawer-cat-link" uk-toggle="target: #offcanvas-nav">
+                                <span>{{ 'menu-conectividade' | translate }}</span>
+                                <span uk-icon="icon: chevron-right; ratio: 0.72" aria-hidden="true"></span>
+                            </a>
+                        </li>
                         <li><a routerLink="/product/ip_transit" uk-toggle="target: #offcanvas-nav">IP Transit</a></li>
                         <li><a routerLink="/product/international_private_leased_circuit"
                                 uk-toggle="target: #offcanvas-nav">IPLC</a></li>
@@ -441,7 +454,12 @@
                         <li><a routerLink="/product/acloud_connect" uk-toggle="target: #offcanvas-nav">ACloud
                                 Connect</a></li>
 
-                        <li class="uk-nav-header ac-drawer-cat">{{ 'menu-cloud' | translate }}</li>
+                        <li class="uk-nav-header ac-drawer-cat">
+                            <a routerLink="/cloud" class="ac-drawer-cat-link" uk-toggle="target: #offcanvas-nav">
+                                <span>{{ 'menu-cloud' | translate }}</span>
+                                <span uk-icon="icon: chevron-right; ratio: 0.72" aria-hidden="true"></span>
+                            </a>
+                        </li>
                         <li><a routerLink="/product/clouds2africa" uk-toggle="target: #offcanvas-nav">Clouds2Africa</a>
                         </li>
                         <li><a routerLink="/product/backup2africa" uk-toggle="target: #offcanvas-nav">Backup2Africa</a>
@@ -467,7 +485,12 @@
                             </a>
                         </li>
 
-                        <li class="uk-nav-header ac-drawer-cat">{{ 'menu-seguranca' | translate }}</li>
+                        <li class="uk-nav-header ac-drawer-cat">
+                            <a routerLink="/seguranca" class="ac-drawer-cat-link" uk-toggle="target: #offcanvas-nav">
+                                <span>{{ 'menu-seguranca' | translate }}</span>
+                                <span uk-icon="icon: chevron-right; ratio: 0.72" aria-hidden="true"></span>
+                            </a>
+                        </li>
                         <li><a routerLink="/product/cleanpipe_-_anti-ddos" uk-toggle="target: #offcanvas-nav">Clean Pipe
                                 - Anti-DDoS</a></li>
                         <li><a routerLink="/product/origin_protection_-_anti-ddos"
@@ -477,7 +500,12 @@
                         <li><a routerLink="/product/dns_protection_service" uk-toggle="target: #offcanvas-nav">DNS
                                 Protection</a></li>
 
-                        <li class="uk-nav-header ac-drawer-cat">{{ 'menu-datacenter' | translate }}</li>
+                        <li class="uk-nav-header ac-drawer-cat">
+                            <a routerLink="/data-center" class="ac-drawer-cat-link" uk-toggle="target: #offcanvas-nav">
+                                <span>{{ 'menu-datacenter' | translate }}</span>
+                                <span uk-icon="icon: chevron-right; ratio: 0.72" aria-hidden="true"></span>
+                            </a>
+                        </li>
                         <li><a routerLink="/product/colocation" uk-toggle="target: #offcanvas-nav">Co-Location</a></li>
                         <li><a routerLink="/product/managed_services" uk-toggle="target: #offcanvas-nav">Managed
                                 Services</a></li>

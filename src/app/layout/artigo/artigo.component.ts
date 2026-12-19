@@ -1,74 +1,147 @@
-import { Component, inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { CommonModule, DatePipe, NgIf } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { Subscription, of } from 'rxjs';
+import { catchError, switchMap } from 'rxjs/operators';
 
 import { BlogService } from '../../services/blog.service';
 import { SeoService } from '../../services/seo.service';
 import { TruncatePipe } from '../../pipes/truncate.pipe';
-
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { Post } from '../../models/posts.models';
 import { MenuComponent } from '../menu/menu.component';
-import { RodapeComponent } from "../rodape/rodape.component";
-import { Subscription } from 'rxjs';
-
-import { TranslateService, TranslatePipe } from '@ngx-translate/core'; // Inserido
+import { RodapeComponent } from '../rodape/rodape.component';
 
 @Component({
   selector: 'app-artigo',
   standalone: true,
-  imports: [RouterLink, DatePipe, TruncatePipe, NgIf, CommonModule, MenuComponent, RodapeComponent, TranslatePipe], // Inserido
+  imports: [RouterLink, AsyncPipe, DatePipe, TruncatePipe, MenuComponent, RodapeComponent, TranslatePipe],
   templateUrl: './artigo.component.html',
   styleUrl: './artigo.component.css',
 })
 export class ArtigoComponent implements OnInit, OnDestroy {
+  private readonly route = inject(ActivatedRoute);
+  private readonly blogService = inject(BlogService);
+  private readonly seo = inject(SeoService);
+  private readonly sanitizer = inject(DomSanitizer);
+  private readonly translate = inject(TranslateService);
 
-  private route = inject(ActivatedRoute);
-  private blogService = inject(BlogService);
-  private seo = inject(SeoService);
-  private sanitizer = inject(DomSanitizer);
-  private translate = inject(TranslateService); // Inserido
-
-  post: any;
+  post: Post | null = null;
   safeContent: SafeHtml = '';
-  posts$ = this.blogService.getPosts();
+  readingMinutes = 1;
+  readonly loading = signal(true);
+  readonly notFound = signal(false);
+  readonly linkCopied = signal(false);
 
-  private routeSub: Subscription | undefined;
+  readonly posts$ = this.blogService.getPosts();
+
+  private routeSub?: Subscription;
+  private copyTimer?: ReturnType<typeof setTimeout>;
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
-      const postId = params['id'];
-      if (postId) {
-        this.loadPostById(postId);
-      }
-    });
+    this.translate.setDefaultLang('pt');
+    this.translate.use(this.translate.currentLang || 'pt');
 
-    this.translate.setDefaultLang('pt'); // Inserido
-    this.translate.use(this.translate.currentLang || 'pt'); // Inserido
+    this.routeSub = this.route.params
+      .pipe(
+        switchMap((params) => {
+          const postId = params['id'];
+          this.loading.set(true);
+          this.notFound.set(false);
+          this.post = null;
+          this.safeContent = '';
+
+          if (!postId) {
+            this.loading.set(false);
+            this.notFound.set(true);
+            return of(null);
+          }
+
+          return this.blogService.getPostById(postId).pipe(
+            catchError(() => {
+              this.notFound.set(true);
+              return of(null);
+            })
+          );
+        })
+      )
+      .subscribe((data) => {
+        this.loading.set(false);
+        if (!data) {
+          this.notFound.set(true);
+          return;
+        }
+
+        this.post = data;
+        this.notFound.set(false);
+
+        if (data.content) {
+          this.safeContent = this.sanitizer.bypassSecurityTrustHtml(this.normalizeProseHtml(data.content));
+          this.readingMinutes = this.estimateReadingMinutes(data.content);
+        } else {
+          this.readingMinutes = 1;
+        }
+
+        if (data.title) {
+          const postId = this.route.snapshot.params['id'];
+          this.seo.update({
+            title: `${data.title} - Angola Cables`,
+            description: (data as any).excerpt || (data as any).summary || data.content,
+            image: data.imageUrl || (data as any).image || (data as any).coverImage,
+            path: `/artigo/${postId}`,
+            type: 'article',
+          });
+        }
+      });
   }
 
-  loadPostById(postId: string): void {
-    this.blogService.getPostById(postId).subscribe((data) => {
-      this.post = data;
-      if (this.post?.content) {
-        this.safeContent = this.sanitizer.bypassSecurityTrustHtml(this.post.content);
+  copyArticleLink(): void {
+    if (typeof window === 'undefined' || !navigator?.clipboard) {
+      return;
+    }
+
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      this.linkCopied.set(true);
+      if (this.copyTimer) {
+        clearTimeout(this.copyTimer);
       }
-      if (this.post?.title) {
-        this.seo.update({
-          title: `${this.post.title} - Angola Cables`,
-          description: this.post.excerpt || this.post.summary || this.post.content,
-          image: this.post.imageUrl || this.post.image || this.post.coverImage,
-          path: `/artigo/${postId}`,
-          type: 'article',
-        });
-      }
-    });
+      this.copyTimer = setTimeout(() => this.linkCopied.set(false), 2400);
+    }).catch(() => {});
   }
 
-  useLanguage(language: string): void { // Inserido
-    this.translate.use(language); // Inserido
-  } // Inserido
+  useLanguage(language: string): void {
+    this.translate.use(language);
+  }
 
   ngOnDestroy(): void {
     this.routeSub?.unsubscribe();
+    if (this.copyTimer) {
+      clearTimeout(this.copyTimer);
+    }
+  }
+
+  private normalizeProseHtml(html: string): string {
+    if (typeof DOMParser === 'undefined') {
+      return html;
+    }
+
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.body.querySelectorAll<HTMLElement>('*').forEach((el) => {
+      el.style.removeProperty('color');
+      el.style.removeProperty('background');
+      el.style.removeProperty('background-color');
+      el.removeAttribute('color');
+    });
+    return doc.body.innerHTML;
+  }
+
+  private estimateReadingMinutes(html: string): number {
+    const plainText = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!plainText) {
+      return 1;
+    }
+    const words = plainText.split(' ').length;
+    return Math.max(1, Math.round(words / 200));
   }
 }

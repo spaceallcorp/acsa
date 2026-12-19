@@ -101,6 +101,27 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     return text.replace(/\\n/g, '\n');
   }
 
+  get categoryRoute(): string | null {
+    const raw = (this.product?.productCategory || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+    if (!raw) return null;
+    if (raw.includes('conect') || raw.includes('connect') || raw.includes('ip') || raw.includes('rede')) {
+      return '/conectividade';
+    }
+    if (raw.includes('cloud') || raw.includes('nuvem') || raw.includes('ict') || raw.includes('tic')) {
+      return '/cloud';
+    }
+    if (raw.includes('data') || raw.includes('coloc')) {
+      return '/data-center';
+    }
+    if (raw.includes('segur') || raw.includes('secur') || raw.includes('ddos')) {
+      return '/seguranca';
+    }
+    return null;
+  }
+
   private updateLanguageDisplay(language: string): void {
     if (language === 'pt') {
       this.selectedFlag = 'img/bandeiras/ao.png';

@@ -1,40 +1,182 @@
-<div class="uk-container" style="margin-top: 70px; margin-bottom: 70px;">
+<section class="al-section" aria-label="Artigos do Blog">
   @if (posts$ | async; as posts) {
-  <div class="uk-grid uk-child-width-1-3@m uk-grid-medium" uk-grid>
-    @for (post of posts; track post.id) {
-    <div>
-      <div class="uk-card  uk-card-small uk-border-rounded">
+    @if (posts.length > 0) {
+      <!-- Editorial Meta Bar -->
+      <header class="al-header">
+        <span class="al-kicker">
+          <span>Editorial &amp; Insights</span>
+        </span>
+        <span class="al-count">
+          {{ posts.length }} {{ posts.length === 1 ? 'artigo' : 'artigos' }}
+        </span>
+      </header>
 
-        <!-- Featured Image -->
-        <div *ngIf="post.imageUrl" class="uk-card-media-top">
-          <img [src]="post.imageUrl" class="" alt="Imagem de destaque" style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; border-top-left-radius: 20px; border-top-right-radius: 20px; height: auto; object-fit: cover; width: 100%;" />
+      <!-- Lead Featured Article Spotlight -->
+      @let featured = posts[0];
+      <a
+        class="al-featured"
+        [routerLink]="['/artigo', featured.id]"
+        [attr.aria-label]="'Ler artigo em destaque: ' + featured.title"
+      >
+        <div class="al-featured-media">
+          @if (featured.imageUrl) {
+            <img class="al-featured-img" [src]="featured.imageUrl" [alt]="featured.title" />
+          } @else {
+            <div class="al-fallback-cover" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z" />
+              </svg>
+            </div>
+          }
+          <div class="al-featured-scrim" aria-hidden="true"></div>
+          <span class="al-featured-badge">
+            <span>Artigo em Destaque</span>
+          </span>
         </div>
-       
-        <div class="uk-card-header">
-           <p class="uk-text-meta" style="font-size: 0.9rem; margin-bottom: 5px;">
-          {{ post.createdAt?.toDate() | date: 'dd/MM/yyyy' }}
+
+        <div class="al-featured-body">
+          <div class="al-featured-top">
+            <div class="al-meta-row">
+              @if (featured.createdAt) {
+                <time class="al-meta-chip">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                  <span>{{ (featured.createdAt?.toDate ? featured.createdAt.toDate() : featured.createdAt) | date: 'dd/MM/yyyy' }}</span>
+                </time>
+              }
+              <span class="al-meta-tag">Mais Recente</span>
+            </div>
+
+            <h2 class="al-featured-title">{{ featured.title }}</h2>
+
+            @if (featured.content) {
+              <p class="al-featured-excerpt" [innerHTML]="featured.content | truncate:165:true"></p>
+            }
+          </div>
+
+          <div class="al-featured-foot">
+            <div class="al-author">
+              <span class="al-author-avatar" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </span>
+              <span class="al-author-name">{{ featured.author || 'Angola Cables' }}</span>
+            </div>
+
+            <span class="al-cta-btn">
+              <span>Ler artigo</span>
+              <svg class="al-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Articles Archive Grid -->
+      @if (posts.length > 1) {
+        <div class="al-subhead">
+          <span class="al-subhead-label">Todos os Artigos</span>
+          <span class="al-subhead-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="al-grid">
+          @for (post of posts | slice:1; track post.id || $index) {
+            <a
+              class="al-card"
+              [routerLink]="['/artigo', post.id]"
+              [attr.aria-label]="'Ler artigo: ' + post.title"
+            >
+              <div class="al-card-media">
+                @if (post.imageUrl) {
+                  <img class="al-card-img" [src]="post.imageUrl" [alt]="post.title" loading="lazy" />
+                } @else {
+                  <div class="al-fallback-cover al-fallback-cover--sm" aria-hidden="true">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                      <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z" />
+                    </svg>
+                  </div>
+                }
+                <div class="al-card-scrim" aria-hidden="true"></div>
+                @if (post.createdAt) {
+                  <time class="al-date-pill">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                    <span>{{ (post.createdAt?.toDate ? post.createdAt.toDate() : post.createdAt) | date: 'dd/MM/yyyy' }}</span>
+                  </time>
+                }
+              </div>
+
+              <div class="al-card-body">
+                <div class="al-card-copy">
+                  <h3 class="al-card-title">{{ post.title }}</h3>
+                  @if (post.content) {
+                    <p class="al-card-excerpt" [innerHTML]="post.content | truncate:105:true"></p>
+                  }
+                </div>
+
+                <div class="al-card-foot">
+                  <span class="al-card-author">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span class="al-card-author-text">{{ post.author || 'Angola Cables' }}</span>
+                  </span>
+
+                  <span class="al-readmore">
+                    <span>Ler mais</span>
+                    <svg class="al-arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      }
+    } @else {
+      <!-- Empty State -->
+      <div class="al-empty">
+        <div class="al-empty-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+            <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z" />
+          </svg>
+        </div>
+        <h3 class="al-empty-title">Sem artigos publicados</h3>
+        <p class="al-empty-text">
+          De momento não existem artigos disponíveis. Volte em breve para acompanhar as nossas publicações técnicas.
         </p>
-          <a style="color: #1A1A1A;" [routerLink]="['/artigo', post.id]">
-            <p style="font-size: 1.3rem; font-weight: 500;" class="uk-card-title uk-text-left">{{ post.title }}</p>
-          </a>
-        </div>
-        <!-- 
-        <div class="uk-card-body">
-          <div *ngIf="post.content" [innerHTML]="post.content | truncate:150"></div>
-        </div>
-       
-
-        <div class="uk-card-footer uk-flex uk-flex-between uk-flex-middle">
-          <a [routerLink]="['/artigo', post.id]" class="uk-button uk-button-text">Ler mais</a>
-        </div> -->
-
+      </div>
+    }
+  } @else {
+    <!-- Loading Shimmer Skeleton -->
+    <div class="al-skeleton-wrap" aria-busy="true" aria-label="A carregar artigos">
+      <div class="al-skeleton-featured"></div>
+      <div class="al-skeleton-grid">
+        <div class="al-skeleton-card"></div>
+        <div class="al-skeleton-card"></div>
+        <div class="al-skeleton-card"></div>
       </div>
     </div>
-    }
-  </div>
-  } @else {
-  <div class="uk-flex uk-flex-center uk-margin-large-top">
-    <div uk-spinner></div>
-  </div>
   }
-</div>
+</section>

@@ -1,82 +1,95 @@
-<div class=" uk-margin-medium-bottom uk-margin-large-top">
-  <h3 style="font-weight: bold " class="uk-text-center texto-div">
-    <div class=" uk-margin-medium-bottom uk-margin-large-top">
-      <p style="font-weight: 900; font-size:35px; color: rgba(0, 0, 38, 1) " class="uk-text-center texto-div">
-        {{'aprenda.team' | translate }}
-      </p>
-    </div>
-
-  </h3>
-</div>
-
-
-
-<div class="uk-container">
-
-
-  <!-- Postagens, limitadas a 3 itens -->
-
-
-  <div class="uk-container uk-margin-top">
-    @if (posts$ | async; as posts) {
-    <div class="uk-grid uk-child-width-1-3@m uk-grid-medium" uk-grid>
-      @for (post of posts| slice:0:3; track post.id) {
-      <div>
-        <div class="uk-card  uk-card-small uk-border-rounded">
-
-          <!-- Featured Image -->
-          <div *ngIf="post.imageUrl" class="uk-card-media-top">
-            <img [src]="post.imageUrl" class="" alt="Imagem de destaque"
-              style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; border-top-left-radius: 20px; border-top-right-radius: 20px; height: auto; object-fit: cover; width: 100%;" />
-          </div>
-
-          <div class="uk-card-header">
-            <p class="uk-text-meta" style="font-size: 0.9rem; margin-bottom: 5px;">
-              {{ post.createdAt?.toDate() | date: 'dd/MM/yyyy' }}
-            </p>
-            <a style="color: #1A1A1A;" [routerLink]="['/artigo', post.id]">
-              <p style="font-size: 1.3rem; font-weight: 500;" class="uk-card-title uk-text-left">{{ post.title }}</p>
-            </a>
-          </div>
-          <!-- 
-        <div class="uk-card-body">
-          <div *ngIf="post.content" [innerHTML]="post.content | truncate:150"></div>
-        </div>
-       
-
-        <div class="uk-card-footer uk-flex uk-flex-between uk-flex-middle">
-          <a [routerLink]="['/artigo', post.id]" class="uk-button uk-button-text">Ler mais</a>
-        </div> -->
-
-        </div>
+<section class="bl-section" aria-label="Blog Editorial">
+  <div class="uk-container">
+    <!-- Section Header -->
+    <header class="bl-head">
+      <div class="bl-head-copy">
+        <span class="bl-kicker">
+          <span>Blog &middot; Insights</span>
+        </span>
+        <h2 class="bl-title">{{ 'aprenda.team' | translate }}</h2>
       </div>
+
+      <a class="bl-cta" routerLink="/blog">
+        <span>{{ 'ver.todos' | translate }}</span>
+        <svg class="bl-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </a>
+    </header>
+
+    <!-- Latest 3 Articles Grid -->
+    @if (posts$ | async; as posts) {
+      @if (posts.length > 0) {
+        <div class="bl-grid">
+          @for (post of posts | slice:0:3; track post.id || $index) {
+            <a [routerLink]="['/artigo', post.id]" class="bl-card" [attr.aria-label]="post.title">
+              <div class="bl-media">
+                @if (post.imageUrl) {
+                  <img class="bl-img" [src]="post.imageUrl" [alt]="post.title" loading="lazy" />
+                } @else {
+                  <div class="bl-fallback" aria-hidden="true">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                      <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z" />
+                    </svg>
+                  </div>
+                }
+                <div class="bl-scrim" aria-hidden="true"></div>
+                @if (post.createdAt) {
+                  <time class="bl-date-pill">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                    <span>{{ (post.createdAt?.toDate ? post.createdAt.toDate() : post.createdAt) | date: 'dd/MM/yyyy' }}</span>
+                  </time>
+                }
+              </div>
+
+              <div class="bl-body">
+                <div class="bl-copy">
+                  <h3 class="bl-card-title">{{ post.title }}</h3>
+                  @if (post.content) {
+                    <p class="bl-excerpt" [innerHTML]="post.content | truncate:110:true"></p>
+                  }
+                </div>
+
+                <div class="bl-foot">
+                  <span class="bl-author">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span class="bl-author-text">{{ post.author || 'Angola Cables' }}</span>
+                  </span>
+
+                  <span class="bl-readmore">
+                    <span>Ler mais</span>
+                    <svg class="bl-arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      } @else {
+        <div class="bl-empty">
+          <p class="bl-empty-text">Ainda não existem artigos publicados.</p>
+        </div>
       }
-    </div>
     } @else {
-    <div class="uk-flex uk-flex-center uk-margin-large-top">
-      <div uk-spinner></div>
-    </div>
+      <div class="bl-skeleton-grid" aria-busy="true" aria-label="A carregar artigos">
+        <div class="bl-skeleton"></div>
+        <div class="bl-skeleton"></div>
+        <div class="bl-skeleton"></div>
+      </div>
     }
   </div>
-
-
-
-
-</div>
-
-
-<div class="uk-container">
-
-
-
-  <div class="uk-grid-small uk-child-width-expand@s" uk-grid>
-    <div>
-      <div class="uk-card uk-text-center " style="padding-top: 30px;">
-        <a style="color: rgba(69, 69, 69, 1); border-color: rgba(69, 69, 69, 1); font-weight:600; border-width: 2px; border-style: solid; padding: 2.5px 40px;"
-          class="uk-button uk-button-default uk-border-pill" routerLink="/blog">
-          {{ 'ver.todos' | translate }} </a>
-      </div>
-    </div>
-  </div>
-
-</div>
+</section>

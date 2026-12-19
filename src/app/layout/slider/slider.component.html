@@ -1,627 +1,211 @@
-<div class="uk-position-relative sl-slideshow"
-    uk-slideshow="animation: fade; autoplay: false; autoplay-interval: 3000; pause-on-hover: false; video-autoplay: true; min-height: 300; max-height: 100%;">
+<section class="sl-slideshow" aria-label="Network Maps">
+  <!-- Reserved-height GPU crossfade stage (zero CLS, zero UIkit JS wait) -->
+  <div class="sl-stage">
+    @for (slide of slides; track slide.id; let idx = $index) {
+      <div class="sl-slide" [class.on]="activeIndex() === idx" [attr.aria-hidden]="activeIndex() !== idx">
+        <img [src]="slide.mapSrc" width="1800" height="1200" [alt]="slide.titleKey | translate" class="sl-map-img"
+          [attr.loading]="idx === 0 ? 'eager' : 'lazy'"
+          [attr.fetchpriority]="idx === 0 ? 'high' : 'auto'"
+          [attr.decoding]="idx === 0 ? 'sync' : 'async'" />
+      </div>
+    }
 
-    <div class="uk-slideshow-items">
-        <!-- Slide 0 - GLOBAL -->
-        <div>
-            <img src="img/mapas/angolacablesmapa-geral-032026.jpg" width="1800" height="1200"
-                [alt]="'GLOBAL_NETWORK_TITLE' | translate" uk-cover>
-            <div class="map-vignette" aria-hidden="true"></div>
-            <div class="uk-position-center sl-lens-wrap">
-                <a class="sl-magnifier" href="#modal-global-network" uk-toggle
-                    [attr.aria-label]="'GLOBAL_NETWORK_TITLE' | translate"
-                    [attr.title]="'GLOBAL_NETWORK_TITLE' | translate">
-                    <span class="sl-mag-ring" aria-hidden="true"></span>
-                    <span class="sl-mag-icon" uk-icon="icon: search; ratio: 1.25" aria-hidden="true"></span>
-                </a>
-            </div>
-        </div>
+    <div class="map-vignette" aria-hidden="true"></div>
 
-        <!-- Slide 1 - MONET -->
-        <div>
-            <img src="img/mapas/angolacablesmapa-MONET-032026.jpg" width="1800" height="1200"
-                [alt]="'MONET' | translate" uk-cover>
-            <div class="map-vignette" aria-hidden="true"></div>
-            <div class="uk-position-center sl-lens-wrap">
-                <a class="sl-magnifier" href="#modal-monet" uk-toggle [attr.aria-label]="'MONET' | translate"
-                    [attr.title]="'MONET' | translate">
-                    <span class="sl-mag-ring" aria-hidden="true"></span>
-                    <span class="sl-mag-icon" uk-icon="icon: search; ratio: 1.25" aria-hidden="true"></span>
-                </a>
-            </div>
-        </div>
-
-        <!-- Slide 2 - SACS -->
-        <div>
-            <img src="img/mapas/angolacablesmapa-SACS-032026.jpg" width="1800" height="1200"
-                [alt]="'SACS' | translate" uk-cover>
-            <div class="map-vignette" aria-hidden="true"></div>
-            <div class="uk-position-center sl-lens-wrap">
-                <a class="sl-magnifier" href="#modal-sacs" uk-toggle [attr.aria-label]="'SACS' | translate"
-                    [attr.title]="'SACS' | translate">
-                    <span class="sl-mag-ring" aria-hidden="true"></span>
-                    <span class="sl-mag-icon" uk-icon="icon: search; ratio: 1.25" aria-hidden="true"></span>
-                </a>
-            </div>
-        </div>
-
-        <!-- Slide 3 - WACS -->
-        <div>
-            <img src="img/mapas/angolacablesmapa-WACS-032026.jpg" width="1800" height="1200"
-                [alt]="'WACS' | translate" uk-cover>
-            <div class="map-vignette" aria-hidden="true"></div>
-            <div class="uk-position-center sl-lens-wrap">
-                <a class="sl-magnifier" href="#modal-wacs" uk-toggle [attr.aria-label]="'WACS' | translate"
-                    [attr.title]="'WACS' | translate">
-                    <span class="sl-mag-ring" aria-hidden="true"></span>
-                    <span class="sl-mag-icon" uk-icon="icon: search; ratio: 1.25" aria-hidden="true"></span>
-                </a>
-            </div>
-        </div>
+    <!-- Centered Obsidian-Glass Magnifier Button -->
+    <div class="sl-lens-wrap">
+      <button type="button" class="sl-magnifier" (click)="openCableModal(activeSlide().id)"
+        [attr.aria-label]="activeSlide().titleKey | translate"
+        [attr.title]="activeSlide().titleKey | translate">
+        <span class="sl-mag-ring" aria-hidden="true"></span>
+        <svg class="sl-mag-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+      </button>
     </div>
 
     <!-- Prev / Next Obsidian Glass Arrows -->
-    <a class="sl-arrow sl-prev" href="#" uk-slideshow-item="previous" aria-label="Previous network map">
-        <span uk-icon="icon: chevron-left; ratio: 1.2" aria-hidden="true"></span>
-    </a>
-    <a class="sl-arrow sl-next" href="#" uk-slideshow-item="next" aria-label="Next network map">
-        <span uk-icon="icon: chevron-right; ratio: 1.2" aria-hidden="true"></span>
-    </a>
+    <button type="button" class="sl-arrow sl-prev" (click)="prevSlide()" aria-label="Previous network map">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </button>
 
-    <!-- Floating Obsidian-Glass Cable Selector Dock -->
-    <div class="uk-margin-large-bottom uk-position-bottom-center uk-position-small sl-dock-wrap">
-        <div class="sl-dock-shell">
-            <div class="sl-dock-header">
-                <span class="sl-dot" aria-hidden="true"></span>
-                <span class="sl-dock-kicker">{{ 'select.cable' | translate }}</span>
-            </div>
-            <ul class="uk-slideshow-nav uk-thumbnav sl-dock">
-                <li uk-slideshow-item="0">
-                    <a href="#" class="sl-thumb" [attr.aria-label]="'GLOBAL_NETWORK_TITLE' | translate">
-                        <img src="img/buttons/global.png" class="bt-img" [alt]="'GLOBAL_NETWORK_TITLE' | translate">
-                        <span class="sl-thumb-label">{{ 'GLOBAL_NETWORK_TITLE' | translate }}</span>
-                    </a>
-                </li>
-                <li uk-slideshow-item="1">
-                    <a href="#" class="sl-thumb" [attr.aria-label]="'MONET' | translate">
-                        <img src="img/buttons/monet.png" class="bt-img" [alt]="'MONET' | translate">
-                        <span class="sl-thumb-label">{{ 'MONET' | translate }}</span>
-                    </a>
-                </li>
-                <li uk-slideshow-item="2">
-                    <a href="#" class="sl-thumb" [attr.aria-label]="'SACS' | translate">
-                        <img src="img/buttons/sacs.png" class="bt-img" [alt]="'SACS' | translate">
-                        <span class="sl-thumb-label">{{ 'SACS' | translate }}</span>
-                    </a>
-                </li>
-                <li uk-slideshow-item="3">
-                    <a href="#" class="sl-thumb" [attr.aria-label]="'WACS' | translate">
-                        <img src="img/buttons/wacs.png" class="bt-img" [alt]="'WACS' | translate">
-                        <span class="sl-thumb-label">{{ 'WACS' | translate }}</span>
-                    </a>
-                </li>
-            </ul>
-        </div>
+    <button type="button" class="sl-arrow sl-next" (click)="nextSlide()" aria-label="Next network map">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Floating Obsidian-Glass Cable Selector Dock -->
+  <div class="sl-dock-wrap">
+    <div class="sl-dock-shell">
+      <div class="sl-dock-header">
+        <span class="sl-dock-kicker">{{ 'select.cable' | translate }}</span>
+      </div>
+
+      <div class="sl-dock" role="tablist" [attr.aria-label]="'select.cable' | translate">
+        @for (slide of slides; track slide.id; let idx = $index) {
+          <button type="button" role="tab" class="sl-thumb" [class.on]="activeIndex() === idx"
+            [attr.aria-selected]="activeIndex() === idx" (click)="selectSlide(idx)"
+            [attr.aria-label]="slide.titleKey | translate">
+            <img [src]="slide.thumbSrc" class="bt-img" [alt]="slide.titleKey | translate" loading="lazy"
+              decoding="async" />
+            <span class="sl-thumb-label">{{ slide.titleKey | translate }}</span>
+          </button>
+        }
+      </div>
     </div>
+  </div>
+</section>
 
-    <!-- Modal - GLOBAL NETWORK -->
-    <div id="modal-global-network" class="uk-flex-top sl-uk-modal" uk-modal>
-        <div class="uk-modal-dialog uk-margin-auto-vertical sl-modal sl-modal-wide">
-            <header class="sl-modal-head">
-                <div class="sl-modal-heading">
-                    <div class="sl-modal-badge">
-                        <span class="sl-dot" aria-hidden="true"></span>
-                        <span>{{ 'GLOBAL_NETWORK_TITLE' | translate }}</span>
+<!-- Single Native Top-Layer Cable Specification Dialog -->
+<dialog #cableDialog class="sl-dlg" (close)="onDialogClosed()" (click)="onBackdropClick($event)">
+  @if (activeModalSlide(); as modalSlide) {
+    <div class="sl-modal" [class.sl-modal-wide]="modalSlide.id === 'global'">
+      <header class="sl-modal-head">
+        <div class="sl-modal-heading">
+          <span class="sl-modal-badge">{{ modalSlide.titleKey | translate }}</span>
+          <h3 class="sl-modal-title">{{ modalSlide.titleKey | translate }}</h3>
+          <p class="sl-modal-sub">
+            @if (modalSlide.id === 'global') {
+              {{ 'GLOBAL_DATA_CENTERS' | translate }} &amp; {{ 'BACKHAUL_CAPACITIES' | translate }}
+            } @else {
+              {{ 'FIBER_CONFIGURATION' | translate }} &amp; {{ 'TECHNOLOGIES' | translate }}
+            }
+          </p>
+        </div>
+
+        <button class="sl-close" type="button" (click)="closeCableModal()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="sl-modal-body">
+        @if (modalSlide.id === 'global') {
+          <!-- Region Switcher & Total Backbone KPI -->
+          <div class="sl-region-bar">
+            <div class="sl-tabs" role="tablist">
+              @for (region of regions; track region.id) {
+                <button type="button" role="tab" class="sl-tab-btn" [class.on]="activeRegion() === region.id"
+                  [attr.aria-selected]="activeRegion() === region.id" (click)="selectRegion(region.id)">
+                  {{ region.titleKey | translate }}
+                </button>
+              }
+            </div>
+
+            <div class="sl-backbone-kpi">
+              <span class="sl-kpi-label">{{ 'TOTAL_BACKBONE' | translate }}</span>
+              <strong class="sl-kpi-val">3.6 Tbps</strong>
+            </div>
+          </div>
+
+          <!-- Active Region Bento Grid -->
+          @if (activeRegionData(); as region) {
+            <div class="sl-bento-grid">
+              <div class="sl-bento-col">
+                @for (dcGroup of region.dataCenters; track dcGroup.headingPrefix || $index) {
+                  <article class="sl-card">
+                    <div class="sl-card-head">
+                      <span class="sl-icon" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2" y="3" width="20" height="7" rx="2" />
+                          <rect x="2" y="14" width="20" height="7" rx="2" />
+                          <path d="M6 6.5h.01M6 17.5h.01" />
+                        </svg>
+                      </span>
+                      <h4 class="sl-card-title">{{ dcGroup.headingPrefix || '' }}{{ 'DATA_CENTERS' | translate }}</h4>
                     </div>
-                    <h3 class="sl-modal-title">{{ 'GLOBAL_NETWORK_TITLE' | translate }}</h3>
-                    <p class="sl-modal-sub">{{ 'GLOBAL_DATA_CENTERS' | translate }} &amp; {{ 'BACKHAUL_CAPACITIES' |
-                        translate }}</p>
-                </div>
-                <button class="uk-modal-close-default sl-close" type="button" uk-close aria-label="Close"></button>
-            </header>
-
-            <div class="sl-modal-body">
-                <!-- Region Switcher & Total Backbone KPI -->
-                <div class="sl-region-bar">
-                    <ul class="sl-tabs" uk-tab="connect: #sl-region-switcher; animation: uk-animation-fade">
-                        <li class="uk-active"><a href="#">{{ 'AMERICA_TITLE' | translate }}</a></li>
-                        <li><a href="#">{{ 'EUROPE_TITLE' | translate }}</a></li>
-                        <li><a href="#">{{ 'AFRICA_TITLE' | translate }}</a></li>
+                    <ul class="sl-loc-list">
+                      @for (loc of dcGroup.items; track loc.city) {
+                        <li class="sl-loc-item">
+                          <strong>{{ loc.city }}</strong>
+                          <span>{{ loc.facilities }}</span>
+                        </li>
+                      }
                     </ul>
+                  </article>
+                }
+              </div>
 
-                    <div class="sl-backbone-kpi">
-                        <span class="sl-kpi-label">{{ 'TOTAL_BACKBONE' | translate }}</span>
-                        <strong class="sl-kpi-val">3.6 Tbps</strong>
+              <div class="sl-bento-col">
+                @for (bhGroup of region.backhauls; track bhGroup.headingPrefix || $index) {
+                  <article class="sl-card">
+                    <div class="sl-card-head">
+                      <span class="sl-icon" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                      </span>
+                      <h4 class="sl-card-title">{{ bhGroup.headingPrefix || '' }}{{ 'BACKHAUL_CAPACITIES' | translate }}</h4>
                     </div>
-                </div>
-
-                <ul id="sl-region-switcher" class="uk-switcher sl-switcher">
-                    <!-- AMERICA Tab -->
-                    <li>
-                        <div class="sl-bento-grid">
-                            <!-- Data Centers Column -->
-                            <div class="sl-bento-col">
-                                <article class="sl-card">
-                                    <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: server; ratio: 0.9"
-                                            aria-hidden="true"></span>
-                                        <h4 class="sl-card-title">USA — {{ 'DATA_CENTERS' | translate }}</h4>
-                                    </div>
-                                    <ul class="sl-loc-list">
-                                        <li class="sl-loc-item">
-                                            <strong>Miami</strong>
-                                            <span>Equinix MIA1 &amp; Equinix MIA3</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>New York</strong>
-                                            <span>Digital Realty NYC1</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>Los Angeles</strong>
-                                            <span>CoreSite LA1</span>
-                                        </li>
-                                    </ul>
-                                </article>
-
-                                <article class="sl-card">
-                                    <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: server; ratio: 0.9"
-                                            aria-hidden="true"></span>
-                                        <h4 class="sl-card-title">Brazil — {{ 'DATA_CENTERS' | translate }}</h4>
-                                    </div>
-                                    <ul class="sl-loc-list">
-                                        <li class="sl-loc-item">
-                                            <strong>Fortaleza</strong>
-                                            <span>AngoNAP, Ascenty, V.TAL</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>São Paulo</strong>
-                                            <span>Ascenty SP2, Equinix SP2, SP3, SP4</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>Brasília</strong>
-                                            <span>Elea, BSB2</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>Belo Horizonte</strong>
-                                            <span>Sempre Telecom, CENTURY, SONDA</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>Rio de Janeiro</strong>
-                                            <span>Equinix RJ2</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>Goiânia</strong>
-                                            <span>Telgo, Telecom</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>Cuiabá</strong>
-                                            <span>Avato</span>
-                                        </li>
-                                    </ul>
-                                </article>
-                            </div>
-
-                            <!-- Backhaul Capacities Column -->
-                            <div class="sl-bento-col">
-                                <article class="sl-card">
-                                    <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9"
-                                            aria-hidden="true"></span>
-                                        <h4 class="sl-card-title">USA — {{ 'BACKHAUL_CAPACITIES' | translate }}</h4>
-                                    </div>
-                                    <ul class="sl-cap-list">
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>New York - Miami MI1</span><strong>300
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 75%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>New York - Miami MI3</span><strong>200
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 50%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Miami MI1 - Miami MI3</span><strong>200
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 50%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>New York - Los Angeles</span><strong>100
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 25%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Los Angeles - Miami MI3</span><strong>100
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 25%"></span></div>
-                                        </li>
-                                    </ul>
-                                </article>
-
-                                <article class="sl-card">
-                                    <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9"
-                                            aria-hidden="true"></span>
-                                        <h4 class="sl-card-title">Brazil — {{ 'BACKHAUL_CAPACITIES' | translate }}</h4>
-                                    </div>
-                                    <ul class="sl-cap-list">
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Cuiabá - Goiânia</span><strong>400
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 100%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Brasília - São Paulo</span><strong>200
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 50%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>São Paulo - Rio de Janeiro</span><strong>200
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 50%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Cuiabá - Brasília</span><strong>100
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 25%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Cuiabá - São Paulo</span><strong>100
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 25%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Goiânia - São Paulo</span><strong>100
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 25%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Goiânia - Brasília</span><strong>100
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 25%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>São Paulo - Belo Horizonte</span><strong>100
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 25%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Belo Horizonte - Rio de
-                                                    Janeiro</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 25%"></span></div>
-                                        </li>
-                                    </ul>
-                                </article>
-                            </div>
-                        </div>
-                    </li>
-
-                    <!-- EUROPE Tab -->
-                    <li>
-                        <div class="sl-bento-grid">
-                            <div class="sl-bento-col">
-                                <article class="sl-card">
-                                    <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: server; ratio: 0.9"
-                                            aria-hidden="true"></span>
-                                        <h4 class="sl-card-title">{{ 'DATA_CENTERS' | translate }}</h4>
-                                    </div>
-                                    <ul class="sl-loc-list">
-                                        <li class="sl-loc-item">
-                                            <strong>Lisbon</strong>
-                                            <span>Equinix LS1</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>London</strong>
-                                            <span>Equinix LD8, Digital Realty LON1</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>Marseille</strong>
-                                            <span>Digital Realty MRS1</span>
-                                        </li>
-                                    </ul>
-                                </article>
-                            </div>
-
-                            <div class="sl-bento-col">
-                                <article class="sl-card">
-                                    <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9"
-                                            aria-hidden="true"></span>
-                                        <h4 class="sl-card-title">{{ 'BACKHAUL_CAPACITIES' | translate }}</h4>
-                                    </div>
-                                    <ul class="sl-cap-list">
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>London - Lisbon</span><strong>200
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 100%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>London - Marseille</span><strong>100
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 50%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Lisbon - Marseille</span><strong>100
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 50%"></span></div>
-                                        </li>
-                                    </ul>
-                                </article>
-                            </div>
-                        </div>
-                    </li>
-
-                    <!-- AFRICA Tab -->
-                    <li>
-                        <div class="sl-bento-grid">
-                            <div class="sl-bento-col">
-                                <article class="sl-card">
-                                    <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: server; ratio: 0.9"
-                                            aria-hidden="true"></span>
-                                        <h4 class="sl-card-title">{{ 'DATA_CENTERS' | translate }}</h4>
-                                    </div>
-                                    <ul class="sl-loc-list">
-                                        <li class="sl-loc-item">
-                                            <strong>Luanda</strong>
-                                            <span>Angonap I</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>Cape Town</strong>
-                                            <span>Teraco CT1</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>Durban</strong>
-                                            <span>Teraco DB1</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>Accra</strong>
-                                            <span>PAIX DC</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>Johannesburg</strong>
-                                            <span>Teraco JB1, Digital Park Africa, NTT Parklands</span>
-                                        </li>
-                                        <li class="sl-loc-item">
-                                            <strong>Lagos, Nigeria</strong>
-                                            <span>RACKCENTER, 21ST CENTURY, MEDALLION, WACS CLS</span>
-                                        </li>
-                                    </ul>
-                                </article>
-                            </div>
-
-                            <div class="sl-bento-col">
-                                <article class="sl-card">
-                                    <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9"
-                                            aria-hidden="true"></span>
-                                        <h4 class="sl-card-title">Lagos — {{ 'BACKHAUL_CAPACITIES' | translate }}</h4>
-                                    </div>
-                                    <ul class="sl-cap-list">
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Rack Center - Medallion</span><strong>400
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 100%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Rack Center - 21st Century</span><strong>400
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 100%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>21st Century - Equinix LG2</span><strong>400
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 100%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Medallion - WACS CLS</span><strong>400
-                                                    Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 100%"></span></div>
-                                        </li>
-                                    </ul>
-                                </article>
-
-                                <article class="sl-card">
-                                    <div class="sl-card-head">
-                                        <span class="sl-icon" uk-icon="icon: bolt; ratio: 0.9"
-                                            aria-hidden="true"></span>
-                                        <h4 class="sl-card-title">South Africa — {{ 'BACKHAUL_CAPACITIES' | translate }}
-                                        </h4>
-                                    </div>
-                                    <ul class="sl-cap-list">
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Cape Town - Johannesburg (NTT
-                                                    Parklands)</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 25%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Cape Town - Johannesburg (Teraco
-                                                    JB1)</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 25%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Johannesburg (Teraco JB1) -
-                                                    Durban</span><strong>100 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 25%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Johannesburg (NTT Parklands) - Digital Park
-                                                    Africa</span><strong>10 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 12%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Johannesburg (NTT Parklands) - Teraco
-                                                    JB1</span><strong>10 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 12%"></span></div>
-                                        </li>
-                                        <li class="sl-cap-item">
-                                            <div class="sl-cap-row"><span>Digital Park Africa - Teraco
-                                                    JB1</span><strong>10 Gbps</strong></div>
-                                            <div class="sl-bar" aria-hidden="true"><span class="sl-bar-fill"
-                                                    style="width: 12%"></span></div>
-                                        </li>
-                                    </ul>
-                                </article>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
+                    <ul class="sl-cap-list">
+                      @for (cap of bhGroup.items; track cap.route) {
+                        <li class="sl-cap-item">
+                          <div class="sl-cap-row">
+                            <span>{{ cap.route }}</span>
+                            <strong>{{ cap.capacity }}</strong>
+                          </div>
+                          <div class="sl-bar" aria-hidden="true">
+                            <span class="sl-bar-fill" [style.width.%]="cap.pct"></span>
+                          </div>
+                        </li>
+                      }
+                    </ul>
+                  </article>
+                }
+              </div>
             </div>
-        </div>
+          }
+        } @else {
+          <!-- Cable Specification Cards (MONET / SACS / WACS) -->
+          <div class="sl-bento-grid">
+            <article class="sl-card">
+              <div class="sl-card-head">
+                <span class="sl-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                  </svg>
+                </span>
+                <h4 class="sl-card-title">{{ 'FIBER_CONFIGURATION' | translate }}</h4>
+              </div>
+              @if (modalSlide.fiberKey) {
+                <p class="sl-kpi-big">{{ modalSlide.fiberKey | translate }}</p>
+              }
+            </article>
+
+            <article class="sl-card">
+              <div class="sl-card-head">
+                <span class="sl-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                  </svg>
+                </span>
+                <h4 class="sl-card-title">{{ 'TECHNOLOGIES' | translate }}</h4>
+              </div>
+              <div class="sl-techs">
+                @for (tech of techKeys; track tech) {
+                  <span class="sl-tech-pill">{{ tech | translate }}</span>
+                }
+              </div>
+            </article>
+          </div>
+        }
+      </div>
     </div>
-
-    <!-- Modal - MONET -->
-    <div id="modal-monet" class="uk-flex-top sl-uk-modal" uk-modal>
-        <div class="uk-modal-dialog uk-margin-auto-vertical sl-modal">
-            <header class="sl-modal-head">
-                <div class="sl-modal-heading">
-                    <div class="sl-modal-badge">
-                        <span class="sl-dot" aria-hidden="true"></span>
-                        <span>{{ 'MONET' | translate }}</span>
-                    </div>
-                    <h3 class="sl-modal-title">{{ 'MONET' | translate }}</h3>
-                    <p class="sl-modal-sub">{{ 'FIBER_CONFIGURATION' | translate }} &amp; {{ 'TECHNOLOGIES' | translate
-                        }}</p>
-                </div>
-                <button class="uk-modal-close-default sl-close" type="button" uk-close aria-label="Close"></button>
-            </header>
-
-            <div class="sl-modal-body">
-                <div class="sl-bento-grid">
-                    <article class="sl-card">
-                        <div class="sl-card-head">
-                            <span class="sl-icon" uk-icon="icon: link; ratio: 0.9" aria-hidden="true"></span>
-                            <h4 class="sl-card-title">{{ 'FIBER_CONFIGURATION' | translate }}</h4>
-                        </div>
-                        <p class="sl-kpi-big">{{ 'MONET_FIBER' | translate }}</p>
-                    </article>
-
-                    <article class="sl-card">
-                        <div class="sl-card-head">
-                            <span class="sl-icon" uk-icon="icon: cog; ratio: 0.9" aria-hidden="true"></span>
-                            <h4 class="sl-card-title">{{ 'TECHNOLOGIES' | translate }}</h4>
-                        </div>
-                        <div class="sl-techs">
-                            <span class="sl-tech-pill">{{ 'SDH' | translate }}</span>
-                            <span class="sl-tech-pill">{{ 'EOSDH' | translate }}</span>
-                            <span class="sl-tech-pill">{{ 'ETHERNET' | translate }}</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal - SACS -->
-    <div id="modal-sacs" class="uk-flex-top sl-uk-modal" uk-modal>
-        <div class="uk-modal-dialog uk-margin-auto-vertical sl-modal">
-            <header class="sl-modal-head">
-                <div class="sl-modal-heading">
-                    <div class="sl-modal-badge">
-                        <span class="sl-dot" aria-hidden="true"></span>
-                        <span>{{ 'SACS' | translate }}</span>
-                    </div>
-                    <h3 class="sl-modal-title">{{ 'SACS' | translate }}</h3>
-                    <p class="sl-modal-sub">{{ 'FIBER_CONFIGURATION' | translate }} &amp; {{ 'TECHNOLOGIES' | translate
-                        }}</p>
-                </div>
-                <button class="uk-modal-close-default sl-close" type="button" uk-close aria-label="Close"></button>
-            </header>
-
-            <div class="sl-modal-body">
-                <div class="sl-bento-grid">
-                    <article class="sl-card">
-                        <div class="sl-card-head">
-                            <span class="sl-icon" uk-icon="icon: link; ratio: 0.9" aria-hidden="true"></span>
-                            <h4 class="sl-card-title">{{ 'FIBER_CONFIGURATION' | translate }}</h4>
-                        </div>
-                        <p class="sl-kpi-big">{{ 'SACS_FIBER' | translate }}</p>
-                    </article>
-
-                    <article class="sl-card">
-                        <div class="sl-card-head">
-                            <span class="sl-icon" uk-icon="icon: cog; ratio: 0.9" aria-hidden="true"></span>
-                            <h4 class="sl-card-title">{{ 'TECHNOLOGIES' | translate }}</h4>
-                        </div>
-                        <div class="sl-techs">
-                            <span class="sl-tech-pill">{{ 'SDH' | translate }}</span>
-                            <span class="sl-tech-pill">{{ 'EOSDH' | translate }}</span>
-                            <span class="sl-tech-pill">{{ 'ETHERNET' | translate }}</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal - WACS -->
-    <div id="modal-wacs" class="uk-flex-top sl-uk-modal" uk-modal>
-        <div class="uk-modal-dialog uk-margin-auto-vertical sl-modal">
-            <header class="sl-modal-head">
-                <div class="sl-modal-heading">
-                    <div class="sl-modal-badge">
-                        <span class="sl-dot" aria-hidden="true"></span>
-                        <span>{{ 'WACS' | translate }}</span>
-                    </div>
-                    <h3 class="sl-modal-title">{{ 'WACS' | translate }}</h3>
-                    <p class="sl-modal-sub">{{ 'FIBER_CONFIGURATION' | translate }} &amp; {{ 'TECHNOLOGIES' | translate
-                        }}</p>
-                </div>
-                <button class="uk-modal-close-default sl-close" type="button" uk-close aria-label="Close"></button>
-            </header>
-
-            <div class="sl-modal-body">
-                <div class="sl-bento-grid">
-                    <article class="sl-card">
-                        <div class="sl-card-head">
-                            <span class="sl-icon" uk-icon="icon: link; ratio: 0.9" aria-hidden="true"></span>
-                            <h4 class="sl-card-title">{{ 'FIBER_CONFIGURATION' | translate }}</h4>
-                        </div>
-                        <p class="sl-kpi-big">{{ 'WACS_FIBER' | translate }}</p>
-                    </article>
-
-                    <article class="sl-card">
-                        <div class="sl-card-head">
-                            <span class="sl-icon" uk-icon="icon: cog; ratio: 0.9" aria-hidden="true"></span>
-                            <h4 class="sl-card-title">{{ 'TECHNOLOGIES' | translate }}</h4>
-                        </div>
-                        <div class="sl-techs">
-                            <span class="sl-tech-pill">{{ 'SDH' | translate }}</span>
-                            <span class="sl-tech-pill">{{ 'EOSDH' | translate }}</span>
-                            <span class="sl-tech-pill">{{ 'ETHERNET' | translate }}</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </div>
-
-</div>
+  }
+</dialog>

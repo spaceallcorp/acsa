@@ -1,50 +1,37 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { BlogService } from '../../services/blog.service';
-import { AsyncPipe, CommonModule, DatePipe, NgFor, NgIf } from '@angular/common';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-
-import { TruncatePipe } from '../../pipes/truncate.pipe';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { Component, inject } from '@angular/core';
+import { AsyncPipe, DatePipe, SlicePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { map } from 'rxjs/operators';
+import { BlogService } from '../../services/blog.service';
+import { TruncatePipe } from '../../pipes/truncate.pipe';
 
 @Component({
   selector: 'app-artigo-lista',
   standalone: true,
-  imports: [
-    AsyncPipe,
-    CommonModule,
-    DatePipe,
-    NgIf,
-    TranslatePipe,
-    TruncatePipe,
-    RouterLink
-  ],
+  imports: [AsyncPipe, DatePipe, SlicePipe, TruncatePipe, RouterLink],
   templateUrl: './artigo-lista.component.html',
-  styleUrl: './artigo-lista.component.css'
+  styleUrl: './artigo-lista.component.css',
 })
-export class ArtigoListaComponent implements OnInit {
+export class ArtigoListaComponent {
+  private readonly blogService = inject(BlogService);
 
-  safeContent: SafeHtml = '';
-  private blogService = inject(BlogService);
-  posts$ = this.blogService.getPosts();
+  readonly posts$ = this.blogService.getPosts().pipe(
+    map((posts) =>
+      [...posts].sort((a, b) => {
+        const dateA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : new Date(a.createdAt || 0).getTime();
+        const dateB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : new Date(b.createdAt || 0).getTime();
+        return dateB - dateA;
+      })
+    )
+  );
 
-  constructor(
-    private translate: TranslateService, // Já está aqui
-    private sanitizer: DomSanitizer
-  ) {
-    this.translate.setDefaultLang('pt'); // Inserido
-    this.translate.use(this.translate.currentLang || 'pt'); // Inserido
+  constructor(private readonly translate: TranslateService) {
+    this.translate.setDefaultLang('pt');
+    this.translate.use(this.translate.currentLang || 'pt');
   }
 
   useLanguage(language: string): void {
     this.translate.use(language);
-  }
-
-  ngOnInit() {
-    this.posts$.subscribe(posts => {
-      if (posts.length > 0) {
-        this.safeContent = this.sanitizer.bypassSecurityTrustHtml(posts[0].content);
-      }
-    });
   }
 }

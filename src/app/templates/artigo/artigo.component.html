@@ -1,124 +1,195 @@
-<div class="fundo-cabecalho">
+<div class="art-page">
+  <app-menu></app-menu>
 
-    <div class=" gradiente-texto-cabecalho">
+  <!-- Command Editorial Hero -->
+  <header class="art-hero" role="banner">
+    <div class="art-hero-overlay" aria-hidden="true"></div>
+    <div class="art-hero-content">
+      <div class="uk-container">
+        <div class="art-hero-inner">
+          <div class="art-hero-top">
+            <a routerLink="/blog" class="art-back-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              <span>Blog</span>
+            </a>
 
-        <div class=" conteudo-cabecalho uk-margin-medium-top   ">
-            <div class="uk-container uk-margin-large-bottom">
-                <h1 style="color:white; font-weight: bolder;">Trânsito IP: A Chave para a Eficiência e Fiabilidade na
-                    Transferência de Dados Globais
-                </h1>
+            <span class="art-hero-badge">
+              <span>Editorial</span>
+            </span>
+          </div>
+
+          <h1 class="art-hero-title">
+            Trânsito IP: A Chave para a Eficiência e Fiabilidade na Transferência de Dados Globais
+          </h1>
+
+          <div class="art-meta-strip">
+            <div class="art-meta-group">
+              <span class="art-meta-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span class="art-meta-label">Escrito por:</span>
+                <strong class="art-meta-value">Samuel Carvalho</strong>
+              </span>
+
+              <time class="art-meta-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+                <span class="art-meta-label">Publicado em:</span>
+                <strong class="art-meta-value">13 Março 2024</strong>
+              </time>
             </div>
-
+          </div>
         </div>
+      </div>
+    </div>
+  </header>
 
+  <!-- Editorial Reading Stage -->
+  <main class="art-stage">
+    <div class="art-stage-bg" aria-hidden="true">
+      <div class="art-horizon-glow"></div>
+      <div class="art-editorial-cols">
+        <span class="art-col-rule"></span>
+        <span class="art-col-rule"></span>
+        <span class="art-col-rule"></span>
+        <span class="art-col-rule"></span>
+      </div>
+      <div class="art-lower-glow"></div>
     </div>
 
-</div>
-<div class="fundo-artigo">
-    <div class="uk-container">
-        <div class="uk-grid-large" uk-grid>
-            
-            <!-- Main Article Section -->
-            <div class="uk-width-expand">
-                <article style="color:white" class="uk-article uk-margin-large-top">
-                    <div class="">
-                        <table class="uk-table">
-                            <tbody>
-                                <tr>
-                                    <td style="color: rgba(255, 255, 255, 0.495);">Escrito por:</td>
-                                    <td>Samuel Carvalho</td>
-                                </tr>
-                            </tbody>
-                            <tbody>
-                                <tr>
-                                    <td style="color: rgba(255, 255, 255, 0.495);">Publicado em:</td>
-                                    <td>13 Março 2024</td>
-                                </tr>
-                            </tbody>
-                            
-                        </table>
-                    </div>
+    <div class="uk-container art-stage-inner">
+      <div class="art-layout">
+        <!-- Main Article Surface -->
+        <article class="art-article-shell">
+          <div class="art-prose">
+            <h2>Heading</h2>
+            <p class="art-lead">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit...
+            </p>
+            <p>
+              Aute minim consectetur consequat sit. Nostrud laboris deserunt excepteur veniam dolore sunt sit in sit ea
+              occaecat dolor pariatur pariatur. Ex dolore eu laborum veniam pariatur occaecat excepteur laboris
+              exercitation ut nulla consectetur aliqua. Laborum consequat occaecat amet amet fugiat consequat occaecat
+              duis fugiat veniam. Deserunt nulla aute nisi laborum minim laborum deserunt laborum exercitation. Laboris
+              cillum nostrud occaecat eu aliquip incididunt anim culpa deserunt. Voluptate sint ex esse cillum sit
+              consequat cillum laborum cillum sunt non.
+            </p>
+            <p>
+              Mollit duis do veniam laborum. Lorem mollit laborum cillum ut tempor. Ea duis Lorem labore Lorem est
+              mollit. Deserunt consectetur incididunt proident sunt ipsum aute voluptate est sunt sit et aliqua. Cillum
+              proident cillum do laboris occaecat commodo duis qui pariatur enim ut.
+            </p>
 
-                    <h1 style="color:white" class="uk-article-title"><a class="uk-link-reset" href="">Heading</a></h1>
-                    <p style="color:white" class="uk-text-lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
-                    <p style="color:white">Aute minim consectetur consequat sit. Nostrud laboris deserunt excepteur veniam dolore sunt sit in sit ea occaecat dolor pariatur pariatur. Ex dolore eu laborum veniam pariatur occaecat excepteur laboris exercitation ut nulla consectetur aliqua. Laborum consequat occaecat amet amet fugiat consequat occaecat duis fugiat veniam. Deserunt nulla aute nisi laborum minim laborum deserunt laborum exercitation. Laboris cillum nostrud occaecat eu aliquip incididunt anim culpa deserunt. Voluptate sint ex esse cillum sit consequat cillum laborum cillum sunt non.<br>
+            <figure class="art-cover-figure">
+              <img class="art-cover-img" src="/img/angonap.webp" alt="Infraestrutura AngoNAP" />
+            </figure>
 
-<p>Mollit duis do veniam laborum. Lorem mollit laborum cillum ut tempor. Ea duis Lorem labore Lorem est mollit. Deserunt consectetur incididunt proident sunt ipsum aute voluptate est sunt sit et aliqua. Cillum proident cillum do laboris occaecat commodo duis qui pariatur enim ut.</p><br> 
-<img class="uk-border-rounded" src="img/angonap.png" >
-<p>Qui mollit in cillum ipsum in. Culpa occaecat eiusmod sit anim sit esse excepteur reprehenderit do nisi voluptate mollit culpa. Anim eu pariatur excepteur eu laborum ipsum tempor irure aute velit officia eiusmod.Nulla duis consectetur et est id laboris in aliquip. Anim ut consectetur aliqua est ad tempor duis ea consequat labore. Velit irure incididunt sunt et culpa sunt officia elit quis sit officia. Velit cupidatat ad minim nisi laboris labore amet mollit reprehenderit labore. Eiusmod ullamco eu duis dolore ex ut occaecat amet ea laboris. Anim dolore ullamco tempor ea aliqua enim consequat ipsum incididunt sit.</p>
+            <p>
+              Qui mollit in cillum ipsum in. Culpa occaecat eiusmod sit anim sit esse excepteur reprehenderit do nisi
+              voluptate mollit culpa. Anim eu pariatur excepteur eu laborum ipsum tempor irure aute velit officia
+              eiusmod. Nulla duis consectetur et est id laboris in aliquip. Anim ut consectetur aliqua est ad tempor
+              duis ea consequat labore. Velit irure incididunt sunt et culpa sunt officia elit quis sit officia. Velit
+              cupidatat ad minim nisi laboris labore amet mollit reprehenderit labore. Eiusmod ullamco eu duis dolore ex
+              ut occaecat amet ea laboris. Anim dolore ullamco tempor ea aliqua enim consequat ipsum incididunt sit.
+            </p>
+            <p>
+              Mollit eiusmod non sint labore fugiat. Velit mollit ut aliquip Lorem culpa voluptate sint adipisicing
+              labore ex excepteur ea. Labore sit ea ea amet nostrud nisi reprehenderit nisi nulla consequat non
+              excepteur exercitation. Sit duis velit dolore dolor eiusmod culpa occaecat eiusmod irure dolor sunt
+              officia exercitation ex. Laboris minim proident esse consectetur incididunt culpa minim do veniam officia
+              velit.
+            </p>
+          </div>
 
-<br>Mollit eiusmod non sint labore fugiat. Velit mollit ut aliquip Lorem culpa voluptate sint adipisicing labore ex excepteur ea. Labore sit ea ea amet nostrud nisi reprehenderit nisi nulla consequat non excepteur exercitation. Sit duis velit dolore dolor eiusmod culpa occaecat eiusmod irure dolor sunt officia exercitation ex. Laboris minim proident esse consectetur incididunt culpa minim do veniam officia velit.
-                  
-                </article>
+          <footer class="art-article-foot">
+            <a routerLink="/blog" class="art-btn art-btn-ghost">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              <span>Ver todos</span>
+            </a>
+
+            <a routerLink="/contacto" class="art-btn art-btn-primary">
+              <span>Contacto</span>
+              <svg class="art-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Sticky Related Articles Sidebar -->
+        <aside class="art-sidebar" aria-label="Mais Artigos">
+          <div class="art-sidebar-card">
+            <div class="art-sidebar-head">
+              <h2 class="art-sidebar-title">Mais Artigos</h2>
             </div>
-            
-             <!-- Sidebar Section for More Articles -->
-           
-            
-             <aside style="color:white;padding: 30px; border-radius: 8px; " class="fundo-mais-artigos uk-width-1-3@m uk-margin-large-top uk-margin-left">
-             
-                <h3 style="color:white" class=""><span>Mais Artigos</span></h3>
-                <ul class="uk-list uk-list-divider">
-                    <li>
-                        <div class="">
-                            <div class="uk-grid-small" uk-grid>
-                                <div>
-                                    <img  class="foto-mais-artigos uk-border-rounded" src="img/acsa-partner.jpg" alt="Avatar">
-                                </div>
-                                <div class="uk-width-expand">
-                                    <p style="color: rgba(40, 193, 253, 1)" class=" uk-margin-remove-bottom">Artigo 1</p>
-                                    <p  class="uk-text-meta uk-margin-remove-top">Mollit proident consectetur elit adipisicing sunt Lorem nostrud...</p>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="">
-                            <div class="uk-grid-small" uk-grid>
-                                <div>
-                                    <img  class="foto-mais-artigos uk-border-rounded" src="img/acsa-partner.jpg" alt="Avatar">
-                                </div>
-                                <div class="uk-width-expand">
-                                    <p style="color:rgba(40, 193, 253, 1);" class=" uk-margin-remove-bottom">Artigo 2</p>
-                                    <p  class="uk-text-meta uk-margin-remove-top">Mollit proident consectetur elit adipisicing sunt Lorem nostrud...</p>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="">
-                            <div class="uk-grid-small" uk-grid>
-                                <div>
-                                    <img  class="foto-mais-artigos uk-border-rounded" src="img/acsa-partner.jpg" alt="Avatar">
-                                </div>
-                                <div class="uk-width-expand">
-                                    <p style="color: rgba(40, 193, 253, 1);" class=" uk-margin-remove-bottom">Artigo 2</p>
-                                    <p  class="uk-text-meta uk-margin-remove-top">Mollit proident consectetur elit adipisicing sunt Lorem nostrud...</p>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="">
-                            <div class="uk-grid-small" uk-grid>
-                                <div>
-                                    <img  class="foto-mais-artigos uk-border-rounded" src="img/acsa-partner.jpg" alt="Avatar">
-                                </div>
-                                <div class="uk-width-expand">
-                                    <p style="color: rgba(40, 193, 253, 1);" class=" uk-margin-remove-bottom">Artigo 3</p>
-                                    <p  class="uk-text-meta uk-margin-remove-top">Mollit proident consectetur elit adipisicing sunt Lorem nostrud...</p>
-                                </div>
-                            </div>
-                        </div>
-            
-                    </li>
-                    <div class="uk-margin uk-text-center">
-                        <a class="uk-margin-large-top" style="color: rgba(40, 193, 253, 1);" href="#">Ver todos</a>
 
-                    </div>
-                </ul>
-            </aside>
-       
-        </div>
+            <ul class="art-related-list">
+              <li>
+                <a routerLink="/artigos/ip-transit-chave" class="art-related-item">
+                  <div class="art-related-thumb">
+                    <img class="art-related-img" src="/img/acsa-partner.jpg" alt="IP Transit" loading="lazy" />
+                  </div>
+                  <div class="art-related-copy">
+                    <h3 class="art-related-title">IP Transit: o que é e como escolher</h3>
+                    <p class="art-related-excerpt">Guia sobre IP Transit, redundância de rotas e conectividade global.</p>
+                  </div>
+                </a>
+              </li>
+
+              <li>
+                <a routerLink="/artigos/ciberseguranca" class="art-related-item">
+                  <div class="art-related-thumb">
+                    <img class="art-related-img" src="/img/acsa-partner.jpg" alt="Cibersegurança" loading="lazy" />
+                  </div>
+                  <div class="art-related-copy">
+                    <h3 class="art-related-title">Cibersegurança para redes empresariais</h3>
+                    <p class="art-related-excerpt">Boas práticas para proteger redes e aplicações contra ataques e indisponibilidade.</p>
+                  </div>
+                </a>
+              </li>
+
+              <li>
+                <a routerLink="/artigos/cloud2-como-montar" class="art-related-item">
+                  <div class="art-related-thumb">
+                    <img class="art-related-img" src="/img/acsa-partner.jpg" alt="Cloud2Africa" loading="lazy" />
+                  </div>
+                  <div class="art-related-copy">
+                    <h3 class="art-related-title">Cloud2Africa: como montar sua cloud</h3>
+                    <p class="art-related-excerpt">Passo a passo para implementar infraestrutura cloud com a Angola Cables.</p>
+                  </div>
+                </a>
+              </li>
+            </ul>
+
+            <div class="art-sidebar-foot">
+              <a routerLink="/blog" class="art-sidebar-cta">
+                <span>Ver todos</span>
+                <svg class="art-arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
+  </main>
+
+  <div class="art-footer-wrap">
+    <app-rodape></app-rodape>
+  </div>
 </div>

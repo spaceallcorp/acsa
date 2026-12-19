@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, inject, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, inject, signal } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 export interface MetricStat {
@@ -14,6 +14,7 @@ export interface MetricStat {
   imports: [TranslatePipe],
   templateUrl: './numeros.component.html',
   styleUrl: './numeros.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NumerosComponent implements AfterViewInit, OnDestroy {
   private readonly host = inject(ElementRef<HTMLElement>);
