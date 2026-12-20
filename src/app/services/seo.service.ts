@@ -20,7 +20,7 @@ const SITE_URL = 'https://angolacables.com';
 const SITE_NAME = 'Angola Cables';
 const DEFAULT_TITLE = 'Angola Cables | Conectividade, Cloud e Data Centers';
 const DEFAULT_DESCRIPTION =
-  'Operador global de telecomunicações com cabos submarinos SACS, MONET e WACS, data centers Tier III, cloud e cibersegurança para empresas em África e Américas.';
+  'Operador global de telecomunicações com cabos submarinos SACS, MONET e WACS, data centers, cloud e cibersegurança para empresas em África e Américas.';
 const DEFAULT_IMAGE = `${SITE_URL}/img/og-angolacables.jpg`;
 const JSONLD_SCRIPT_ID = 'ac-seo-jsonld';
 const NOINDEX_HOSTS = new Set(['pages.angolacables.com']);
@@ -46,7 +46,7 @@ const PRODUCT_SEO_PRESETS: Record<string, { title: string; description: string; 
   direct_internet_access_dia: {
     title: 'Direct Internet Access (DIA) Dedicado | Angola Cables',
     description:
-      'Ligação dedicada à Internet empresarial com banda simétrica garantida, IP fixo, redundância internacional no Atlântico e monitorização proativa 24/7 com SLA.',
+      'Ligação dedicada à Internet empresarial com banda simétrica garantida, IP fixo, redundância internacional no Atlântico e monitorização proactiva 24/7 com SLA.',
   },
   global_data_center_interconnection_gdi: {
     title: 'Global Data Center Interconnection (GDI) | Angola Cables',
@@ -56,12 +56,12 @@ const PRODUCT_SEO_PRESETS: Record<string, { title: string; description: string; 
   acloud_connect: {
     title: 'ACloud Connect: Ligação Privada à Cloud | Angola Cables',
     description:
-      'Conectividade dedicada e privada da sua infraestrutura diretamente aos maiores provedores de cloud pública, com segurança reforçada, baixa latência e SLA.',
+      'Conectividade dedicada e privada da sua infra-estrutura directamente aos maiores provedores de cloud pública, com segurança reforçada, baixa latência e SLA.',
   },
   clouds2africa: {
     title: 'Clouds2Africa: Plataforma Cloud Corporativa | Angola Cables',
     description:
-      'Infraestrutura cloud empresarial de computação, rede e armazenamento alojada nos data centers Tier III da Angola Cables, com soberania de dados e suporte local.',
+      'Infra-estrutura cloud empresarial de computação, rede e armazenamento alojada nos data centers da Angola Cables, com soberania de dados e suporte local.',
     image: '/img/clouds2africa.webp',
   },
   backup2africa: {
@@ -87,7 +87,7 @@ const PRODUCT_SEO_PRESETS: Record<string, { title: string; description: string; 
   'origin_protection_-_anti-ddos': {
     title: 'Origin Protection Anti-DDoS | Angola Cables',
     description:
-      'Proteja servidores de origem, portais web e APIs contra ataques DDoS diretos com filtragem avançada de tráfego, baixa latência e disponibilidade contínua.',
+      'Proteja servidores de origem, portais web e APIs contra ataques DDoS directos com filtragem avançada de tráfego, baixa latência e disponibilidade contínua.',
   },
   application_protection_service: {
     title: 'Application Protection Service (WAF) | Angola Cables',
@@ -97,22 +97,22 @@ const PRODUCT_SEO_PRESETS: Record<string, { title: string; description: string; 
   dns_protection_service: {
     title: 'DNS Protection Service Gerido | Angola Cables',
     description:
-      'Proteção de DNS autoritativo e recursivo contra ataques DDoS, cache poisoning e sequestro de domínio, assegurando resolução rápida e segura para a sua empresa.',
+      'Protecção de DNS autoritativo e recursivo contra ataques DDoS, cache poisoning e sequestro de domínio, assegurando resolução rápida e segura para a sua empresa.',
   },
   colocation: {
-    title: 'Colocation em Data Centers Tier III | Angola Cables',
+    title: 'Colocation em Data Centers | Angola Cables',
     description:
-      'Aloje servidores e racks críticos nos data centers Tier III da Angola Cables em Luanda e Fortaleza com energia redundante, climatização e conectividade global.',
+      'Aloje servidores e racks críticos nos data centers da Angola Cables em Luanda e Fortaleza com energia redundante, climatização e conectividade global.',
   },
   managed_services: {
-    title: 'Managed Services de Rede e Infraestrutura | Angola Cables',
+    title: 'Managed Services de Rede e Infra-estrutura | Angola Cables',
     description:
-      'Gestão proativa 24/7 de redes, servidores, cloud e cibersegurança por engenheiros especializados da Angola Cables, maximizando performance e SLA.',
+      'Gestão proactiva 24/7 de redes, servidores, cloud e cibersegurança por engenheiros especializados da Angola Cables, maximizando performance e SLA.',
   },
   shields2africa: {
     title: 'Shields2Africa: Cibersegurança Gerida | Angola Cables',
     description:
-      'Soluções abrangentes de cibersegurança gerida para empresas em África: proteção Anti-DDoS, WAF, segurança de DNS e monitorização contínua contra ciberameaças.',
+      'Soluções abrangentes de cibersegurança gerida para empresas em África: protecção Anti-DDoS, WAF, segurança de DNS e monitorização contínua contra ciberameaças.',
     image: '/img/shields2africa_logo.png',
   },
 };

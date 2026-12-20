@@ -59,7 +59,7 @@ const UI_COPY: Record<
   }
 > = {
   pt: {
-    industries: 'Setores-Alvo',
+    industries: 'Sectores-Alvo',
     capabilities: 'Capacidades Principais',
     explore: 'Explorar Solução',
     platform: 'Aceder à Plataforma',

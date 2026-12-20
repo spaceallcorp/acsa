@@ -11,7 +11,7 @@ export const routes: Routes = [
     data: {
       seo: {
         description:
-          'Operador global de telecomunicações com cabos submarinos SACS, MONET e WACS, data centers Tier III, cloud e cibersegurança para empresas em África e Américas.',
+          'Operador global de telecomunicações com cabos submarinos SACS, MONET e WACS, data centers, cloud e cibersegurança para empresas em África e Américas.',
         type: 'website',
       },
     },
@@ -71,11 +71,11 @@ export const routes: Routes = [
     path: 'datacenter',
     loadComponent: () =>
       import('./paginas/datacenter/datacenter.component').then((m) => m.DatacenterComponent),
-    title: 'Data Centers Tier III em Luanda e Fortaleza | Angola Cables',
+    title: 'Data Centers em Luanda e Fortaleza | Angola Cables',
     data: {
       seo: {
         description:
-          'Infraestrutura neutra de data centers Tier III com certificação internacional, alta disponibilidade, segurança física 24/7 e interconexão direta aos cabos SACS.',
+          'Infra-estrutura neutra de data centers com certificação internacional, alta disponibilidade, segurança física 24/7 e interconexão directa aos cabos SACS.',
         type: 'service',
       },
     },
@@ -88,7 +88,7 @@ export const routes: Routes = [
     data: {
       seo: {
         description:
-          'Conheça o AngoNAP Fortaleza: data center Tier III neutro que interliga cabos submarinos SACS e MONET a operadores, provedores de cloud, CDNs e IXPs globais.',
+          'Conheça o AngoNAP Fortaleza: data center neutro que interliga cabos submarinos SACS e MONET a operadores, provedores de cloud, CDNs e IXPs globais.',
         type: 'service',
       },
     },
@@ -159,7 +159,7 @@ export const routes: Routes = [
     data: {
       seo: {
         description:
-          'Serviços de cloud soberana e escalável: Clouds2Africa, Backup2Africa, Managed Kubernetes e Storage-as-a-Service em data centers Tier III com suporte 24/7.',
+          'Serviços de cloud soberana e escalável: Clouds2Africa, Backup2Africa, Managed Kubernetes e Storage-as-a-Service em data centers com suporte 24/7.',
         image: '/img/banner-cloud-2.webp',
         type: 'service',
       },
@@ -175,7 +175,7 @@ export const routes: Routes = [
     data: {
       seo: {
         description:
-          'Colocation de alta disponibilidade, Managed Services 24/7 e interconexão direta aos cabos SACS e MONET nos data centers Tier III AngoNAP em Luanda e Fortaleza.',
+          'Colocation de alta disponibilidade, Managed Services 24/7 e interconexão directa aos cabos SACS e MONET nos data centers AngoNAP em Luanda e Fortaleza.',
         image: '/img/servicos/datacenter.webp',
         type: 'service',
       },
@@ -208,7 +208,7 @@ export const routes: Routes = [
     data: {
       seo: {
         description:
-          'Últimas notícias, anúncios e novidades da Angola Cables e do setor das telecomunicações.',
+          'Últimas notícias, anúncios e novidades da Angola Cables e do sector das telecomunicações.',
         type: 'webpage',
       },
     },
@@ -316,7 +316,7 @@ export const routes: Routes = [
     data: {
       seo: {
         description:
-          'Passo a passo para implementar uma infraestrutura cloud com a plataforma Cloud2Africa da Angola Cables.',
+          'Passo a passo para implementar uma infra-estrutura cloud com a plataforma Cloud2Africa da Angola Cables.',
         image: '/img/banner-cloud-2.webp',
         type: 'article',
       },
@@ -506,7 +506,7 @@ export const routes: Routes = [
     data: {
       seo: {
         description:
-          'Guias e artigos técnicos sobre IP Transit, cibersegurança, cloud e infraestrutura de rede.',
+          'Guias e artigos técnicos sobre IP Transit, cibersegurança, cloud e infra-estrutura de rede.',
         type: 'webpage',
       },
     },

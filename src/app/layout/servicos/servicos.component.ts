@@ -259,7 +259,7 @@ export class ServicosComponent {
           longDescKey: 'angonap_card_descricao',
           guideUrl: 'https://angolacables.rds.land/conectividade_ac',
           fallbackMetrics: [
-            { value: 'Tier III', title: 'ANGONAP Certified' },
+            { value: 'ANGONAP', title: 'Carrier-Neutral DC' },
             { value: 'ISO 27001', title: 'Security & Compliance' },
             { value: '24x7', title: 'Smart & Remote Hands' },
           ],

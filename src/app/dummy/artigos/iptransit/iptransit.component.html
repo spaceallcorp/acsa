@@ -34,10 +34,10 @@
                     <h2>1. A estrutura da Internet</h2>
                     <p>É importante conhecer a estrutura da Internet para compreender o trânsito IP. Esta estrutura mostra o sistema hierárquico da rede e o roteamento dos dados.</p>
                     
-                    <p>A Internet é uma rede de redes, constituída por sistemas autónomos (ASes) geridos por ISPs e ligados por pontos de troca de tráfego (IXPs). Ela utiliza uma variedade de métodos de ligação, incluindo fibra ótica, DSL, micro-ondas e satélite, para fornecer conetividade global. Isto torna possível o intercâmbio de dados e o acesso à Internet sem descontinuidades, independentemente do dispositivo ou da região.</p>
+                    <p>A Internet é uma rede de redes, constituída por sistemas autónomos (ASes) geridos por ISPs e ligados por pontos de troca de tráfego (IXPs). Ela utiliza uma variedade de métodos de ligação, incluindo fibra óptica, DSL, micro-ondas e satélite, para fornecer conectividade global. Isto torna possível o intercâmbio de dados e o acesso à Internet sem descontinuidades, independentemente do dispositivo ou da região.</p>
                     
-                    <p>A imagem seguinte ilustra a infraestrutura da Internet:</p>
-                    <img class="uk-border-rounded" src="img/artigos/ip-transit.png" alt="Infraestrutura da Internet">
+                    <p>A imagem seguinte ilustra a infra-estrutura da Internet:</p>
+                    <img class="uk-border-rounded" src="img/artigos/ip-transit.png" alt="Infra-estrutura da Internet">
                     
                     <div class="uk-margin-large-top">
                         <ul class="uk-list uk-list-disc">
@@ -48,13 +48,13 @@
                         </ul>
                     </div>
                     
-                    <p>O serviço de trânsito IP é criado quando um ISP permite que outras redes (como outros ISPs, empresas ou diferentes ASes) transmitam dados através da sua rede. Este serviço é essencial para os pequenos ISPs ou para as redes que não dispõem de infraestruturas que lhes permitam aceder a todas as partes da Internet por si próprias.</p>
+                    <p>O serviço de trânsito IP é criado quando um ISP permite que outras redes (como outros ISPs, empresas ou diferentes ASes) transmitam dados através da sua rede. Este serviço é essencial para os pequenos ISPs ou para as redes que não dispõem de infra-estruturas que lhes permitam aceder a todas as partes da Internet por si próprias.</p>
 
                     <h2>2. Acordos e tecnologias de rede</h2>
                     <p>A funcionalidade e o vasto alcance da Internet são mantidos através de uma complexa teia de relações e ligações entre diferentes redes de fornecedores de serviços Internet, empresas, nuvens, redes de distribuição de conteúdos, etc. Para compreender estas relações, vejamos mais de perto como são estabelecidas. Há duas formas de o fazer: peering e trânsito.</p>
                     
                     <h3>a. Serviço de peering</h3>
-                    <p>O peering é um acordo de redes entre ISPs, para troca direta de tráfego. Este intercâmbio é geralmente gratuito. O peering reduz a latência e a dependência de redes de terceiros. Existem dois tipos principais de peering: público e privado. O peering público tem lugar nos pontos de troca de tráfego na Internet (IXPs), onde muitas redes se encontram. O peering privado é uma ligação direta entre duas redes.</p>
+                    <p>O peering é um acordo de redes entre ISPs, para troca directa de tráfego. Este intercâmbio é geralmente gratuito. O peering reduz a latência e a dependência de redes de terceiros. Existem dois tipos principais de peering: público e privado. O peering público tem lugar nos pontos de troca de tráfego na Internet (IXPs), onde muitas redes se encontram. O peering privado é uma ligação directa entre duas redes.</p>
                     
                     <h3>b. Serviço de trânsito</h3>
                     <p>O trânsito é um serviço através do qual uma rede dá a outra rede acesso a toda a Internet. Ao contrário do peering, o trânsito é uma relação cliente-fornecedor. As pequenas redes pagam aos fornecedores pelo trânsito para poderem aceder ao resto da Internet. O trânsito é vital para os pequenos ISPs.</p>
@@ -69,7 +69,7 @@
                     
                     <div class="uk-margin-large-top">
                         <ul class="uk-list uk-list-disc">
-                            <li>Fornecedor de serviços de trânsito: A nuvem no centro representa uma grande empresa de serviços de rede que movimenta o tráfego da Internet ao longo de grandes distâncias. É um operador de autoestrada que permite que muitos condutores diferentes (dados) utilizem as suas estradas.</li>
+                            <li>Fornecedor de serviços de trânsito: A nuvem no centro representa uma grande empresa de serviços de rede que movimenta o tráfego da Internet ao longo de grandes distâncias. É um operador de auto-estrada que permite que muitos condutores diferentes (dados) utilizem as suas estradas.</li>
                             <li>Provedores de serviços de Internet: As nuvens designadas por "ISP 1", "ISP 2" e "ISP 3" representam as empresas que permitem a todos aceder à Internet. São como as estradas locais que ligam as casas e as empresas às auto-estradas mais largas.</li>
                             <li>Ligações: As ligações de trânsito mostram como os ISP se ligam a um fornecedor de trânsito maior para enviar e receber dados. As ligações de peering mostram como os ISP se interligam entre si. Para além disso, as ligações dedicadas de Internet são o caminho final seguido pelos dados para chegarem ao seu destino.</li>
                             <li>Hierarquia: Os fornecedores de trânsito também podem ser ISPs. Os ISPs de nível 1 (Tier 1) dispõem de grandes redes para acesso global e competem exclusivamente entre si. Os ISP de nível 2 (Tier 2) e de nível 3 (Tier 3) têm escalas mais pequenas. Podem comprar ou alugar acesso à Internet a ISP de nível 1 de maior dimensão e ligar-se à Internet mais alargada (trânsito IP).</li>
@@ -77,7 +77,7 @@
                     </div>
 
                     <h2>3. Encaminhamento em trânsito (AS e BGP)</h2>
-                    <p>O encaminhamento é essencial para a navegação de dados através da complexa rede de redes da Internet. No peering, as redes trocam informações de encaminhamento para enviar e receber dados diretamente. Em trânsito, um fornecedor oferece um acesso mais alargado, encaminhando os dados dos clientes através de toda a Internet. Estes processos de encaminhamento orientam os pacotes de dados ao longo de caminhos óptimos para os seus destinos, moldando a conetividade e a funcionalidade da Internet.</p>
+                    <p>O encaminhamento é essencial para a navegação de dados através da complexa rede de redes da Internet. No peering, as redes trocam informações de encaminhamento para enviar e receber dados directamente. Em trânsito, um fornecedor oferece um acesso mais alargado, encaminhando os dados dos clientes através de toda a Internet. Estes processos de encaminhamento orientam os pacotes de dados ao longo de caminhos óptimos para os seus destinos, moldando a conectividade e a funcionalidade da Internet.</p>
                     
                     <p>No domínio do encaminhamento, há dois conceitos importantes a considerar e que surgem frequentemente: AS e BGP:</p>
                     
@@ -123,9 +123,9 @@
                     <p>Embora a África esteja rodeada por cabos submarinos, os países do interior enfrentam desafios de conexão. Está nas mãos dos governos implementar políticas para permitir a conectividade internacional.</p>
 
                     <h2>Conclusão</h2>
-                    <p>A Internet está gerando valor social e econômico na África, promovendo o empreendedorismo e a inovação. Para reduzir as divisórias digitais, é necessário:</p>
+                    <p>A Internet está gerando valor social e económico na África, promovendo o empreendedorismo e a inovação. Para reduzir as divisórias digitais, é necessário:</p>
                     <ul class="uk-list uk-list-disc">
-                        <li>Maior acesso à infraestrutura da Internet</li>
+                        <li>Maior acesso à infra-estrutura da Internet</li>
                         <li>Melhor capacidade de aquisição</li>
                         <li>Serviços e conteúdo digital local mais relevantes</li>
                         <li>Habilidades digitais mais amplas</li>

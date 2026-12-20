@@ -17,7 +17,7 @@ export class CloudservicesComponent {
     badgeIcon: 'cloud-upload',
     heroImage: '/img/banner-cloud-2.webp',
     titleLine1: {
-      pt: 'Infraestrutura cloud soberana e escalável',
+      pt: 'Infra-estrutura cloud soberana e escalável',
       en: 'Sovereign, scalable cloud infrastructure',
       fr: 'Infrastructure cloud souveraine et évolutive',
     },
@@ -27,9 +27,9 @@ export class CloudservicesComponent {
       fr: 'pour développer votre entreprise sans limites.',
     },
     subtext: {
-      pt: 'Computação, Kubernetes gerido, backup com disaster recovery e armazenamento escalável alojados nos data centers Tier III da Angola Cables com baixa latência e suporte local.',
-      en: 'Enterprise compute, managed Kubernetes, cloud backup & disaster recovery, and scalable storage hosted in Angola Cables Tier III data centers with low latency and local support.',
-      fr: 'Calcul, Kubernetes managé, sauvegarde et reprise d’activité ainsi que stockage évolutif hébergés dans les data centers Tier III d’Angola Cables.',
+      pt: 'Computação, Kubernetes gerido, backup com disaster recovery e armazenamento escalável alojados nos data centers da Angola Cables com baixa latência e suporte local.',
+      en: 'Enterprise compute, managed Kubernetes, cloud backup & disaster recovery, and scalable storage hosted in Angola Cables data centers with low latency and local support.',
+      fr: 'Calcul, Kubernetes managé, sauvegarde et reprise d’activité ainsi que stockage évolutif hébergés dans les data centers d’Angola Cables.',
     },
     tabs: [
       {
@@ -37,23 +37,23 @@ export class CloudservicesComponent {
         label: { pt: 'Clouds2Africa', en: 'Clouds2Africa', fr: 'Clouds2Africa' },
         icon: 'cloud-upload',
         bannerImage: '/img/servicos/cloud-africa.png',
-        bannerPill: { pt: 'Infraestrutura Cloud Empresarial (IaaS)', en: 'Enterprise Cloud Platform (IaaS)', fr: 'Plateforme Cloud Entreprise (IaaS)' },
+        bannerPill: { pt: 'Infra-estrutura Cloud Empresarial (IaaS)', en: 'Enterprise Cloud Platform (IaaS)', fr: 'Plateforme Cloud Entreprise (IaaS)' },
         kicker: { pt: 'Computação, Rede & Armazenamento', en: 'Compute, Network & Storage', fr: 'Calcul, Réseau & Stockage' },
         title: {
-          pt: 'Plataforma cloud de alto desempenho alojada em data centers Tier III',
-          en: 'High-performance enterprise cloud hosted in Tier III data centers',
-          fr: 'Cloud d’entreprise haute performance hébergé en data centers Tier III',
+          pt: 'Plataforma cloud de alto desempenho alojada em data centers',
+          en: 'High-performance enterprise cloud hosted in our data centers',
+          fr: 'Cloud d’entreprise haute performance hébergé dans nos data centers',
         },
         highlights: [
           {
-            pt: 'A Clouds2Africa oferece recursos virtuais sob demanda com soberania de dados, faturação previsível em moeda local e ligação direta ao backbone submarino da Angola Cables.',
+            pt: 'A Clouds2Africa oferece recursos virtuais sob demanda com soberania de dados, facturação previsível em moeda local e ligação directa ao backbone submarino da Angola Cables.',
             en: 'Clouds2Africa delivers on-demand virtual compute, networking, and storage with data sovereignty, predictable pricing, and direct connectivity to the Angola Cables subsea backbone.',
             fr: 'Clouds2Africa fournit calcul, réseau et stockage à la demande avec souveraineté des données et connectivité directe au backbone sous-marin.',
           },
         ],
         industries: [
           { pt: 'Banca & Finanças', en: 'Banking & Finance', fr: 'Banque & Finance' },
-          { pt: 'Setor Público', en: 'Public Sector', fr: 'Secteur Public' },
+          { pt: 'Sector Público', en: 'Public Sector', fr: 'Secteur Public' },
           { pt: 'Empresas & PMEs', en: 'Enterprises & SMEs', fr: 'Entreprises & PME' },
           { pt: 'ISPs & Software', en: 'ISPs & Software', fr: 'FAI & Éditeurs' },
         ],
@@ -65,7 +65,7 @@ export class CloudservicesComponent {
         productRoute: '/product/clouds2africa',
         platformUrl: 'https://www.clouds2africa.com/',
         platformLabel: { pt: 'Aceder à Clouds2Africa', en: 'Go to Clouds2Africa', fr: 'Accéder à Clouds2Africa' },
-        accordionHeader: { pt: 'Arquitetura IaaS', en: 'IaaS Architecture', fr: 'Architecture IaaS' },
+        accordionHeader: { pt: 'Arquitectura IaaS', en: 'IaaS Architecture', fr: 'Architecture IaaS' },
         accordions: [
           {
             title: { pt: 'Cloud Pública Elástica', en: 'Elastic Public Cloud', fr: 'Cloud Public Élastique' },
@@ -76,13 +76,13 @@ export class CloudservicesComponent {
             },
             bullets: [
               { pt: 'Escala vertical e horizontal sem paragem de serviço', en: 'Seamless vertical and horizontal scaling without downtime', fr: 'Montée en charge sans interruption de service' },
-              { pt: 'Faturação previsível em moeda local sem custos ocultos', en: 'Predictable local-currency billing with transparent egress', fr: 'Facturation prévisible en devise locale' },
+              { pt: 'Facturação previsível em moeda local sem custos ocultos', en: 'Predictable local-currency billing with transparent egress', fr: 'Facturation prévisible en devise locale' },
             ],
           },
           {
             title: { pt: 'Cloud Privada Dedicada', en: 'Dedicated Private Cloud', fr: 'Cloud Privé Dédié' },
             description: {
-              pt: 'Clusters físicos isolados e dedicados exclusivamente à sua organização, ideais para banca, setor público e cargas de trabalho reguladas.',
+              pt: 'Clusters físicos isolados e dedicados exclusivamente à sua organização, ideais para banca, sector público e cargas de trabalho reguladas.',
               en: 'Physically isolated clusters dedicated exclusively to your organization, built for banking, public sector, and regulated workloads.',
               fr: 'Clusters physiquement isolés dédiés à votre organisation pour les charges réglementées.',
             },
@@ -92,9 +92,9 @@ export class CloudservicesComponent {
             ],
           },
           {
-            title: { pt: 'Arquitetura Híbrida & Multi-Cloud', en: 'Hybrid & Multi-Cloud Integration', fr: 'Intégration Hybride & Multi-Cloud' },
+            title: { pt: 'Arquitectura Híbrida & Multi-Cloud', en: 'Hybrid & Multi-Cloud Integration', fr: 'Intégration Hybride & Multi-Cloud' },
             description: {
-              pt: 'Combine a sua infraestrutura local ou Clouds2Africa com grandes clouds públicas através de ligações privadas de baixa latência.',
+              pt: 'Combine a sua infra-estrutura local ou Clouds2Africa com grandes clouds públicas através de ligações privadas de baixa latência.',
               en: 'Connect on-premises systems or Clouds2Africa workloads seamlessly to global hyperscalers over private low-latency links.',
               fr: 'Reliez votre infrastructure locale ou Clouds2Africa aux grands clouds publics via liaisons privées.',
             },
@@ -113,14 +113,14 @@ export class CloudservicesComponent {
         bannerPill: { pt: 'Backup Gerido & Disaster Recovery', en: 'Managed Backup & Disaster Recovery', fr: 'Sauvegarde & Reprise d’Activité' },
         kicker: { pt: 'Continuidade de Negócio', en: 'Business Continuity', fr: 'Continuité d’Activité' },
         title: {
-          pt: 'Proteção automatizada de dados e recuperação rápida contra ransomware e falhas',
+          pt: 'Protecção automatizada de dados e recuperação rápida contra ransomware e falhas',
           en: 'Automated data protection and rapid recovery from ransomware and outages',
           fr: 'Protection automatisée des données et reprise rapide après sinistre',
         },
         highlights: [
           {
             pt: 'Centralize cópias de segurança de servidores físicos, máquinas virtuais e bases de dados com replicação segura em data centers geograficamente separados.',
-            en: 'Centralize backups for physical servers, VMs, and databases with encrypted geo-redundant replication across Tier III facilities.',
+            en: 'Centralize backups for physical servers, VMs, and databases with encrypted geo-redundant replication across our data center facilities.',
             fr: 'Centralisez les sauvegardes de serveurs physiques, VM et bases de données avec réplication géo-redondante chiffrée.',
           },
         ],
@@ -131,13 +131,13 @@ export class CloudservicesComponent {
         ],
         capabilities: [
           { pt: 'Backups imutáveis encriptados em trânsito e em repouso contra ransomware', en: 'Immutable backups encrypted in transit and at rest against ransomware', fr: 'Sauvegardes immuables chiffrées contre les ransomwares' },
-          { pt: 'Objetivos rígidos de RPO e RTO com testes periódicos de recuperação', en: 'Strict RPO and RTO targets with verifiable recovery testing', fr: 'Objectifs RPO et RTO stricts avec tests de restauration' },
+          { pt: 'Objectivos rígidos de RPO e RTO com testes periódicos de recuperação', en: 'Strict RPO and RTO targets with verifiable recovery testing', fr: 'Objectifs RPO et RTO stricts avec tests de restauration' },
           { pt: 'Replicação intercontinental segura entre África e Brasil via SACS', en: 'Secure intercontinental replication between Africa and Brazil over SACS', fr: 'Réplication intercontinentale sécurisée Afrique–Brésil via SACS' },
         ],
         productRoute: '/product/backup2africa',
         platformUrl: 'https://pages.angolacables.com/backup2africa-2/',
         platformLabel: { pt: 'Aceder à Backup2Africa', en: 'Go to Backup2Africa', fr: 'Accéder à Backup2Africa' },
-        accordionHeader: { pt: 'Proteção & Recuperação', en: 'Protection & Recovery', fr: 'Protection & Reprise' },
+        accordionHeader: { pt: 'Protecção & Recuperação', en: 'Protection & Recovery', fr: 'Protection & Reprise' },
         accordions: [
           {
             title: { pt: 'Backup-as-a-Service (BaaS)', en: 'Backup-as-a-Service (BaaS)', fr: 'Backup-as-a-Service (BaaS)' },
@@ -154,9 +154,9 @@ export class CloudservicesComponent {
           {
             title: { pt: 'Disaster Recovery-as-a-Service (DRaaS)', en: 'Disaster Recovery-as-a-Service (DRaaS)', fr: 'Disaster Recovery-as-a-Service (DRaaS)' },
             description: {
-              pt: 'Replicação contínua para sites secundários Tier III com failover rápido de sistemas completos para manter o negócio operacional em caso de incidente grave.',
-              en: 'Continuous replication to secondary Tier III sites enabling rapid full-system failover to keep operations running during severe outages.',
-              fr: 'Réplication continue vers des sites Tier III secondaires pour un basculement rapide en cas de sinistre.',
+              pt: 'Replicação contínua para data centers secundários com failover rápido de sistemas completos para manter o negócio operacional em caso de incidente grave.',
+              en: 'Continuous replication to secondary data center sites enabling rapid full-system failover to keep operations running during severe outages.',
+              fr: 'Réplication continue vers des data centers secondaires pour un basculement rapide en cas de sinistre.',
             },
             bullets: [
               { pt: 'Recuperação rápida de sistemas completos em ambiente cloud', en: 'Rapid full-system failover into cloud recovery environments', fr: 'Basculement complet rapide vers l’environnement cloud' },
@@ -179,7 +179,7 @@ export class CloudservicesComponent {
         },
         highlights: [
           {
-            pt: 'Acelere a entrega de microsserviços e aplicações modernas sem a complexidade operacional de manter o control plane, atualizações e segurança de clusters.',
+            pt: 'Acelere a entrega de micro-serviços e aplicações modernas sem a complexidade operacional de manter o control plane, actualizações e segurança de clusters.',
             en: 'Accelerate microservices and modern app delivery without the operational burden of managing control planes, upgrades, and cluster security.',
             fr: 'Accélérez le déploiement de microservices sans gérer la complexité opérationnelle du control plane.',
           },
@@ -191,24 +191,24 @@ export class CloudservicesComponent {
         ],
         capabilities: [
           { pt: 'Auto-scaling de nós e pods conforme picos de tráfego', en: 'Automated node and pod autoscaling for traffic spikes', fr: 'Auto-scaling automatique des nœuds et pods' },
-          { pt: 'Atualizações de segurança, backups de etcd e monitorização 24/7 incluídos', en: 'Security patching, etcd backups, and 24/7 monitoring included', fr: 'Mises à jour de sécurité, sauvegardes etcd et supervision 24/7 incluses' },
+          { pt: 'Actualizações de segurança, backups de etcd e monitorização 24/7 incluídos', en: 'Security patching, etcd backups, and 24/7 monitoring included', fr: 'Mises à jour de sécurité, sauvegardes etcd et supervision 24/7 incluses' },
           { pt: 'Integração nativa com pipelines CI/CD e armazenamento persistente', en: 'Seamless CI/CD pipeline integration and persistent volume storage', fr: 'Intégration CI/CD et volumes de stockage persistants' },
         ],
         productRoute: '/product/managed_kubernetes',
         platformUrl: 'https://kubernetes.clouds2africa.com/',
         platformLabel: { pt: 'Aceder à Plataforma Kubernetes', en: 'Go to Kubernetes Platform', fr: 'Accéder à la Plateforme Kubernetes' },
-        accordionHeader: { pt: 'Arquitetura Kubernetes', en: 'Kubernetes Architecture', fr: 'Architecture Kubernetes' },
+        accordionHeader: { pt: 'Arquitectura Kubernetes', en: 'Kubernetes Architecture', fr: 'Architecture Kubernetes' },
         accordions: [
           {
             title: { pt: 'Control Plane Gerido & Segurança RBAC', en: 'Managed Control Plane & RBAC Security', fr: 'Control Plane Managé & Sécurité RBAC' },
             description: {
-              pt: 'A equipa da Angola Cables assegura a disponibilidade do control plane, backups de etcd, atualizações de versão e controlo granular de acesso.',
+              pt: 'A equipa da Angola Cables assegura a disponibilidade do control plane, backups de etcd, actualizações de versão e controlo granular de acesso.',
               en: 'Angola Cables engineers operate control plane availability, etcd backups, version upgrades, and fine-grained access policies.',
               fr: 'Nos équipes assurent la disponibilité du control plane, les sauvegardes etcd et le contrôle d’accès.',
             },
             bullets: [
               { pt: 'Isolamento de namespaces e controlo de acesso RBAC', en: 'Namespace isolation and fine-grained RBAC access control', fr: 'Isolation par namespace et contrôle d’accès RBAC' },
-              { pt: 'Atualizações contínuas de segurança sem downtime', en: 'Rolling security updates with zero workload downtime', fr: 'Mises à jour de sécurité progressives sans interruption' },
+              { pt: 'Actualizações contínuas de segurança sem downtime', en: 'Rolling security updates with zero workload downtime', fr: 'Mises à jour de sécurité progressives sans interruption' },
             ],
           },
           {
@@ -260,7 +260,7 @@ export class CloudservicesComponent {
           {
             title: { pt: 'Block & File Storage (NVMe / SSD)', en: 'Block & File Storage (NVMe / SSD)', fr: 'Stockage Bloc & Fichier (NVMe / SSD)' },
             description: {
-              pt: 'Volumes de elevada performance e baixo tempo de resposta desenhados para bases de dados críticas, ERPs e aplicações transacionais.',
+              pt: 'Volumes de elevada performance e baixo tempo de resposta desenhados para bases de dados críticas, ERPs e aplicações transaccionais.',
               en: 'High-IOPS, low-latency block and file volumes engineered for mission-critical databases, ERPs, and transactional apps.',
               fr: 'Volumes bloc et fichier hautes IOPS conçus pour bases de données critiques et ERP.',
             },
