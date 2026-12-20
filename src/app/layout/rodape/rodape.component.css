@@ -682,7 +682,7 @@
     .ac-footer-container { width: calc(100% - 24px); padding: 36px 0 28px; gap: 24px; }
     .ac-footer-grid { grid-template-columns: 1fr; gap: 28px; }
     .ac-footer-logo { width: 152px; }
-    .ac-cta-pill { width: 100%; height: 42px; box-sizing: border-box; }
+    .ac-cta-pill { width: auto; height: 38px; padding: 0 18px; font-size: 0.82rem; box-sizing: border-box; }
     .ac-footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 18px; }
     .ac-policies-dialog-host { width: calc(100vw - 24px); max-width: calc(100vw - 24px); max-height: 90vh; }
     .ac-policies-dialog { border-radius: 18px; max-height: 90vh; }

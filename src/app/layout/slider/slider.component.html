@@ -6,7 +6,15 @@
         <img [src]="slide.mapSrc" width="1800" height="1200" [alt]="slide.titleKey | translate" class="sl-map-img"
           [attr.loading]="idx === 0 ? 'eager' : 'lazy'"
           [attr.fetchpriority]="idx === 0 ? 'high' : 'auto'"
-          [attr.decoding]="idx === 0 ? 'sync' : 'async'" />
+          [attr.decoding]="idx === 0 ? 'sync' : 'async'"
+          (load)="markSlideLoaded(idx)"
+          (error)="markSlideLoaded(idx)" />
+      </div>
+    }
+
+    @if (isActiveSlideLoading()) {
+      <div class="sl-loader" role="status" aria-busy="true" aria-label="A carregar mapa">
+        <span class="sl-spin" aria-hidden="true"></span>
       </div>
     }
 

@@ -5,32 +5,82 @@
 <div class="home-band">
   @defer (on viewport; prefetch on idle) {
     <app-angolacables></app-angolacables>
-  } @placeholder {
-    <div class="home-ph home-ph-light" style="min-height: 460px" aria-hidden="true"></div>
+  } @placeholder (minimum 120ms) {
+    <div class="sk-band sk-dark" style="min-height: 460px" aria-hidden="true">
+      <div class="uk-container sk-split">
+        <div class="sk-col">
+          <div class="sk-pill"></div>
+          <div class="sk-bar sk-w80 sk-h32"></div>
+          <div class="sk-bar sk-w65"></div>
+          <div class="sk-bar sk-w55"></div>
+        </div>
+        <div class="sk-box sk-h280"></div>
+      </div>
+    </div>
+  } @loading (after 100ms; minimum 250ms) {
+    <div class="sk-band sk-dark sk-center" style="min-height: 460px" role="status" aria-busy="true">
+      <span class="ac-spin" aria-hidden="true"></span>
+    </div>
   }
 </div>
 
 <div class="home-band">
   @defer (on viewport; prefetch on idle) {
     <app-numeros></app-numeros>
-  } @placeholder {
-    <div class="home-ph home-ph-dark" style="min-height: 280px" aria-hidden="true"></div>
+  } @placeholder (minimum 120ms) {
+    <div class="sk-band sk-dark" style="min-height: 280px" aria-hidden="true">
+      <div class="uk-container sk-grid-6">
+        @for (n of [1,2,3,4,5,6]; track n) {
+          <div class="sk-box sk-h120"></div>
+        }
+      </div>
+    </div>
+  } @loading (after 100ms; minimum 250ms) {
+    <div class="sk-band sk-dark sk-center" style="min-height: 280px" role="status" aria-busy="true">
+      <span class="ac-spin" aria-hidden="true"></span>
+    </div>
   }
 </div>
 
 <div class="home-band">
   @defer (on viewport; prefetch on idle) {
     <app-certificacoes></app-certificacoes>
-  } @placeholder {
-    <div class="home-ph home-ph-light" style="min-height: 360px" aria-hidden="true"></div>
+  } @placeholder (minimum 120ms) {
+    <div class="sk-band sk-dark" style="min-height: 360px" aria-hidden="true">
+      <div class="uk-container sk-stack">
+        <div class="sk-bar sk-w40 sk-h28"></div>
+        <div class="sk-grid-3">
+          <div class="sk-box sk-h120"></div>
+          <div class="sk-box sk-h120"></div>
+          <div class="sk-box sk-h120"></div>
+        </div>
+      </div>
+    </div>
+  } @loading (after 100ms; minimum 250ms) {
+    <div class="sk-band sk-dark sk-center" style="min-height: 360px" role="status" aria-busy="true">
+      <span class="ac-spin" aria-hidden="true"></span>
+    </div>
   }
 </div>
 
 <div class="home-band">
   @defer (on viewport; prefetch on idle) {
     <app-telcables></app-telcables>
-  } @placeholder {
-    <div class="home-ph home-ph-dark" style="min-height: 460px" aria-hidden="true"></div>
+  } @placeholder (minimum 120ms) {
+    <div class="sk-band sk-dark" style="min-height: 440px" aria-hidden="true">
+      <div class="uk-container sk-stack">
+        <div class="sk-bar sk-w40 sk-h28"></div>
+        <div class="sk-grid-3">
+          <div class="sk-box sk-h150"></div>
+          <div class="sk-box sk-h150"></div>
+          <div class="sk-box sk-h150"></div>
+        </div>
+      </div>
+    </div>
+  } @loading (after 100ms; minimum 250ms) {
+    <div class="sk-band sk-dark sk-center" style="min-height: 440px" role="status" aria-busy="true">
+      <span class="ac-spin" aria-hidden="true"></span>
+    </div>
   }
 </div>
 
@@ -39,47 +89,112 @@
 <div class="home-band">
   @defer (on viewport; prefetch on idle) {
     <app-ad></app-ad>
-  } @placeholder {
-    <div class="home-ph home-ph-light" style="min-height: 420px" aria-hidden="true"></div>
+  } @placeholder (minimum 120ms) {
+    <div class="sk-band sk-light" style="min-height: 420px" aria-hidden="true">
+      <div class="uk-container">
+        <div class="sk-box sk-box-l sk-h320"></div>
+      </div>
+    </div>
+  } @loading (after 100ms; minimum 250ms) {
+    <div class="sk-band sk-light sk-center" style="min-height: 420px" role="status" aria-busy="true">
+      <span class="ac-spin ac-spin-l" aria-hidden="true"></span>
+    </div>
   }
 </div>
 
 <div class="home-band">
   @defer (on viewport; prefetch on idle) {
     <app-eventos></app-eventos>
-  } @placeholder {
-    <div class="home-ph home-ph-dark" style="min-height: 520px" aria-hidden="true"></div>
+  } @placeholder (minimum 120ms) {
+    <div class="sk-band sk-dark" style="min-height: 520px" aria-hidden="true">
+      <div class="uk-container sk-stack">
+        <div class="sk-bar sk-w40 sk-h28"></div>
+        <div class="sk-grid-3">
+          <div class="sk-box sk-h280"></div>
+          <div class="sk-box sk-h280"></div>
+          <div class="sk-box sk-h280"></div>
+        </div>
+      </div>
+    </div>
+  } @loading (after 100ms; minimum 250ms) {
+    <div class="sk-band sk-dark sk-center" style="min-height: 520px" role="status" aria-busy="true">
+      <span class="ac-spin" aria-hidden="true"></span>
+    </div>
   }
 </div>
 
 <div class="home-band">
   @defer (on viewport; prefetch on idle) {
     <app-parceiros></app-parceiros>
-  } @placeholder {
-    <div class="home-ph home-ph-light" style="min-height: 280px" aria-hidden="true"></div>
+  } @placeholder (minimum 120ms) {
+    <div class="sk-band sk-light" style="min-height: 280px" aria-hidden="true">
+      <div class="uk-container sk-stack sk-align-center">
+        <div class="sk-bar sk-bar-l sk-w30 sk-h28"></div>
+        <div class="sk-grid-6">
+          @for (p of [1,2,3,4,5,6]; track p) {
+            <div class="sk-box sk-box-l sk-h96"></div>
+          }
+        </div>
+      </div>
+    </div>
+  } @loading (after 100ms; minimum 250ms) {
+    <div class="sk-band sk-light sk-center" style="min-height: 280px" role="status" aria-busy="true">
+      <span class="ac-spin ac-spin-l" aria-hidden="true"></span>
+    </div>
   }
 </div>
 
 <div class="home-band">
   @defer (on viewport; prefetch on idle) {
     <app-blog></app-blog>
-  } @placeholder {
-    <div class="home-ph home-ph-light" style="min-height: 560px" aria-hidden="true"></div>
+  } @placeholder (minimum 120ms) {
+    <div class="sk-band sk-light" style="min-height: 560px" aria-hidden="true">
+      <div class="uk-container sk-stack">
+        <div class="sk-bar sk-bar-l sk-w40 sk-h28"></div>
+        <div class="sk-grid-3">
+          <div class="sk-box sk-box-l sk-h320"></div>
+          <div class="sk-box sk-box-l sk-h320"></div>
+          <div class="sk-box sk-box-l sk-h320"></div>
+        </div>
+      </div>
+    </div>
+  } @loading (after 100ms; minimum 250ms) {
+    <div class="sk-band sk-light sk-center" style="min-height: 560px" role="status" aria-busy="true">
+      <span class="ac-spin ac-spin-l" aria-hidden="true"></span>
+    </div>
   }
 </div>
 
 <div class="home-band">
   @defer (on viewport; prefetch on idle) {
     <app-ad2></app-ad2>
-  } @placeholder {
-    <div class="home-ph home-ph-dark" style="min-height: 320px" aria-hidden="true"></div>
+  } @placeholder (minimum 120ms) {
+    <div class="sk-band sk-light" style="min-height: 300px" aria-hidden="true">
+      <div class="uk-container">
+        <div class="sk-box sk-h200"></div>
+      </div>
+    </div>
+  } @loading (after 100ms; minimum 250ms) {
+    <div class="sk-band sk-light sk-center" style="min-height: 300px" role="status" aria-busy="true">
+      <span class="ac-spin ac-spin-l" aria-hidden="true"></span>
+    </div>
   }
 </div>
 
 <div class="home-band">
   @defer (on viewport; prefetch on idle) {
     <app-rodape></app-rodape>
-  } @placeholder {
-    <div class="home-ph home-ph-dark" style="min-height: 460px" aria-hidden="true"></div>
+  } @placeholder (minimum 120ms) {
+    <div class="sk-band sk-dark" style="min-height: 420px" aria-hidden="true">
+      <div class="uk-container sk-grid-3">
+        <div class="sk-box sk-h200"></div>
+        <div class="sk-box sk-h200"></div>
+        <div class="sk-box sk-h200"></div>
+      </div>
+    </div>
+  } @loading (after 100ms; minimum 250ms) {
+    <div class="sk-band sk-dark sk-center" style="min-height: 420px" role="status" aria-busy="true">
+      <span class="ac-spin" aria-hidden="true"></span>
+    </div>
   }
 </div>

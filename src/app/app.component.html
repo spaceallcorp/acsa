@@ -1,3 +1,8 @@
+<!-- Global Top Route Status Bar Loader -->
+<div class="ac-route-bar" [class.is-active]="navVisible()" role="progressbar" aria-label="A carregar página"
+  [attr.aria-valuenow]="navProgress()" aria-valuemin="0" aria-valuemax="100" [attr.aria-hidden]="!navVisible()">
+  <span class="ac-route-fill" [style.transform]="'scaleX(' + (navProgress() / 100) + ')'"></span>
+</div>
 
 <router-outlet></router-outlet>
 <app-cookies></app-cookies>

@@ -20,12 +20,10 @@
           @if (product.productCategory) {
             @if (categoryRoute) {
             <a class="badge-category badge-category--link" [routerLink]="categoryRoute">
-              <span class="badge-dot" aria-hidden="true"></span>
               {{ product.productCategory }}
             </a>
             } @else {
             <span class="badge-category">
-              <span class="badge-dot" aria-hidden="true"></span>
               {{ product.productCategory }}
             </span>
             }
@@ -177,7 +175,6 @@
     <section class="page-band features-band animate-fade-in-up">
       <div class="section-head section-head--row">
         <h2 class="section-title">{{ 'main_features_title' | translate }}</h2>
-        <span class="section-count">{{ product.features.length < 10 ? '0' + product.features.length : product.features.length }}</span>
       </div>
 
       <div class="features-grid">

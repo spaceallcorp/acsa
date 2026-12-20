@@ -126,7 +126,6 @@
             [attr.aria-pressed]="selectedItemIndex() === idx"
             (click)="selectItem(idx)"
             (mouseenter)="selectItem(idx)">
-            <span class="s-num">0{{ idx + 1 }}</span>
             <span class="s-row-text">
               <span class="s-row-title">{{ item.titleKey | translate }}</span>
               <span class="s-row-sub">{{ item.descKey | translate }}</span>
@@ -141,19 +140,19 @@
 
       <!-- Right Column: Rich Product Guide Spotlight Preview -->
       <article class="s-preview">
-        <div class="s-preview-media">
+        <div class="s-preview-media" [class.is-digital]="currentTab.id === 'ict'">
           @for (item of currentTab.items; track item.id; let idx = $index) {
             <img
               class="s-preview-img"
               [class.is-visible]="selectedItemIndex() === idx"
               [src]="item.image"
+              [style.object-position]="item.imagePosition || '50% 50%'"
               [alt]="item.titleKey | translate"
               loading="lazy">
           }
           <div class="s-preview-scrim" aria-hidden="true"></div>
           <div class="s-preview-top">
-            <span class="s-preview-tag"><span class="s-dot" aria-hidden="true"></span>{{ currentTab.labelKey | translate }}</span>
-            <span class="s-preview-count">0{{ selectedItemIndex() + 1 }} / 0{{ currentTab.items.length }}</span>
+            <span class="s-preview-tag">{{ currentTab.labelKey | translate }}</span>
           </div>
         </div>
 

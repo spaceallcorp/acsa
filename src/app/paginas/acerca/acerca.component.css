@@ -123,7 +123,7 @@
 .a-sh-chart { padding: 20px; border-radius: 18px; background: #f8fafc; border: 1px solid var(--ln); }
 .a-ldr { position: relative; border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid var(--ln); box-shadow: var(--sh); transition: var(--e); }
 .a-ldr:hover { transform: translateY(-4px); border-color: var(--c); }
-.a-ldr-med { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--n); }
+.a-ldr-med { position: relative; aspect-ratio: 3/4; overflow: hidden; background: radial-gradient(75% 68% at 50% 24%, #0d2556, #040c24 70%, #02071a); }
 .a-ldr-img { object-position: top center; transition: transform .5s ease; }
 .a-ldr:hover .a-ldr-img { transform: scale(1.04); }
 .a-ldr-ov { background: linear-gradient(180deg, transparent 36%, rgba(4, 12, 38, .82) 72%, rgba(2, 7, 26, .97)); }
@@ -151,7 +151,7 @@
 .a-dlg-host::backdrop { background: rgba(2, 6, 22, .78); backdrop-filter: blur(8px); }
 .a-dlg { width: 100%; max-height: min(86vh, 720px); overflow: hidden; border-radius: 22px; background: radial-gradient(65% 45% at 12% 0%, var(--c14), transparent 62%), linear-gradient(165deg, #071132, #040921); border: 1px solid var(--c36); box-shadow: var(--shd); color: #f8fafc; }
 .a-dlg-hd { padding: 20px 24px 16px; border-bottom: 1px solid var(--w8); flex-shrink: 0; }
-.a-dlg-av { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; object-position: top center; border: 1px solid var(--c36); flex-shrink: 0; }
+.a-dlg-av { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; object-position: top center; background: radial-gradient(75% 68% at 50% 24%, #0d2556, #02071a); border: 1px solid var(--c36); flex-shrink: 0; }
 .a-dlg-n { color: #fff; font: 800 1.18rem/1.2 inherit; }
 .a-dlg-bd { padding: 22px 24px; overflow-y: auto; overscroll-behavior: contain; color: var(--t8); font: 400 .94rem/1.75 inherit; }
 :host ::ng-deep .a-dlg-bd p { margin: 0 0 1em !important; color: var(--t8); }

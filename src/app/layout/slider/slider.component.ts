@@ -45,6 +45,7 @@ export class SliderComponent implements OnDestroy {
   readonly activeIndex = signal(0);
   readonly activeModalId = signal<CableId | null>(null);
   readonly activeRegion = signal<RegionId>('america');
+  readonly loadedSlides = signal<Record<number, boolean>>({});
 
   readonly slides: readonly CableSlide[] = [
     {
@@ -194,6 +195,7 @@ export class SliderComponent implements OnDestroy {
   ];
 
   readonly activeSlide = computed(() => this.slides[this.activeIndex()]);
+  readonly isActiveSlideLoading = computed(() => !this.loadedSlides()[this.activeIndex()]);
   readonly activeModalSlide = computed(() => {
     const id = this.activeModalId();
     return id ? this.slides.find((s) => s.id === id) ?? null : null;
@@ -201,6 +203,11 @@ export class SliderComponent implements OnDestroy {
   readonly activeRegionData = computed(
     () => this.regions.find((r) => r.id === this.activeRegion()) ?? this.regions[0],
   );
+
+  markSlideLoaded(index: number): void {
+    if (this.loadedSlides()[index]) return;
+    this.loadedSlides.update((map) => ({ ...map, [index]: true }));
+  }
 
   selectSlide(index: number): void {
     this.activeIndex.set(index);

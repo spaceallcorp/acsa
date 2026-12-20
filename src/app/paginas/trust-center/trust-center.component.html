@@ -252,7 +252,7 @@
         <div class="tc-bar">
           @for (slide of cert.slides; track slide; let idx = $index) {
             <button type="button" class="tc-tab" [class.on]="activeSlideIndex() === idx" (click)="goToSlide(idx)">
-              0{{ idx + 1 }}
+              {{ idx + 1 }}
             </button>
           }
         </div>

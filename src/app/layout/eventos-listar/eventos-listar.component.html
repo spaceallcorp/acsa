@@ -31,9 +31,10 @@
       </div>
     }
   } @else {
-    <!-- Optional loading state if needed -->
-    <div class="uk-text-center">
-      <div uk-spinner></div>
+    <div class="el-skel-grid" role="status" aria-busy="true" aria-label="A carregar eventos">
+      <div class="el-skel-card"></div>
+      <div class="el-skel-card"></div>
+      <div class="el-skel-card"></div>
     </div>
   }
 </div>

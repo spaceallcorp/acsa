@@ -186,12 +186,12 @@ export class AcercaComponent implements AfterViewInit, OnDestroy {
       linkedin: 'https://www.linkedin.com/in/artur-mendes-0023ba',
     },
     {
-      id: 'fernando',
-      nameKey: 'equipa.fernando_fernandes.name',
-      positionKey: 'equipa.fernando_fernandes.position',
-      bioKey: 'equipa.fernando_fernandes.bio',
-      image: '/img/equipa/fernando-fernandes-min.webp',
-      linkedin: 'https://www.linkedin.com/in/fernando-fernandes-677241a8/',
+      id: 'carlos',
+      nameKey: 'equipa.carlos_ferraz.name',
+      positionKey: 'equipa.carlos_ferraz.position',
+      bioKey: 'equipa.carlos_ferraz.bio',
+      image: '/img/equipa/carlos-ferraz.webp',
+      linkedin: 'https://www.linkedin.com/in/carlos-alexandre-dias-ferraz-3a650024/',
     },
     {
       id: 'sudhir',

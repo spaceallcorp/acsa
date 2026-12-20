@@ -23,6 +23,7 @@ export interface SolutionItem {
   readonly id: string;
   readonly productId?: string;
   readonly image: string;
+  readonly imagePosition?: string;
   readonly titleKey: string;
   readonly descKey: string;
   readonly longDescKey?: string;
@@ -279,6 +280,7 @@ export class ServicosComponent {
           id: 'cloud',
           productId: 'clouds2africa',
           image: 'img/clouds2africa-b.png',
+          imagePosition: '50% 30%',
           titleKey: 'cloud',
           descKey: 'cloud.desc',
           longDescKey: 'clouds2africa_descricao',
@@ -300,6 +302,7 @@ export class ServicosComponent {
           id: 'web-hosting',
           productId: 'host2africa',
           image: 'img/host2africa-b.png',
+          imagePosition: '50% 30%',
           titleKey: 'web-hosting',
           descKey: 'web-hosting.desc',
           longDescKey: 'host2africa_descricao',
@@ -321,6 +324,7 @@ export class ServicosComponent {
           id: 'kubernetes',
           productId: 'managed_kubernetes',
           image: 'img/servicos/kubernetes.webp',
+          imagePosition: '50% 50%',
           titleKey: 'kubernetes',
           descKey: 'kubernetes.desc',
           longDescKey: 'kubernetes_descricao',
@@ -342,6 +346,7 @@ export class ServicosComponent {
           id: 'ai',
           productId: 'go4ai',
           image: 'img/go4ai.png',
+          imagePosition: '50% 26%',
           titleKey: 'ai',
           descKey: 'ai.desc',
           guideUrl: 'https://go4ai.io/',

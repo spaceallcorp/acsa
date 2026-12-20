@@ -52,6 +52,26 @@
   display: block;
 }
 
+.sl-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(11, 36, 76, .45), #02071a 78%);
+}
+.sl-spin {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid rgba(40, 193, 253, .22);
+  border-top-color: var(--c);
+  animation: slSpin .75s linear infinite;
+}
+@keyframes slSpin { to { transform: rotate(360deg); } }
+
 .map-vignette {
   position: absolute;
   inset: 0;
