@@ -70,6 +70,11 @@ export class ArtigoComponent implements OnInit, OnDestroy {
         this.loading.set(false);
         if (!data) {
           this.notFound.set(true);
+          this.seo.update({
+            title: 'Artigo não encontrado | Angola Cables',
+            noindex: true,
+            path: `/artigo/${this.route.snapshot.params['id'] || ''}`,
+          });
           return;
         }
 
@@ -85,12 +90,24 @@ export class ArtigoComponent implements OnInit, OnDestroy {
 
         if (data.title) {
           const postId = this.route.snapshot.params['id'];
+          const rawDate = (data as any).createdAt;
+          let datePublished: string | undefined;
+          if (rawDate?.toDate) {
+            datePublished = rawDate.toDate().toISOString();
+          } else if (rawDate instanceof Date) {
+            datePublished = rawDate.toISOString();
+          } else if (typeof rawDate === 'string' && !Number.isNaN(Date.parse(rawDate))) {
+            datePublished = new Date(rawDate).toISOString();
+          }
+
           this.seo.update({
-            title: `${data.title} - Angola Cables`,
+            title: this.seo.formatTitle(data.title),
             description: (data as any).excerpt || (data as any).summary || data.content,
             image: data.imageUrl || (data as any).image || (data as any).coverImage,
             path: `/artigo/${postId}`,
             type: 'article',
+            authorName: data.author || undefined,
+            datePublished,
           });
         }
       });

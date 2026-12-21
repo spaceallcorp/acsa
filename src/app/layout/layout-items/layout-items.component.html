@@ -359,15 +359,15 @@
               <div class="logo-preview-grid">
                 <div class="logo-preview-item">
                   <span class="preview-label">Navbar Logo</span>
-                  <img [src]="item.navbarLogoUrl" class="logo-img" alt="Navbar Logo">
+                  <img [src]="item.navbarLogoUrl" class="logo-img" alt="Navbar Logo" loading="lazy" decoding="async">
                 </div>
                 <div class="logo-preview-item">
                   <span class="preview-label">Footer Logo</span>
-                  <img [src]="item.footerLogoUrl" class="logo-img" alt="Footer Logo">
+                  <img [src]="item.footerLogoUrl" class="logo-img" alt="Footer Logo" loading="lazy" decoding="async">
                 </div>
                 <div class="logo-preview-item">
                   <span class="preview-label">Mobile Logo</span>
-                  <img [src]="item.mobileLogoUrl" class="logo-img" alt="Mobile Logo">
+                  <img [src]="item.mobileLogoUrl" class="logo-img" alt="Mobile Logo" loading="lazy" decoding="async">
                 </div>
               </div>
               <div class="item-actions-modern">
@@ -584,7 +584,7 @@
                 Partner logo URL is required
               </div>
               <img *ngIf="partnersForm.get('partnersLogo')?.value" [src]="partnersForm.get('partnersLogo')?.value"
-                class="preview-image-modern">
+                alt="Pré-visualização do logótipo do parceiro" class="preview-image-modern" loading="lazy" decoding="async">
             </div>
 
             <div class="form-group-modern">
@@ -623,7 +623,7 @@
             </div>
             <div *ngFor="let item of partners$ | async; let i = index" class="partner-card-modern">
               <div class="partner-logo-wrapper">
-                <img [src]="item.partnersLogo" [alt]="'Partner ' + (i+1)" class="partner-logo-modern">
+                <img [src]="item.partnersLogo" [alt]="'Partner ' + (i+1)" class="partner-logo-modern" loading="lazy" decoding="async">
               </div>
               <a [href]="item.partnerUrl" target="_blank" class="partner-link-modern">
                 Visit Website <span>→</span>
@@ -666,7 +666,7 @@
                   Fallback image URL is required (used while video loads or as a backup).
                 </div>
                 <img *ngIf="heroForm.get('imageUrl')?.value" [src]="heroForm.get('imageUrl')?.value"
-                  class="preview-image-modern hero-preview-modern" style="max-height: 100px; margin-top: 5px;">
+                  alt="Pré-visualização da imagem do slide" class="preview-image-modern hero-preview-modern" style="max-height: 100px; margin-top: 5px;" loading="lazy" decoding="async">
               </div>
 
               <!-- Background Video -->
@@ -689,7 +689,7 @@
                 <small style="color: #888; font-size: 11px;">Opcional: Imagem do evento a exibir no slide.</small>
 
                 <div *ngIf="heroForm.get('upEventImageUrl')?.value" style="margin-top: 5px;">
-                  <img [src]="heroForm.get('upEventImageUrl')?.value" class="preview-image-modern hero-preview-modern" style="max-height: 100px; border-radius: 4px;">
+                  <img [src]="heroForm.get('upEventImageUrl')?.value" alt="Pré-visualização do banner do evento" loading="lazy" decoding="async" class="preview-image-modern hero-preview-modern" style="max-height: 100px; border-radius: 4px;">
                 </div>
 
                 <label style="margin-top: 10px; display: block;">Upcoming Event Link / URL</label>
@@ -781,7 +781,7 @@
             </div>
             <div *ngFor="let item of heroSlides$ | async" class="hero-slide-modern">
               <div class="slide-preview">
-                <img [src]="item.imageUrl" [alt]="item.title" class="slide-image">
+                <img [src]="item.imageUrl" [alt]="item.title" class="slide-image" loading="lazy" decoding="async">
                 <div class="slide-overlay"></div>
                 <div class="slide-content">
                   <h4>{{ item.title }}</h4>

@@ -127,14 +127,10 @@
 .ad-eyebrow {
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(40, 193, 253, 0.14);
-  border: 1px solid rgba(40, 193, 253, 0.36);
   color: var(--cyan);
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
@@ -202,7 +198,6 @@
   max-height: clamp(82px, 10vw, 124px);
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 12px 26px rgba(0, 0, 16, 0.6));
 }
 
 /* Obsidian-Glass Slider Arrows */

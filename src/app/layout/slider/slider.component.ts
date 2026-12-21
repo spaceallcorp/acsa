@@ -1,4 +1,17 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, ViewChild, computed, inject, signal } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  OnDestroy,
+  PLATFORM_ID,
+  ViewChild,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 export type CableId = 'global' | 'monet' | 'sacs' | 'wacs';
@@ -7,6 +20,7 @@ export type RegionId = 'america' | 'europe' | 'africa';
 export interface CableSlide {
   readonly id: CableId;
   readonly mapSrc: string;
+  readonly mapSrcset?: string;
   readonly thumbSrc: string;
   readonly titleKey: string;
   readonly fiberKey?: string;
@@ -37,41 +51,49 @@ export interface RegionData {
   styleUrl: './slider.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SliderComponent implements OnDestroy {
+export class SliderComponent implements AfterViewInit, OnDestroy {
   private readonly translate = inject(TranslateService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
+  @ViewChild('slideshowSection') private slideshowSection?: ElementRef<HTMLElement>;
   @ViewChild('cableDialog') private cableDialog?: ElementRef<HTMLDialogElement>;
 
   readonly activeIndex = signal(0);
   readonly activeModalId = signal<CableId | null>(null);
   readonly activeRegion = signal<RegionId>('america');
   readonly loadedSlides = signal<Record<number, boolean>>({});
+  readonly inView = signal(true);
+  private readonly warmedSlides = signal<ReadonlySet<number>>(new Set([0]));
+  private preloadTimer: ReturnType<typeof setTimeout> | null = null;
 
   readonly slides: readonly CableSlide[] = [
     {
       id: 'global',
       mapSrc: '/img/mapas/angolacablesmapa-geral-032026.webp',
-      thumbSrc: '/img/buttons/global.png',
+      mapSrcset:
+        '/img/mapas/angolacablesmapa-geral-032026-800.webp 800w, /img/mapas/angolacablesmapa-geral-032026-1280.webp 1280w, /img/mapas/angolacablesmapa-geral-032026.webp 1920w',
+      thumbSrc: '/img/buttons/global.webp',
       titleKey: 'GLOBAL_NETWORK_TITLE',
     },
     {
       id: 'monet',
       mapSrc: '/img/mapas/angolacablesmapa-MONET-032026.webp',
-      thumbSrc: '/img/buttons/monet.png',
+      thumbSrc: '/img/buttons/monet.webp',
       titleKey: 'MONET',
       fiberKey: 'MONET_FIBER',
     },
     {
       id: 'sacs',
       mapSrc: '/img/mapas/angolacablesmapa-SACS-032026.webp',
-      thumbSrc: '/img/buttons/sacs.png',
+      thumbSrc: '/img/buttons/sacs.webp',
       titleKey: 'SACS',
       fiberKey: 'SACS_FIBER',
     },
     {
       id: 'wacs',
       mapSrc: '/img/mapas/angolacablesmapa-WACS-032026.webp',
-      thumbSrc: '/img/buttons/wacs.png',
+      thumbSrc: '/img/buttons/wacs.webp',
       titleKey: 'WACS',
       fiberKey: 'WACS_FIBER',
     },
@@ -204,23 +226,80 @@ export class SliderComponent implements OnDestroy {
     () => this.regions.find((r) => r.id === this.activeRegion()) ?? this.regions[0],
   );
 
+  ngAfterViewInit(): void {
+    if (!this.isBrowser) {
+      return;
+    }
+
+    const sectionEl = this.slideshowSection?.nativeElement;
+    if (sectionEl && typeof IntersectionObserver !== 'undefined') {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]) {
+            this.inView.set(entries[0].isIntersecting);
+          }
+        },
+        { rootMargin: '100px 0px' }
+      );
+      observer.observe(sectionEl);
+      this.destroyRef.onDestroy(() => observer.disconnect());
+    }
+
+    this.preloadTimer = setTimeout(() => {
+      this.preloadTimer = null;
+      this.preloadRemainingMaps();
+    }, 900);
+  }
+
+  isSlideWarmed(index: number): boolean {
+    return this.warmedSlides().has(index);
+  }
+
   markSlideLoaded(index: number): void {
     if (this.loadedSlides()[index]) return;
     this.loadedSlides.update((map) => ({ ...map, [index]: true }));
   }
 
   selectSlide(index: number): void {
+    this.markSlideWarmed(index);
     this.activeIndex.set(index);
   }
 
   prevSlide(): void {
     const len = this.slides.length;
-    this.activeIndex.set((this.activeIndex() - 1 + len) % len);
+    const next = (this.activeIndex() - 1 + len) % len;
+    this.markSlideWarmed(next);
+    this.activeIndex.set(next);
   }
 
   nextSlide(): void {
     const len = this.slides.length;
-    this.activeIndex.set((this.activeIndex() + 1) % len);
+    const next = (this.activeIndex() + 1) % len;
+    this.markSlideWarmed(next);
+    this.activeIndex.set(next);
+  }
+
+  private markSlideWarmed(index: number): void {
+    if (this.warmedSlides().has(index)) return;
+    this.warmedSlides.update((prev) => {
+      const next = new Set(prev);
+      next.add(index);
+      return next;
+    });
+  }
+
+  private preloadRemainingMaps(): void {
+    if (!this.isBrowser || typeof Image === 'undefined') return;
+    this.slides.forEach((slide, idx) => {
+      if (idx === 0 || this.warmedSlides().has(idx)) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        this.markSlideWarmed(idx);
+        this.markSlideLoaded(idx);
+      };
+      img.src = slide.mapSrc;
+    });
   }
 
   openCableModal(id: CableId): void {
@@ -265,6 +344,12 @@ export class SliderComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    document.body.style.overflow = '';
+    if (this.preloadTimer) {
+      clearTimeout(this.preloadTimer);
+      this.preloadTimer = null;
+    }
+    if (this.isBrowser) {
+      document.body.style.overflow = '';
+    }
   }
 }

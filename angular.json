@@ -30,11 +30,21 @@
                 "glob": "**/*",
                 "input": "node_modules/tinymce",
                 "output": "/tinymce/"
+              },
+              {
+                "glob": "uikit.min.js",
+                "input": "node_modules/uikit/dist/js",
+                "output": "/vendor/uikit/"
+              },
+              {
+                "glob": "uikit-icons.min.js",
+                "input": "node_modules/uikit/dist/js",
+                "output": "/vendor/uikit/"
               }
             ],
             "styles": [
-              "src/styles.css",
-              "node_modules/ngx-countries-dropdown/assets/styles.css"
+              "node_modules/uikit/dist/css/uikit.min.css",
+              "src/styles.css"
             ],
             "scripts": []
           },
@@ -48,8 +58,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "8kB",
-                  "maximumError": "16kB"
+                  "maximumWarning": "16kB",
+                  "maximumError": "24kB"
                 }
               ],
               "fileReplacements": [

@@ -26,11 +26,11 @@ export class RodapeComponent implements OnDestroy {
   }
 
   openPoliciesModal(): void {
+    this.policiesModalOpen.set(true);
     const dialog = this.policiesDialog?.nativeElement;
     if (dialog && !dialog.open) {
       dialog.showModal();
     }
-    this.policiesModalOpen.set(true);
     this.setBodyScrollLock(true);
   }
 

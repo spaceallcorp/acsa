@@ -39,14 +39,10 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--nl-kicker-bg, rgba(40, 193, 253, 0.12));
-  border: 1px solid var(--nl-kicker-border, rgba(40, 193, 253, 0.34));
   color: var(--nl-kicker-color, var(--cyan-ink));
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 

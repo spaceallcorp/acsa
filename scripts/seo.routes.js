@@ -1,6 +1,6 @@
 /**
- * Fonte única de verdade das 23 páginas públicas canónicas (https://angolacables.com).
- * Títulos optimizados (48–60 caracteres) e meta descriptions (138–158 caracteres)
+ * Fonte única de verdade das páginas públicas canónicas (https://angolacables.com).
+ * Títulos optimizados (42–60 caracteres) e meta descriptions (135–160 caracteres)
  * alinhados com o SeoService e app.routes.ts para consistência total entre pré-render e hidratação.
  */
 'use strict';
@@ -204,6 +204,85 @@ const routes = [
     '/contacto',
     'Contacte a Angola Cables | Vendas B2B e Suporte 24/7',
     'Fale com os especialistas da Angola Cables para soluções de IP Transit, cloud, colocation e cibersegurança, ou obtenha suporte técnico através do nosso NOC.',
+  ),
+
+  // Soluções Complementares, Conteúdo & Comunidade
+  page(
+    '/erp',
+    'Cloud2ERP: Gestão Empresarial na Cloud | Angola Cables',
+    'Cloud2ERP: solução ERP em cloud para gestão financeira, logística e operações, com implantação rápida, alta disponibilidade e suporte local.',
+    'service',
+    { priority: '0.8', changefreq: 'weekly' },
+  ),
+  page(
+    '/virtualizacao',
+    'Virtualização de Servidores e SD-WAN | Angola Cables',
+    'Virtualização de servidores, routers virtuais e SD-WAN com plataformas escaláveis, isolamento de cargas de trabalho e gestão centralizada.',
+    'service',
+    { priority: '0.8', changefreq: 'weekly' },
+  ),
+  page(
+    '/blog',
+    'Blog de Conectividade, Cloud e Segurança | Angola Cables',
+    'Artigos técnicos e análises da Angola Cables sobre conectividade global, cloud empresarial, data centers e cibersegurança.',
+    'webpage',
+    { priority: '0.8', changefreq: 'daily' },
+  ),
+  page(
+    '/noticias',
+    'Notícias e Comunicados | Angola Cables',
+    'Últimas notícias, anúncios corporativos e novidades da Angola Cables e do sector internacional das telecomunicações.',
+    'webpage',
+    { priority: '0.8', changefreq: 'daily' },
+  ),
+  page(
+    '/eventos',
+    'Eventos e Conferências | Angola Cables',
+    'Eventos, conferências e feiras internacionais de telecomunicações, cloud e data centers onde a Angola Cables marca presença.',
+    'webpage',
+    { priority: '0.75', changefreq: 'weekly' },
+  ),
+  page(
+    '/recrutamento',
+    'Carreiras e Recrutamento | Angola Cables',
+    'Oportunidades de carreira e vagas abertas na Angola Cables em Angola e nas operações internacionais.',
+    'webpage',
+    { priority: '0.75', changefreq: 'weekly' },
+  ),
+  page(
+    '/community-lists',
+    'BGP Community Lists (AS37468) | Angola Cables',
+    'Documentação técnica das BGP Community Lists da rede AS37468 da Angola Cables para engenharia de tráfego, peering e blackhole.',
+    'webpage',
+    { priority: '0.7', changefreq: 'monthly' },
+  ),
+  page(
+    '/artigos',
+    'Artigos Técnicos e Guias | Angola Cables',
+    'Guias práticos e artigos técnicos sobre IP Transit, cibersegurança, cloud empresarial e infra-estrutura de rede.',
+    'webpage',
+    { priority: '0.75', changefreq: 'weekly' },
+  ),
+  page(
+    '/artigos/ip-transit-chave',
+    'IP Transit: O que é e Como Escolher | Angola Cables',
+    'Guia completo sobre IP Transit: estrutura da Internet, peering vs trânsito, BGP, RPKI e critérios para escolher rotas redundantes.',
+    'article',
+    { priority: '0.75', changefreq: 'monthly', image: `${SITE_URL}/img/banner-iptransit.webp` },
+  ),
+  page(
+    '/artigos/ciberseguranca',
+    'Cibersegurança para Redes Empresariais | Angola Cables',
+    'Boas práticas de cibersegurança para proteger redes e aplicações empresariais contra ataques DDoS, ransomware e indisponibilidade.',
+    'article',
+    { priority: '0.75', changefreq: 'monthly', image: `${SITE_URL}/img/produtos/seguranca-hero.jpg` },
+  ),
+  page(
+    '/artigos/cloud2-como-montar',
+    'Clouds2Africa: Como Montar a Sua Cloud | Angola Cables',
+    'Passo a passo prático para criar máquinas virtuais, instalar Nginx e hospedar aplicações na plataforma Clouds2Africa da Angola Cables.',
+    'article',
+    { priority: '0.75', changefreq: 'monthly', image: `${SITE_URL}/img/banner-cloud-2.webp` },
   ),
 ];
 

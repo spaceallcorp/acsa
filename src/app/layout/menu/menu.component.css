@@ -1,6 +1,6 @@
 /* Angola Cables — Floating Obsidian-Glass Command Navigation */
 :host {
-    --bg: rgba(5, 11, 34, 0.86);
+    --bg: rgba(5, 11, 34, 0.92);
     --panel: #060d26;
     --card: rgba(15, 26, 62, 0.88);
     --hover: rgba(40, 193, 253, 0.16);
@@ -42,14 +42,16 @@
     margin: 0 auto;
     padding: 0 18px;
     background: radial-gradient(120% 180% at 50% -40%, rgba(40, 193, 253, 0.16), transparent 60%), var(--bg);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--bd);
     border-radius: 999px;
     box-shadow: 0 18px 42px -12px rgba(2, 6, 28, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     box-sizing: border-box;
     display: flex;
     align-items: center;
+    transform: translateZ(0);
+    will-change: transform;
 }
 
 .ac-navbar-inner {
@@ -556,26 +558,11 @@
     text-transform: uppercase;
 }
 
-.ac-pulse-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--c);
-    animation: acPulse 2.2s infinite;
-}
-
-@keyframes acPulse {
-    0% { box-shadow: 0 0 0 0 rgba(40, 193, 253, 0.65); }
-    70% { box-shadow: 0 0 0 7px rgba(40, 193, 253, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(40, 193, 253, 0); }
-}
-
 .ac-presence-title { color: #fff; font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
 .ac-presence-desc { color: var(--soft); font-size: 0.84rem; line-height: 1.6; }
 .ac-presence-list-wrap { padding: 22px; display: flex; align-items: center; }
 .ac-offices-grid { width: 100%; }
 .ac-office-chip { gap: 7px; padding: 10px 11px; border-radius: 12px; font-size: 0.82rem; font-weight: 600; }
-.ac-office-pin { color: var(--c); flex-shrink: 0; }
 
 /* Mobile Floating Bar & Drawer */
 .ac-mobile-nav { display: none; }
@@ -620,8 +607,6 @@
     height: 100dvh;
     padding: 0;
     background: radial-gradient(90% 40% at 100% 0%, rgba(40, 193, 253, 0.16), transparent 60%), #040921;
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
     border-left: 1px solid rgba(40, 193, 253, 0.22);
     border-radius: 22px 0 0 22px;
     box-shadow: -16px 0 48px rgba(0, 0, 0, 0.6);

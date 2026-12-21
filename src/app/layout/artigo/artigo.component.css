@@ -27,10 +27,10 @@
 .art-hero-inner { display: flex; flex-direction: column; gap: 18px; max-width: 960px; }
 .art-hero-top, .art-meta-group { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 
-.art-back-pill, .art-hero-badge, .art-meta-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(10px); }
+.art-back-pill, .art-meta-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(10px); }
 .art-back-pill { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2); color: #fff !important; font-size: .78rem; font-weight: 600; text-decoration: none !important; transition: var(--e); }
 .art-back-pill:hover { background: var(--c14); border-color: var(--c); color: var(--c) !important; transform: translateX(-2px); }
-.art-hero-badge { background: var(--c14); border: 1px solid var(--c40); color: var(--c); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.art-hero-badge { display: inline-flex; align-items: center; gap: 7px; color: var(--c); font-size: .74rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
 .art-hero-title { color: #fff; font-size: clamp(1.85rem, 3.8vw, 2.95rem); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; text-shadow: 0 8px 30px rgba(2, 7, 26, .45); }
 
 .art-meta-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .14); }

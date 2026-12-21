@@ -1,4 +1,15 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  PLATFORM_ID,
+  ViewChild,
+  inject,
+  signal,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 export interface PartnerItem {
@@ -15,8 +26,14 @@ export interface PartnerItem {
   styleUrl: './parceiros.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ParceirosComponent {
+export class ParceirosComponent implements AfterViewInit {
   private readonly translate = inject(TranslateService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  @ViewChild('partnersSection') private partnersSection?: ElementRef<HTMLElement>;
+
+  readonly inView = signal(false);
 
   readonly partners: readonly PartnerItem[] = [
     { id: 'akamai', name: 'Akamai', src: '/img/parceiros/akamai.png', url: 'https://www.akamai.com/' },
@@ -32,6 +49,28 @@ export class ParceirosComponent {
     { id: 'decix', name: 'DE-CIX', src: '/img/parceiros/decix.png', url: 'https://www.de-cix.net/' },
     { id: 'nexus', name: 'Nexusguard', src: '/img/parceiros/nexus.png', url: 'https://www.nexusguard.com/' },
   ];
+
+  ngAfterViewInit(): void {
+    if (!this.isBrowser) {
+      return;
+    }
+
+    const sectionEl = this.partnersSection?.nativeElement;
+    if (sectionEl && typeof IntersectionObserver !== 'undefined') {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]) {
+            this.inView.set(entries[0].isIntersecting);
+          }
+        },
+        { rootMargin: '150px 0px' }
+      );
+      observer.observe(sectionEl);
+      this.destroyRef.onDestroy(() => observer.disconnect());
+    } else {
+      this.inView.set(true);
+    }
+  }
 
   useLanguage(language: string): void {
     this.translate.use(language);

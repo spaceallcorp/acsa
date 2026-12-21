@@ -140,21 +140,21 @@ export class TrustCenterComponent implements OnDestroy {
   });
 
   readonly partnerCerts: readonly AssetBadge[] = [
-    { id: 'agence-numerique', name: 'Agence du Numérique en Santé', src: '/img/cert-parceiros/agence-numerique.png' },
-    { id: 'aicpa', name: 'AICPA SOC', src: '/img/cert-parceiros/aicpa.png' },
-    { id: 'aicpa1', name: 'AICPA SOC 2', src: '/img/cert-parceiros/aicpa1.png' },
-    { id: 'csa', name: 'Cloud Security Alliance', src: '/img/cert-parceiros/cloud-sercurity-alliance.png' },
-    { id: 'cyber-essentials', name: 'Cyber Essentials', src: '/img/cert-parceiros/cyber-essentials.png' },
-    { id: 'ens', name: 'Esquema Nacional de Seguridad (ENS)', src: '/img/cert-parceiros/ens.png' },
-    { id: 'eu-gdpr', name: 'EU GDPR', src: '/img/cert-parceiros/eu-gdpr.png' },
-    { id: 'hipaa', name: 'HIPAA Compliance', src: '/img/cert-parceiros/hipaa.png' },
-    { id: 'irap', name: 'IRAP Assessment', src: '/img/cert-parceiros/irap.png' },
-    { id: 'it', name: 'IT Security Standard', src: '/img/cert-parceiros/it.png' },
-    { id: 'nen-7510', name: 'NEN 7510', src: '/img/cert-parceiros/nen-7510.png' },
-    { id: 'part-iso2', name: 'Partner ISO Certification 1', src: '/img/cert-parceiros/part-iso2.png' },
-    { id: 'part-iso3', name: 'Partner ISO Certification 2', src: '/img/cert-parceiros/part-iso3.png' },
-    { id: 'part-iso4', name: 'Partner ISO Certification 3', src: '/img/cert-parceiros/part-iso4.png' },
-    { id: 'partner-iso', name: 'Partner ISO Certification 4', src: '/img/cert-parceiros/partner-iso.png' }
+    { id: 'agence-numerique', name: 'Agence du Numérique en Santé', src: '/img/cert-parceiros/agence-numerique.webp' },
+    { id: 'aicpa', name: 'AICPA SOC', src: '/img/cert-parceiros/aicpa.webp' },
+    { id: 'aicpa1', name: 'AICPA SOC 2', src: '/img/cert-parceiros/aicpa1.webp' },
+    { id: 'csa', name: 'Cloud Security Alliance', src: '/img/cert-parceiros/cloud-sercurity-alliance.webp' },
+    { id: 'cyber-essentials', name: 'Cyber Essentials', src: '/img/cert-parceiros/cyber-essentials.webp' },
+    { id: 'ens', name: 'Esquema Nacional de Seguridad (ENS)', src: '/img/cert-parceiros/ens.webp' },
+    { id: 'eu-gdpr', name: 'EU GDPR', src: '/img/cert-parceiros/eu-gdpr.webp' },
+    { id: 'hipaa', name: 'HIPAA Compliance', src: '/img/cert-parceiros/hipaa.webp' },
+    { id: 'irap', name: 'IRAP Assessment', src: '/img/cert-parceiros/irap.webp' },
+    { id: 'it', name: 'IT Security Standard', src: '/img/cert-parceiros/it.webp' },
+    { id: 'nen-7510', name: 'NEN 7510', src: '/img/cert-parceiros/nen-7510.webp' },
+    { id: 'part-iso2', name: 'Partner ISO Certification 1', src: '/img/cert-parceiros/part-iso2.webp' },
+    { id: 'part-iso3', name: 'Partner ISO Certification 2', src: '/img/cert-parceiros/part-iso3.webp' },
+    { id: 'part-iso4', name: 'Partner ISO Certification 3', src: '/img/cert-parceiros/part-iso4.webp' },
+    { id: 'partner-iso', name: 'Partner ISO Certification 4', src: '/img/cert-parceiros/partner-iso.webp' }
   ];
 
   readonly awards: readonly AssetBadge[] = [

@@ -1,0 +1,24 @@
+{
+  "name": "Angola Cables | Conectividade, Cloud e Data Centers",
+  "short_name": "Angola Cables",
+  "description": "Operador global de telecomunicações com cabos submarinos SACS, MONET e WACS, data centers, cloud e cibersegurança.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#02071a",
+  "theme_color": "#02071a",
+  "lang": "pt",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

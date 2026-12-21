@@ -74,13 +74,11 @@
               <button type="button" role="tab" class="tc-tab" [class.on]="activePillar() === 'all'"
                 [attr.aria-selected]="activePillar() === 'all'" (click)="selectPillar('all')">
                 <span>ISO</span>
-                <span class="tc-tab-n">6</span>
               </button>
               @for (pillar of pillars; track pillar.id) {
                 <button type="button" role="tab" class="tc-tab" [class.on]="activePillar() === pillar.id"
                   [attr.aria-selected]="activePillar() === pillar.id" (click)="selectPillar(pillar.id)">
                   <span>{{ pillar.titleKey | translate }}</span>
-                  <span class="tc-tab-n">{{ pillar.certs.length }}</span>
                 </button>
               }
             </div>
@@ -91,44 +89,18 @@
         <div class="tc-pillars" [class.tc-pillars-single]="activePillar() !== 'all'">
           @for (pillar of visiblePillars(); track pillar.id) {
             <article class="tc-pillar tc-col tc-gap20">
-              <header class="tc-pillar-hd tc-between">
-                <div class="tc-row tc-gap12 tc-min0">
-                  <span class="tc-pillar-ic" aria-hidden="true">
-                    @switch (pillar.icon) {
-                      @case ('quality') {
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <circle cx="12" cy="8" r="6" />
-                          <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
-                        </svg>
-                      }
-                      @case ('privacy') {
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <rect x="3" y="11" width="18" height="11" rx="2" />
-                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                        </svg>
-                      }
-                      @case ('security') {
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                          <path d="m9 12 2 2 4-4" />
-                        </svg>
-                      }
-                    }
-                  </span>
+              @if (activePillar() === 'all') {
+                <header class="tc-pillar-hd">
                   <h3 class="tc-pillar-t">{{ pillar.titleKey | translate }}</h3>
-                </div>
-                <span class="tc-pillar-cnt">{{ pillar.certs.length }} ISO</span>
-              </header>
+                </header>
+              }
 
               <div class="tc-cert-list" [class.tc-cert-list-2]="activePillar() !== 'all'">
                 @for (cert of pillar.certs; track cert.id) {
                   <button type="button" class="tc-cert-card tc-col" (click)="openCertModal(cert)"
                     [attr.aria-label]="cert.code + ' — ' + ('saiba.mais' | translate)">
                     <div class="tc-cert-media">
-                      <img [src]="cert.badge" [alt]="cert.code" class="tc-cert-img" loading="lazy" />
+                      <img [src]="cert.badge" [alt]="cert.code" class="tc-cert-img" width="160" height="160" loading="lazy" decoding="async" />
                     </div>
                     <div class="tc-cert-foot tc-between">
                       <span class="tc-cert-code">{{ cert.code }}</span>
@@ -161,7 +133,7 @@
       <div class="tc-partner-grid">
         @for (partner of partnerCerts; track partner.id) {
           <div class="tc-partner-tile" [title]="partner.name">
-            <img [src]="partner.src" [alt]="partner.name" class="tc-partner-img" loading="lazy" />
+            <img [src]="partner.src" [alt]="partner.name" class="tc-partner-img" width="140" height="80" loading="lazy" decoding="async" />
           </div>
         }
       </div>
@@ -188,14 +160,14 @@
           <div class="tc-marquee-group">
             @for (award of awards; track award.id) {
               <div class="tc-award-card">
-                <img [src]="award.src" [alt]="award.name" class="tc-award-img" loading="lazy" />
+                <img [src]="award.src" [alt]="award.name" class="tc-award-img" width="140" height="140" loading="lazy" decoding="async" />
               </div>
             }
           </div>
           <div class="tc-marquee-group" aria-hidden="true">
             @for (award of awards; track award.id + '-dup') {
               <div class="tc-award-card">
-                <img [src]="award.src" alt="" class="tc-award-img" loading="lazy" />
+                <img [src]="award.src" alt="" class="tc-award-img" width="140" height="140" loading="lazy" decoding="async" />
               </div>
             }
           </div>
@@ -237,7 +209,7 @@
         <div class="tc-dlg-frame">
           <img [src]="cert.slides[activeSlideIndex()]"
             [alt]="cert.code + ' (' + (activeSlideIndex() + 1) + '/' + cert.slides.length + ')'"
-            class="tc-dlg-img" />
+            class="tc-dlg-img" loading="lazy" decoding="async" />
         </div>
 
         <button type="button" class="tc-rnd tc-rnd-n tc-dlg-nav" (click)="nextSlide()" aria-label="Next">

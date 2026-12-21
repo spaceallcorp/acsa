@@ -1,5 +1,5 @@
 <!-- Featured Services Band -->
-<section class="tech-bg-single">
+<section #featuredBand class="tech-bg-single" [class.is-offscreen]="!featuredInView()">
   <!-- Animated Fiber-Optic Vector Pattern Lines -->
   <svg class="tech-vector-bg" viewBox="0 0 1440 460" preserveAspectRatio="none" aria-hidden="true">
     <defs>
@@ -51,11 +51,11 @@
     <div class="featured-cards-grid">
       @for (service of featuredServices; track service.id) {
         <article class="featured-card">
-          <img class="featured-card-bg" [src]="service.bgImage" [alt]="service.alt" loading="eager">
+          <img class="featured-card-bg" [src]="service.bgImage" [alt]="service.alt" width="640" height="420" loading="lazy" fetchpriority="low" decoding="async">
           <div class="featured-card-scrim" aria-hidden="true"></div>
           <div class="featured-card-body">
             <div class="featured-card-top">
-              <img class="featured-service-logo" [src]="service.logo" [alt]="service.alt">
+              <img class="featured-service-logo" [src]="service.logo" [alt]="service.alt" width="180" height="48" loading="lazy" decoding="async">
             </div>
             <div class="featured-card-bottom">
               <h2 class="featured-card-title">{{ service.titleKey | translate }}</h2>
@@ -84,6 +84,7 @@
 <!-- Solutions Switcher — Interactive Spotlight + Side List -->
 <section class="s-cat">
   <div class="uk-container">
+    <h2 class="ac-sr-only">{{ activeTab().labelKey | translate }}</h2>
     <div class="s-tabs-wrap">
       <div
         class="s-tabs"
@@ -125,7 +126,8 @@
             [class.is-selected]="selectedItemIndex() === idx"
             [attr.aria-pressed]="selectedItemIndex() === idx"
             (click)="selectItem(idx)"
-            (mouseenter)="selectItem(idx)">
+            (pointerenter)="onRowPointerEnter(idx, $event)"
+            (pointerleave)="cancelPendingHover()">
             <span class="s-row-text">
               <span class="s-row-title">{{ item.titleKey | translate }}</span>
               <span class="s-row-sub">{{ item.descKey | translate }}</span>
@@ -142,13 +144,16 @@
       <article class="s-preview">
         <div class="s-preview-media" [class.is-digital]="currentTab.id === 'ict'">
           @for (item of currentTab.items; track item.id; let idx = $index) {
-            <img
-              class="s-preview-img"
-              [class.is-visible]="selectedItemIndex() === idx"
-              [src]="item.image"
-              [style.object-position]="item.imagePosition || '50% 50%'"
-              [alt]="item.titleKey | translate"
-              loading="lazy">
+            @if (selectedItemIndex() === idx || isImageWarmed(item.image)) {
+              <img
+                class="s-preview-img"
+                [class.is-visible]="selectedItemIndex() === idx"
+                [src]="item.image"
+                [style.object-position]="item.imagePosition || '50% 50%'"
+                [alt]="item.titleKey | translate"
+                loading="eager"
+                decoding="async">
+            }
           }
           <div class="s-preview-scrim" aria-hidden="true"></div>
           <div class="s-preview-top">

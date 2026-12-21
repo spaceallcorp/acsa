@@ -6,10 +6,18 @@
   class="hero-section"
   [class.hero-section--with-metrics]="product.metrics && product.metrics.length > 0"
   [class.hero-section--no-cover]="!product.coverUrl"
-  [style.backgroundImage]="product.coverUrl ? 'url(' + product.coverUrl + ')' : null"
   role="banner"
   [attr.aria-label]="'hero_bg_aria_label' | translate:{ name: product.name }">
 
+  @if (product.coverUrl) {
+  <img
+    class="hero-bg-img"
+    [src]="product.coverUrl"
+    [alt]="product.name"
+    loading="eager"
+    fetchpriority="high"
+    decoding="sync" />
+  }
   <div class="hero-overlay" aria-hidden="true"></div>
 
   <div class="hero-content-wrapper">
@@ -78,7 +86,7 @@
 </header>
 }
 
-<main class="product-page" [class.product-page--no-hero]="!product">
+<main id="main-content" class="product-page" [class.product-page--no-hero]="!product">
   @if (isLoading) {
   <div class="loading-state" role="status">
     <div class="loading-spinner" aria-hidden="true"></div>
@@ -151,7 +159,7 @@
             class="media-img"
             [src]="product.featuredImageUrl"
             [alt]="product.name"
-            (error)="handleImageError($event)">
+            (error)="handleImageError($event)" loading="lazy" decoding="async">
           <span class="media-badge" aria-hidden="true">
             {{ 'comecar' | translate }} ↗
           </span>
@@ -162,7 +170,7 @@
             class="media-img"
             [src]="product.featuredImageUrl"
             [alt]="product.name"
-            (error)="handleImageError($event)">
+            (error)="handleImageError($event)" loading="lazy" decoding="async">
         </div>
         }
       </div>
@@ -266,10 +274,12 @@
           [attr.aria-label]="'view_details_of' | translate:{ name: relatedProduct.name }"
           (keydown.enter)="navigateToProduct(relatedProduct.id)">
           @if (relatedProduct.coverUrl) {
-          <div
+          <img
             class="related-card-bg"
-            [style.backgroundImage]="'url(' + relatedProduct.coverUrl + ')'"
-            aria-hidden="true"></div>
+            [src]="relatedProduct.coverUrl"
+            [alt]="relatedProduct.name"
+            loading="lazy"
+            decoding="async" />
           }
           <div class="related-card-overlay" aria-hidden="true"></div>
           <div class="related-card-body">

@@ -38,7 +38,7 @@
             <div class="ev-media">
               @if (evento.imageUrl) {
                 <img class="ev-img" [src]="evento.imageUrl" [alt]="evento.title || 'Imagem do evento'"
-                  loading="lazy" decoding="async" />
+                  width="640" height="400" loading="lazy" decoding="async" />
               } @else {
                 <div class="ev-fallback" aria-hidden="true">
                   <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -91,7 +91,7 @@
                       <div class="ev-media">
                         @if (evento.imageUrl) {
                           <img class="ev-img" [src]="evento.imageUrl" [alt]="evento.title || 'Imagem do evento'"
-                            loading="lazy" decoding="async" />
+                            width="640" height="400" loading="lazy" decoding="async" />
                         } @else {
                           <div class="ev-fallback" aria-hidden="true">
                             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"

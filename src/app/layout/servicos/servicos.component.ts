@@ -1,8 +1,20 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  PLATFORM_ID,
+  ViewChild,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { catchError, of } from 'rxjs';
+import { catchError, of, take } from 'rxjs';
 import { Produto, ProdutoMetric } from '../../models/products.model';
 import { ProductService } from '../../services/product.service';
 
@@ -57,16 +69,24 @@ export interface EnrichedSpotlight {
   styleUrl: './servicos.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ServicosComponent {
+export class ServicosComponent implements AfterViewInit {
   private readonly translate = inject(TranslateService);
   private readonly productService = inject(ProductService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  @ViewChild('featuredBand') private featuredBand?: ElementRef<HTMLElement>;
+
+  private lastScrollAt = 0;
+  private hoverTimer: ReturnType<typeof setTimeout> | null = null;
+  private preloadTimer: ReturnType<typeof setTimeout> | null = null;
+  private readonly preloadingImages = new Set<string>();
 
   readonly featuredServices: readonly FeaturedService[] = [
     {
       id: 'shields2africa',
       alt: 'Shields2Africa',
-      bgImage: 'img/shieldsbg.png',
+      bgImage: 'img/shieldsbg.webp',
       logo: 'img/shields2africa_logo.png',
       titleKey: 'sec_title',
       descKey: 'shields2africa_descricao',
@@ -77,7 +97,7 @@ export class ServicosComponent {
     {
       id: 'go4ai',
       alt: 'Go4AI',
-      bgImage: 'img/gpus.png',
+      bgImage: 'img/gpus.webp',
       logo: 'img/go4aibrand-branco-assinatura.png',
       titleKey: 'ai.infra',
       descKey: 'ai.desc',
@@ -88,7 +108,7 @@ export class ServicosComponent {
     {
       id: 'clouds2africa',
       alt: 'Clouds2Africa',
-      bgImage: 'img/cloud-soberana.png',
+      bgImage: 'img/cloud-soberana.webp',
       logo: 'img/clouds-banner.png',
       titleKey: 'infra2.title',
       descKey: 'cloud.desc',
@@ -369,6 +389,10 @@ export class ServicosComponent {
 
   readonly activeTabId = signal<string>(this.solutionTabs[0].id);
   readonly selectedItemIndex = signal<number>(0);
+  readonly featuredInView = signal<boolean>(true);
+  private readonly warmedImages = signal<ReadonlySet<string>>(
+    new Set([this.solutionTabs[0].items[0].image])
+  );
   private readonly currentLang = signal<string>(this.translate.currentLang || 'pt');
   private readonly productsById = signal<Map<string, Produto>>(new Map());
 
@@ -432,6 +456,7 @@ export class ServicosComponent {
     this.productService
       .getProducts()
       .pipe(
+        take(1),
         catchError(() => of([] as Produto[])),
         takeUntilDestroyed(this.destroyRef)
       )
@@ -444,15 +469,134 @@ export class ServicosComponent {
         }
         this.productsById.set(map);
       });
+
+    if (this.isBrowser) {
+      const onScroll = () => {
+        this.lastScrollAt = performance.now();
+        this.cancelPendingHover();
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      this.destroyRef.onDestroy(() => {
+        window.removeEventListener('scroll', onScroll);
+        this.cancelPendingHover();
+        if (this.preloadTimer) {
+          clearTimeout(this.preloadTimer);
+          this.preloadTimer = null;
+        }
+      });
+
+      this.scheduleTabPreload(this.solutionTabs[0]);
+    }
+  }
+
+  ngAfterViewInit(): void {
+    if (!this.isBrowser || !this.featuredBand || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          this.featuredInView.set(entry.isIntersecting);
+        }
+      },
+      { rootMargin: '120px 0px' }
+    );
+    observer.observe(this.featuredBand.nativeElement);
+    this.destroyRef.onDestroy(() => observer.disconnect());
   }
 
   selectTab(tabId: string): void {
+    this.cancelPendingHover();
     this.activeTabId.set(tabId);
     this.selectedItemIndex.set(0);
+    const tab = this.solutionTabs.find((t) => t.id === tabId);
+    if (tab) {
+      this.markImageWarmed(tab.items[0].image);
+      this.scheduleTabPreload(tab);
+    }
   }
 
   selectItem(index: number): void {
+    this.cancelPendingHover();
+    if (this.selectedItemIndex() === index) {
+      return;
+    }
     this.selectedItemIndex.set(index);
+    const item = this.activeTab().items[index];
+    if (item) {
+      this.markImageWarmed(item.image);
+    }
+  }
+
+  onRowPointerEnter(index: number, event: PointerEvent): void {
+    if (event.pointerType !== 'mouse') {
+      return;
+    }
+    if (this.isBrowser && performance.now() - this.lastScrollAt < 220) {
+      return;
+    }
+    if (this.selectedItemIndex() === index) {
+      return;
+    }
+    this.cancelPendingHover();
+    this.hoverTimer = setTimeout(() => {
+      this.hoverTimer = null;
+      if (!this.isBrowser || performance.now() - this.lastScrollAt >= 220) {
+        this.selectItem(index);
+      }
+    }, 110);
+  }
+
+  cancelPendingHover(): void {
+    if (this.hoverTimer) {
+      clearTimeout(this.hoverTimer);
+      this.hoverTimer = null;
+    }
+  }
+
+  isImageWarmed(src: string): boolean {
+    return this.warmedImages().has(src);
+  }
+
+  private markImageWarmed(src: string): void {
+    if (this.warmedImages().has(src)) {
+      return;
+    }
+    this.warmedImages.update((prev) => {
+      const next = new Set(prev);
+      next.add(src);
+      return next;
+    });
+  }
+
+  private scheduleTabPreload(tab: SolutionTab): void {
+    if (!this.isBrowser || typeof Image === 'undefined') {
+      return;
+    }
+    if (this.preloadTimer) {
+      clearTimeout(this.preloadTimer);
+    }
+    this.preloadTimer = setTimeout(() => {
+      this.preloadTimer = null;
+      for (const item of tab.items) {
+        if (this.warmedImages().has(item.image) || this.preloadingImages.has(item.image)) {
+          continue;
+        }
+        this.preloadingImages.add(item.image);
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          this.preloadingImages.delete(item.image);
+          this.markImageWarmed(item.image);
+        };
+        img.onerror = () => {
+          this.preloadingImages.delete(item.image);
+        };
+        img.src = item.image;
+      }
+    }, 350);
   }
 
   useLanguage(language: string): void {

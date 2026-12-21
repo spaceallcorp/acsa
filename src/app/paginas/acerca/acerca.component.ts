@@ -8,7 +8,6 @@ import { RodapeComponent } from '../../layout/rodape/rodape.component';
 interface SectionNavItem {
   id: string;
   labelKey: string;
-  icon: 'history' | 'values' | 'shareholders' | 'leadership' | 'csr';
 }
 
 interface CorporateKpi {
@@ -57,11 +56,11 @@ export class AcercaComponent implements AfterViewInit, OnDestroy {
   ];
 
   readonly sectionNav: readonly SectionNavItem[] = [
-    { id: 'historia', labelKey: 'historia', icon: 'history' },
-    { id: 'valores', labelKey: 'empresa.valores.title', icon: 'values' },
-    { id: 'accionistas', labelKey: 'accionistas', icon: 'shareholders' },
-    { id: 'lideranca', labelKey: 'lideranca', icon: 'leadership' },
-    { id: 'responsabilidade-social', labelKey: 'responsabilidade.social', icon: 'csr' },
+    { id: 'historia', labelKey: 'historia' },
+    { id: 'valores', labelKey: 'empresa.valores.title' },
+    { id: 'accionistas', labelKey: 'accionistas' },
+    { id: 'lideranca', labelKey: 'lideranca' },
+    { id: 'responsabilidade-social', labelKey: 'responsabilidade.social' },
   ];
 
   readonly activeSection = signal<string>('historia');

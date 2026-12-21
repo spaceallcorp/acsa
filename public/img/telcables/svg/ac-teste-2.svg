@@ -6,23 +6,18 @@
         stroke: #28c1fd;
         stroke-width: 1.5px;
       }
-
       .cls-1, .cls-2 {
         fill: none;
       }
-
       .cls-3 {
         fill: #12124f;
       }
-
       .cls-4 {
         fill: #fff;
       }
-
       .cls-5 {
         fill: #cf1339;
       }
-
       .cls-6 {
         fill: #fccd00;
         fill-rule: evenodd;

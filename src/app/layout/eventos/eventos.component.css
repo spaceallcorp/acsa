@@ -53,30 +53,11 @@
   align-items: center;
   gap: 8px;
   width: fit-content;
-  padding: 5px 13px;
-  border-radius: 999px;
-  background: var(--c12);
-  border: 1px solid var(--c36);
   color: var(--c);
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-}
-
-.ev-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--c);
-  flex-shrink: 0;
-  animation: evPulse 2.2s infinite;
-}
-
-@keyframes evPulse {
-  0% { box-shadow: 0 0 0 0 rgba(40, 193, 253, 0.65); }
-  70% { box-shadow: 0 0 0 7px rgba(40, 193, 253, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(40, 193, 253, 0); }
 }
 
 .ev-title {
@@ -177,6 +158,7 @@
 .ev-img {
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 10;
   max-height: 440px;
   display: block;
   object-fit: cover;
@@ -293,7 +275,6 @@
   color: #fff;
   cursor: pointer;
   box-shadow: 0 10px 26px rgba(0, 0, 16, 0.55);
-  backdrop-filter: blur(8px);
   transition: background-color var(--ease), border-color var(--ease), color var(--ease), box-shadow var(--ease);
 }
 
@@ -420,7 +401,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ev-dot, .ev-skeleton { animation: none; }
+  .ev-skeleton { animation: none; }
   .ev-card, .ev-card::before, .ev-img, .ev-card-title, .ev-cta, .ev-nav, .ev-arr, .ev-ext-badge, .ev-ext,
   :host ::ng-deep .ev-dots > li > a { transition: none; }
 }

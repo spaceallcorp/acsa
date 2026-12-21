@@ -5,7 +5,7 @@
         @for (painel of paineis; track painel.id) {
           <div class="uk-transition-toggle" tabindex="0">
             <div class="uk-panel uk-text-center">
-              <img class="border-2" [src]="painel.imageUrl" alt="Imagem do painel" />
+              <img class="border-2" [src]="painel.imageUrl" alt="Imagem do painel" loading="lazy" decoding="async" />
               <div class="overlay">
                 @if (painel.painelUrl) {
                   <a [href]="painel.painelUrl" target="_blank" rel="noopener">

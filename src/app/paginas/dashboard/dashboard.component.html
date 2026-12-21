@@ -3,8 +3,8 @@
 <header class="fundo-cabecalho">
   <div class="conteudo-cabecalho uk-margin-medium-top">
     <div class="uk-container uk-padding">
-      <img class="logo-cabecalho-pagina" src="img/layout/logo-cabecalho-pagina.png" alt="Logo">
-      <h4 class="texto-subtitulo">{{ 'dashboard-welcome' | translate }}</h4>
+      <img class="logo-cabecalho-pagina" src="img/layout/logo-cabecalho-pagina.png" width="100" height="100" alt="Angola Cables" decoding="async">
+      <p class="texto-subtitulo">{{ 'dashboard-welcome' | translate }}</p>
       <h1 class="texto-titulo">{{ 'dashboard-titulo' | translate }}</h1>
     </div>
   </div>
@@ -22,7 +22,7 @@
         <div class="uk-flex uk-card-default  uk-padding-small uk-border-pill uk-flex-middle uk-margin-small-right">
           <!-- Profile Picture / Fallback Avatar -->
           @if (user.photoURL) {
-          <img [src]="user.photoURL" alt="Profile picture" class="uk-border-circle uk-margin-small-right"
+          <img [src]="user.photoURL" width="32" height="32" alt="Foto de perfil" loading="lazy" decoding="async" class="uk-border-circle uk-margin-small-right"
             style="width: 32px; height: 32px; object-fit: cover;" />
           } @else {
           <!-- Fallback icon if no photoURL exists -->
@@ -124,9 +124,9 @@
     <div class="uk-animation-fade">
       <div class="uk-card uk-card-body">
         <app-noticias-postar></app-noticias-postar>
-        <h3 class="uk-heading-line uk-text-center uk-margin-medium-top">
+        <h2 class="uk-heading-line uk-h3 uk-text-center uk-margin-medium-top">
           <span>Notícias publicadas</span>
-        </h3>
+        </h2>
         <app-noticias-listar></app-noticias-listar>
       </div>
     </div>
@@ -137,9 +137,9 @@
     <div class="uk-animation-fade">
       <div class="uk-card uk-card-body">
         <app-vagas-criar></app-vagas-criar>
-        <h3 class="uk-heading-line uk-text-center uk-margin-medium-top">
+        <h2 class="uk-heading-line uk-h3 uk-text-center uk-margin-medium-top">
           <span>Vagas Abertas</span>
-        </h3>
+        </h2>
         <app-vagas-listar></app-vagas-listar>
       </div>
     </div>
@@ -150,9 +150,9 @@
     <div class="uk-animation-fade">
       <div class="uk-card uk-card-body">
         <app-eventos-postar></app-eventos-postar>
-        <h3 class="uk-heading-line uk-text-center uk-margin-medium-top">
+        <h2 class="uk-heading-line uk-h3 uk-text-center uk-margin-medium-top">
           <span>Eventos Publicados</span>
-        </h3>
+        </h2>
         <app-eventos-listar></app-eventos-listar>
       </div>
     </div>
@@ -163,9 +163,9 @@
     <div class="uk-animation-fade">
       <div class="uk-card uk-card-body">
         <app-paineis-postar></app-paineis-postar>
-        <h3 class="uk-heading-line uk-text-center uk-margin-medium-top">
+        <h2 class="uk-heading-line uk-h3 uk-text-center uk-margin-medium-top">
           <span>Painéis publicados</span>
-        </h3>
+        </h2>
         <app-paineis-listar></app-paineis-listar>
       </div>
     </div>
@@ -176,8 +176,6 @@
     <div class="uk-animation-fade">
       <div class="uk-card uk-card-body">
         <app-layout-items></app-layout-items>
-        <h3 class="uk-heading-line uk-text-center uk-margin-medium-top">
-        </h3>
       </div>
     </div>
     }

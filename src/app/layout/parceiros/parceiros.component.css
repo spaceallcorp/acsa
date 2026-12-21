@@ -12,6 +12,7 @@
 
 .pr-section {
   padding-block: clamp(44px, 5.5vw, 72px);
+  contain: layout paint;
   background: linear-gradient(180deg, var(--sf) 0%, #ffffff 100%);
   border-bottom: 1px solid var(--ln);
 }
@@ -33,13 +34,9 @@
 .pr-kicker {
   display: inline-flex;
   align-items: center;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: var(--c14);
-  border: 1px solid var(--c36);
   color: var(--ci);
   font: 700 .74rem/1.2 inherit;
-  letter-spacing: .08em;
+  letter-spacing: .09em;
   text-transform: uppercase;
 }
 
@@ -64,7 +61,8 @@
   will-change: transform;
 }
 
-.pr-marquee:hover .pr-track {
+.pr-marquee:hover .pr-track,
+.pr-section.is-offscreen .pr-track {
   animation-play-state: paused;
 }
 

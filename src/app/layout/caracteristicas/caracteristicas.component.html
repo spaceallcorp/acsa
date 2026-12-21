@@ -6,7 +6,7 @@
       @for (rank of rankings; track rank.id) {
         <a class="cr-card" [href]="rank.href" target="_blank" rel="noopener noreferrer">
           <div class="cr-media">
-            <img class="cr-img" [src]="rank.image" [alt]="rank.labelKey | translate" loading="lazy" />
+            <img class="cr-img" [src]="rank.image" [alt]="rank.labelKey | translate" loading="lazy" decoding="async" />
           </div>
           <div class="cr-copy">
             <h3 class="cr-card-title">{{ rank.labelKey | translate }}</h3>

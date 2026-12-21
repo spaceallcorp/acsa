@@ -1,7 +1,16 @@
 <app-menu></app-menu>
 
 <!-- Hero Banner -->
-<header class="cs-hero" [style.backgroundImage]="'url(' + config.heroImage + ')'" role="banner">
+<header class="cs-hero" role="banner">
+  <img
+    class="cs-hero-bg"
+    [attr.sizes]="config.heroSrcset ? '100vw' : null"
+    [attr.srcset]="config.heroSrcset ?? null"
+    [src]="config.heroImage"
+    [alt]="t(config.badge)"
+    loading="eager"
+    fetchpriority="high"
+    decoding="sync" />
   <div class="cs-hero-overlay" aria-hidden="true"></div>
   <div class="cs-hero-content">
     <div class="uk-container">
@@ -13,7 +22,7 @@
       </div>
 
       <h1 class="cs-hero-title">
-        {{ t(config.titleLine1) }}<br />
+        {{ t(config.titleLine1) }}
         <span class="cs-hero-highlight">{{ t(config.titleHighlight) }}</span>
       </h1>
 
@@ -23,6 +32,7 @@
 </header>
 
 <!-- Services Tabs & Showcase -->
+<main id="main-content">
 <section class="cs-section">
   <div class="uk-container">
     <!-- Floating Obsidian-Glass Segmented Tabs -->
@@ -52,7 +62,7 @@
       <article id="category-showcase-panel" [attr.aria-labelledby]="'tab-' + tab.id" class="cs-panel">
         <!-- Top Media Banner -->
         <div class="cs-banner">
-          <img class="cs-banner-img" [src]="tab.bannerImage" [alt]="t(tab.label)" />
+          <img class="cs-banner-img" [src]="tab.bannerImage" [alt]="t(tab.label)" width="1200" height="240" loading="lazy" decoding="async" />
           <div class="cs-banner-scrim" aria-hidden="true"></div>
           <div class="cs-banner-pill">
             <span class="cs-pill-icon" [attr.uk-icon]="'icon: ' + tab.icon + '; ratio: 0.8'" aria-hidden="true"></span>
@@ -175,6 +185,7 @@
     }
   </div>
 </section>
+</main>
 
 <app-ad2></app-ad2>
 <app-rodape></app-rodape>

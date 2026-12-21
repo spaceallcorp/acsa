@@ -50,15 +50,11 @@
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  padding: 6px 14px;
-  border-radius: 999px;
   font: 700 .74rem/1.2 inherit;
-  letter-spacing: .08em;
+  letter-spacing: .09em;
   text-transform: uppercase;
-  background: var(--c14);
-  border: 1px solid var(--c36);
 }
-.ct-badge { color: var(--c); backdrop-filter: blur(10px); }
+.ct-badge { color: var(--c); }
 
 /* Band 1: Hero */
 .ct-hero {

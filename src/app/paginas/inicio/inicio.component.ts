@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { MenuComponent } from '../../layout/menu/menu.component';
 import { AngolacablesComponent } from '../../layout/angolacables/angolacables.component';
 import { ServicosComponent } from '../../layout/servicos/servicos.component';
@@ -16,6 +17,7 @@ import { CertificacoesComponent } from '../../layout/certificacoes/certificacoes
 @Component({
   selector: 'app-inicio',
   imports: [
+    TranslatePipe,
     MenuComponent,
     SliderComponent,
     ServicosComponent,

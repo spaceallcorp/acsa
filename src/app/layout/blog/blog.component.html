@@ -26,7 +26,7 @@
             <a [routerLink]="['/artigo', post.id]" class="bl-card" [attr.aria-label]="post.title">
               <div class="bl-media">
                 @if (post.imageUrl) {
-                  <img class="bl-img" [src]="post.imageUrl" [alt]="post.title" loading="lazy" />
+                  <img class="bl-img" [src]="post.imageUrl" [alt]="post.title" width="600" height="360" loading="lazy" decoding="async" />
                 } @else {
                   <div class="bl-fallback" aria-hidden="true">
                     <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"

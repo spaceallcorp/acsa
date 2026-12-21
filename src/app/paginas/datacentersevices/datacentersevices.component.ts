@@ -16,6 +16,8 @@ export class DatacentersevicesComponent {
     badge: { pt: 'Data Center', en: 'Data Center Services', fr: 'Services Data Center' },
     badgeIcon: 'server',
     heroImage: '/img/servicos/datacenter.webp',
+    heroSrcset:
+      '/img/servicos/datacenter-800.webp 800w, /img/servicos/datacenter.webp 1600w',
     titleLine1: {
       pt: 'Infra-estrutura de data center neutra e certificada',
       en: 'Carrier-neutral, certified data center facilities',

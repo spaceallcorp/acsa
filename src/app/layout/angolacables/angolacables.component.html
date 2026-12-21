@@ -1,11 +1,11 @@
-<section class="ac-about-section">
+<section #aboutSection class="ac-about-section" [class.is-offscreen]="!inView()">
   <!-- Ambient Background Video with Deep Blue Overlay -->
   <div class="ac-bg-media" aria-hidden="true">
-    <video #bgVideo class="ac-bg-video" autoplay loop muted playsinline preload="metadata"
-      poster="img/video-miniatura.webp">
+    <video #bgVideo class="ac-bg-video" [class.is-ready]="bgVideoReady()"
+      loop muted playsinline preload="none"
+      (playing)="onBgVideoPlaying()">
       <source src="https://marketing.host2africa.com/drive/tcng/maintcng.mp4" type="video/mp4" />
     </video>
-    <div class="ac-bg-blue-overlay"></div>
     <div class="ac-bg-vignette"></div>
   </div>
 
@@ -40,10 +40,11 @@
 
       <!-- Right Column: Single Institutional Video Trigger -->
       <div class="ac-video-col">
-        <a href="#modal-video" uk-toggle class="ac-video-card"
+        <button type="button" class="ac-video-card" (click)="openVideoModal()"
+          aria-haspopup="dialog" [attr.aria-expanded]="modalOpen()"
           [attr.aria-label]="'ver.videoinstitucional' | translate">
           <img class="ac-video-thumb" src="img/video-miniatura.webp" width="880" height="720"
-            [alt]="'ver.videoinstitucional' | translate" loading="lazy">
+            [alt]="'ver.videoinstitucional' | translate" loading="eager" decoding="async">
           <span class="ac-video-scrim" aria-hidden="true"></span>
 
           <span class="ac-video-trigger">
@@ -55,25 +56,33 @@
             </span>
             <span class="ac-video-label">{{ 'ver.videoinstitucional' | translate }}</span>
           </span>
-        </a>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Obsidian-Glass Institutional Video Modal -->
-  <div id="modal-video" class="uk-flex-top ac-video-modal" uk-modal>
-    <div class="uk-modal-dialog uk-margin-auto-vertical ac-video-dialog">
-      <header class="ac-video-modal-head">
-        <span class="ac-video-modal-title">{{ 'ver.videoinstitucional' | translate }}</span>
-        <button class="uk-modal-close-default ac-video-close" type="button" uk-close aria-label="Close"></button>
-      </header>
+  <!-- Obsidian-Glass Institutional Video Modal (Native Top-Layer Dialog, Video Lazy-Mounted on Open) -->
+  <dialog #videoDialog class="ac-video-modal" aria-labelledby="ac-video-modal-title"
+    (click)="onBackdropClick($event)" (close)="onDialogClosed()">
+    @if (modalOpen()) {
+      <div class="ac-video-dialog">
+        <header class="ac-video-modal-head">
+          <span id="ac-video-modal-title" class="ac-video-modal-title">{{ 'ver.videoinstitucional' | translate }}</span>
+          <button class="ac-video-close" type="button" (click)="closeVideoModal()" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </header>
 
-      <div class="ac-video-frame">
-        <video controls loop muted playsinline id="promoVideo" class="promo-video">
-          <source src="https://marketing.host2africa.com/files/AC-Angolaoutlook-EN-2025%202-new.mp4" type="video/mp4" />
-          Seu navegador não suporta o vídeo.
-        </video>
+        <div class="ac-video-frame">
+          <video controls autoplay loop playsinline preload="metadata" class="promo-video">
+            <source src="https://marketing.host2africa.com/files/AC-Angolaoutlook-EN-2025%202-new.mp4" type="video/mp4" />
+            Seu navegador não suporta o vídeo.
+          </video>
+        </div>
       </div>
-    </div>
-  </div>
+    }
+  </dialog>
 </section>

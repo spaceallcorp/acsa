@@ -23,7 +23,7 @@
         >
           <div class="nl-featured-media">
             @if (featured.imageUrl) {
-              <img class="nl-featured-img" [src]="featured.imageUrl" [alt]="featured.title" />
+              <img class="nl-featured-img" [src]="featured.imageUrl" [alt]="featured.title" loading="lazy" decoding="async" />
             } @else {
               <div class="nl-fallback-cover" aria-hidden="true">
                 <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -84,7 +84,7 @@
         <article class="nl-featured">
           <div class="nl-featured-media">
             @if (featured.imageUrl) {
-              <img class="nl-featured-img" [src]="featured.imageUrl" [alt]="featured.title" />
+              <img class="nl-featured-img" [src]="featured.imageUrl" [alt]="featured.title" loading="lazy" decoding="async" />
             } @else {
               <div class="nl-fallback-cover" aria-hidden="true">
                 <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -154,7 +154,7 @@
               >
                 <div class="nl-card-media">
                   @if (noticia.imageUrl) {
-                    <img class="nl-card-img" [src]="noticia.imageUrl" [alt]="noticia.title" loading="lazy" />
+                    <img class="nl-card-img" [src]="noticia.imageUrl" [alt]="noticia.title" loading="lazy" decoding="async" />
                   } @else {
                     <div class="nl-fallback-cover nl-fallback-cover--sm" aria-hidden="true">
                       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -204,7 +204,7 @@
               <article class="nl-card">
                 <div class="nl-card-media">
                   @if (noticia.imageUrl) {
-                    <img class="nl-card-img" [src]="noticia.imageUrl" [alt]="noticia.title" loading="lazy" />
+                    <img class="nl-card-img" [src]="noticia.imageUrl" [alt]="noticia.title" loading="lazy" decoding="async" />
                   } @else {
                     <div class="nl-fallback-cover nl-fallback-cover--sm" aria-hidden="true">
                       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"

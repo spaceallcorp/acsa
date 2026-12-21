@@ -1,18 +1,24 @@
-<section class="sl-slideshow" aria-label="Network Maps">
+<section #slideshowSection class="sl-slideshow" [class.is-offscreen]="!inView()" aria-label="Network Maps">
   <!-- Reserved-height GPU crossfade stage (zero CLS, zero UIkit JS wait) -->
   <div class="sl-stage">
     @for (slide of slides; track slide.id; let idx = $index) {
       <div class="sl-slide" [class.on]="activeIndex() === idx" [attr.aria-hidden]="activeIndex() !== idx">
-        <img [src]="slide.mapSrc" width="1800" height="1200" [alt]="slide.titleKey | translate" class="sl-map-img"
-          [attr.loading]="idx === 0 ? 'eager' : 'lazy'"
-          [attr.fetchpriority]="idx === 0 ? 'high' : 'auto'"
-          [attr.decoding]="idx === 0 ? 'sync' : 'async'"
-          (load)="markSlideLoaded(idx)"
-          (error)="markSlideLoaded(idx)" />
+        @if (activeIndex() === idx || isSlideWarmed(idx)) {
+          <img
+            [attr.sizes]="slide.mapSrcset ? '100vw' : null"
+            [attr.srcset]="slide.mapSrcset ?? null"
+            [src]="slide.mapSrc"
+            width="1920" height="963" [alt]="slide.titleKey | translate" class="sl-map-img"
+            loading="eager"
+            [attr.fetchpriority]="idx === 0 ? 'high' : 'auto'"
+            [attr.decoding]="idx === 0 ? 'sync' : 'async'"
+            (load)="markSlideLoaded(idx)"
+            (error)="markSlideLoaded(idx)" />
+        }
       </div>
     }
 
-    @if (isActiveSlideLoading()) {
+    @if (activeIndex() > 0 && isActiveSlideLoading()) {
       <div class="sl-loader" role="status" aria-busy="true" aria-label="A carregar mapa">
         <span class="sl-spin" aria-hidden="true"></span>
       </div>
@@ -62,8 +68,8 @@
           <button type="button" role="tab" class="sl-thumb" [class.on]="activeIndex() === idx"
             [attr.aria-selected]="activeIndex() === idx" (click)="selectSlide(idx)"
             [attr.aria-label]="slide.titleKey | translate">
-            <img [src]="slide.thumbSrc" class="bt-img" [alt]="slide.titleKey | translate" loading="lazy"
-              decoding="async" />
+            <img [src]="slide.thumbSrc" width="140" height="58" class="bt-img" [alt]="slide.titleKey | translate"
+              loading="eager" fetchpriority="low" decoding="async" />
             <span class="sl-thumb-label">{{ slide.titleKey | translate }}</span>
           </button>
         }
@@ -79,7 +85,7 @@
       <header class="sl-modal-head">
         <div class="sl-modal-heading">
           <span class="sl-modal-badge">{{ modalSlide.titleKey | translate }}</span>
-          <h3 class="sl-modal-title">{{ modalSlide.titleKey | translate }}</h3>
+          <h2 class="sl-modal-title">{{ modalSlide.titleKey | translate }}</h2>
           <p class="sl-modal-sub">
             @if (modalSlide.id === 'global') {
               {{ 'GLOBAL_DATA_CENTERS' | translate }} &amp; {{ 'BACKHAUL_CAPACITIES' | translate }}
@@ -131,7 +137,7 @@
                           <path d="M6 6.5h.01M6 17.5h.01" />
                         </svg>
                       </span>
-                      <h4 class="sl-card-title">{{ dcGroup.headingPrefix || '' }}{{ 'DATA_CENTERS' | translate }}</h4>
+                      <h3 class="sl-card-title">{{ dcGroup.headingPrefix || '' }}{{ 'DATA_CENTERS' | translate }}</h3>
                     </div>
                     <ul class="sl-loc-list">
                       @for (loc of dcGroup.items; track loc.city) {
@@ -155,7 +161,7 @@
                           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                         </svg>
                       </span>
-                      <h4 class="sl-card-title">{{ bhGroup.headingPrefix || '' }}{{ 'BACKHAUL_CAPACITIES' | translate }}</h4>
+                      <h3 class="sl-card-title">{{ bhGroup.headingPrefix || '' }}{{ 'BACKHAUL_CAPACITIES' | translate }}</h3>
                     </div>
                     <ul class="sl-cap-list">
                       @for (cap of bhGroup.items; track cap.route) {
@@ -187,7 +193,7 @@
                     <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                   </svg>
                 </span>
-                <h4 class="sl-card-title">{{ 'FIBER_CONFIGURATION' | translate }}</h4>
+                <h3 class="sl-card-title">{{ 'FIBER_CONFIGURATION' | translate }}</h3>
               </div>
               @if (modalSlide.fiberKey) {
                 <p class="sl-kpi-big">{{ modalSlide.fiberKey | translate }}</p>
@@ -203,7 +209,7 @@
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
                   </svg>
                 </span>
-                <h4 class="sl-card-title">{{ 'TECHNOLOGIES' | translate }}</h4>
+                <h3 class="sl-card-title">{{ 'TECHNOLOGIES' | translate }}</h3>
               </div>
               <div class="sl-techs">
                 @for (tech of techKeys; track tech) {

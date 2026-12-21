@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { catchError, of, take } from 'rxjs';
 import { EventoService } from '../../services/evento.service';
 
 @Component({
@@ -13,7 +14,10 @@ import { EventoService } from '../../services/evento.service';
 })
 export class EventosComponent {
   private readonly eventoService = inject(EventoService);
-  readonly eventos$ = this.eventoService.getEventos();
+  readonly eventos$ = this.eventoService.getEventos().pipe(
+    take(1),
+    catchError(() => of([]))
+  );
 
   constructor(private readonly translate: TranslateService) {}
 

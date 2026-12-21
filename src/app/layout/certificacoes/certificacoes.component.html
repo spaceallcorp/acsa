@@ -29,7 +29,8 @@
         @for (rank of rankings; track rank.id) {
           <a class="ct-rank-card" [href]="rank.href" target="_blank" rel="noopener noreferrer">
             <div class="ct-rank-media">
-              <img class="ct-rank-img" [src]="rank.image" [alt]="rank.labelKey | translate" loading="lazy" />
+              <img class="ct-rank-img" [src]="rank.image" [alt]="rank.labelKey | translate" width="90" height="90"
+                loading="lazy" decoding="async" />
             </div>
             <div class="ct-rank-copy">
               <h3 class="ct-rank-title">{{ rank.labelKey | translate }}</h3>
@@ -55,7 +56,8 @@
         @for (cert of certifications; track cert.code) {
           <a routerLink="/trust-center" class="ct-card" [attr.aria-label]="cert.alt">
             <div class="ct-seal-pad">
-              <img class="ct-seal-img" [src]="cert.image" [alt]="cert.alt" width="200" height="200" loading="lazy" />
+              <img class="ct-seal-img" [src]="cert.image" [alt]="cert.alt" width="200" height="200" loading="lazy"
+                decoding="async" />
             </div>
             <span class="ct-code">{{ cert.code }}</span>
           </a>

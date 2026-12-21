@@ -1,7 +1,7 @@
 <section class="ad-section">
   <div class="ad-slider uk-position-relative uk-visible-toggle uk-light"
     tabindex="-1"
-    uk-slider="center: true; autoplay: true; autoplay-interval: 4000; pause-on-hover: false; infinite: true">
+    uk-slider="center: true; autoplay: true; autoplay-interval: 4000; pause-on-hover: true; infinite: true">
 
     <div class="uk-slider-items uk-grid uk-grid-small">
       @for (slide of slides; track slide.id) {
@@ -27,7 +27,8 @@
 
               @if (slide.logo) {
                 <div class="ad-logo-wrap">
-                  <img class="ad-logo" [src]="slide.logo" [alt]="slide.logoAlt || ''" />
+                  <img class="ad-logo" [src]="slide.logo" width="240" height="110" loading="lazy" decoding="async"
+                    [alt]="slide.logoAlt || ''" />
                 </div>
               }
             </div>
@@ -37,9 +38,19 @@
     </div>
 
     <!-- Obsidian-Glass Slider Arrows -->
-    <a class="ad-nav ad-prev uk-position-center-left" href uk-slidenav-previous uk-slider-item="previous"
-      aria-label="Previous slide"></a>
-    <a class="ad-nav ad-next uk-position-center-right" href uk-slidenav-next uk-slider-item="next"
-      aria-label="Next slide"></a>
+    <a class="ad-nav ad-prev uk-position-center-left" href uk-slider-item="previous"
+      aria-label="Previous slide">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </a>
+    <a class="ad-nav ad-next uk-position-center-right" href uk-slider-item="next"
+      aria-label="Next slide">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </a>
   </div>
 </section>

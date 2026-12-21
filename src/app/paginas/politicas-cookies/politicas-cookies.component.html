@@ -5,7 +5,7 @@
   <div class="gradiente-texto-cabecalho">
     <div class="conteudo-cabecalho uk-margin-medium-top">
       <div class="uk-container uk-margin-large-bottom">
-        <h4 style="color:white">{{ 'company.name' | translate }}</h4>
+        <p class="uk-h4" style="color:white">{{ 'company.name' | translate }}</p>
         <h1 style="color:rgba(39, 200, 227, 1); font-weight: bolder;">
           {{ 'policies.cookies.title' | translate }}
         </h1>
@@ -62,7 +62,7 @@
         <p>{{ 'policies.cookies.management.p1' | translate }}</p>
 
         <div class="cookie-manage-card uk-card uk-card-default uk-card-body uk-border-rounded uk-margin">
-            <h4 style="margin: 0 0 8px; font-weight: 700; color: #020026;">{{ 'cookies.manage_cookies' | translate }}</h4>
+            <h3 class="uk-h4" style="margin: 0 0 8px; font-weight: 700; color: #020026;">{{ 'cookies.manage_cookies' | translate }}</h3>
             <p style="margin: 0 0 16px; font-size: 0.95rem;">{{ 'cookies.manage_cookies_desc' | translate }}</p>
             <button type="button" class="btn btn-primary" (click)="openCookieSettings()">
                 {{ 'cookies.customize' | translate }}

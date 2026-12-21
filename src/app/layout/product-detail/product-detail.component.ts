@@ -3,7 +3,6 @@ import { ActivatedRoute, RouterModule, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { Subscription, BehaviorSubject, combineLatest } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
-import { Title } from '@angular/platform-browser';
 
 import { ProductService } from '../../services/product.service';
 import { SeoService } from '../../services/seo.service';
@@ -30,7 +29,6 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private productService = inject(ProductService);
   private seo = inject(SeoService);
-  private titleService = inject(Title);
   private translate = inject(TranslateService);
   private cdr = inject(ChangeDetectorRef);
   private ngZone = inject(NgZone);
@@ -151,10 +149,14 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       this.productName = data['productName'];
       const slug = this.route.snapshot.paramMap.get('id') || '';
       const preset = this.seo.getProductPreset(slug);
-      if (preset) {
-        this.titleService.setTitle(preset.title);
-      } else if (this.productName) {
-        this.titleService.setTitle(`${this.productName} | Angola Cables`);
+      if (preset || this.productName) {
+        this.seo.update({
+          title: preset?.title || this.seo.formatTitle(this.productName),
+          description: preset?.description,
+          image: preset?.image,
+          path: slug ? `/product/${slug}` : undefined,
+          type: 'product',
+        });
       }
     });
 
@@ -183,6 +185,11 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
           if (!this.product) {
             this.errorMessage = this.translate.instant('error_not_found');
+            this.seo.update({
+              title: 'Produto não encontrado | Angola Cables',
+              noindex: true,
+              path: `/product/${id}`,
+            });
             this.isLoading = false;
             this.cdr.detectChanges();
             return;

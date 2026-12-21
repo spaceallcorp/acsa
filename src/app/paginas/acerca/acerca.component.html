@@ -8,7 +8,7 @@
     <div class="uk-container">
       <div class="a-col a-gap16 a-mw900">
         <div class="a-row a-wrap">
-          <img class="a-mark" src="/img/layout/logo-cabecalho-pagina.png" alt="Angola Cables" />
+          <img class="a-mark" src="/img/layout/logo-cabecalho-pagina.png" width="100" height="100" alt="Angola Cables" decoding="async" />
           <span class="a-pill a-badge"><span>{{ 'empresa.page_title' | translate }}</span></span>
         </div>
 
@@ -59,25 +59,6 @@
             [attr.aria-current]="activeSection() === nav.id ? 'location' : null"
             (click)="scrollToSection(nav.id)"
           >
-            <span class="a-sub-ic" aria-hidden="true">
-              @switch (nav.icon) {
-                @case ('history') {
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
-                }
-                @case ('values') {
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
-                }
-                @case ('shareholders') {
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" /></svg>
-                }
-                @case ('leadership') {
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-                }
-                @case ('csr') {
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
-                }
-              }
-            </span>
             <span>{{ nav.labelKey | translate }}</span>
           </button>
         }
@@ -125,7 +106,7 @@
         <article class="a-panel a-top a-ms" role="tabpanel">
           <div class="a-ms-vis">
             <span class="a-ms-bg" aria-hidden="true">{{ milestone.year }}</span>
-            <img class="a-ms-img" [src]="milestone.image" [alt]="'Marco ' + milestone.year" />
+            <img class="a-ms-img" [src]="milestone.image" [alt]="'Marco ' + milestone.year" loading="lazy" decoding="async" />
           </div>
 
           <div class="a-col a-gap12">
@@ -151,13 +132,13 @@
           <p class="a-lead">{{ 'empresa.valores.missao.text' | translate }}</p>
         </div>
         <div class="a-mv-media">
-          <img class="a-cover" src="/img/ac-missao.webp" [alt]="'empresa.valores.missao.title' | translate" loading="lazy" />
+          <img class="a-cover" src="/img/ac-missao.webp" [alt]="'empresa.valores.missao.title' | translate" loading="lazy" decoding="async" />
         </div>
       </article>
 
       <article class="a-g2 a-mv-row a-rev">
         <div class="a-mv-media">
-          <img class="a-cover" src="/img/ac-visao.webp" [alt]="'empresa.valores.visao.title' | translate" loading="lazy" />
+          <img class="a-cover" src="/img/ac-visao.webp" [alt]="'empresa.valores.visao.title' | translate" loading="lazy" decoding="async" />
         </div>
         <div class="a-col a-gap16">
           <span class="a-pill a-badge"><span>02 &middot; {{ 'empresa.valores.visao.title' | translate }}</span></span>
@@ -213,10 +194,10 @@
         <span class="a-pill a-kicker"><span>{{ 'accionistas' | translate }}</span></span>
         <h2 id="ab-shareholders-title" class="a-h2">{{ 'estrutura.accionista' | translate }}</h2>
         <p class="a-body-p">{{ 'accionistas.description' | translate }}</p>
-        <img class="a-svg" src="/img/layout/participacao.svg" alt="Participação accionista" loading="lazy" />
+        <img class="a-svg" src="/img/layout/participacao.svg" alt="Participação accionista" loading="lazy" decoding="async" />
       </div>
       <div class="a-sh-chart">
-        <img class="a-svg" src="/img/layout/acionistas-ac.svg" alt="Estrutura accionista Angola Cables" loading="lazy" />
+        <img class="a-svg" src="/img/layout/acionistas-ac.svg" alt="Estrutura accionista Angola Cables" loading="lazy" decoding="async" />
       </div>
     </div>
   </div>
@@ -235,7 +216,7 @@
       @for (leader of leaders; track leader.id) {
         <article class="a-ldr">
           <div class="a-ldr-med">
-            <img class="a-cover a-ldr-img" [src]="leader.image" [alt]="leader.nameKey | translate" loading="lazy" />
+            <img class="a-cover a-ldr-img" [src]="leader.image" [alt]="leader.nameKey | translate" loading="lazy" decoding="async" />
             <div class="a-scrim a-ldr-ov" aria-hidden="true"></div>
             <div class="a-col a-gap12 a-ldr-cap">
               <div class="a-col a-gap4">
@@ -290,7 +271,7 @@
         </div>
       } @else {
         <div class="a-csr-slide">
-          <img class="a-cover a-abs" src="/img/sangano-escola-new.webp" alt="Projecto Escola de Sangano" />
+          <img class="a-cover a-abs" src="/img/sangano-escola-new.webp" alt="Projecto Escola de Sangano" loading="lazy" decoding="async" />
           <div class="a-scrim a-csr-ov2" aria-hidden="true"></div>
           <div class="a-col a-gap12 a-csr-cap">
             <span class="a-pill a-badge"><span>Educação &amp; Comunidade &middot; Sangano</span></span>
@@ -312,7 +293,7 @@
     <div class="a-col a-dlg a-top">
       <div class="a-between a-dlg-hd">
         <div class="a-row a-min0">
-          <img class="a-dlg-av" [src]="leader.image" [alt]="leader.nameKey | translate" />
+          <img class="a-dlg-av" [src]="leader.image" [alt]="leader.nameKey | translate" loading="lazy" decoding="async" />
           <div class="a-col a-gap4 a-min0">
             <h2 id="ab-bio-title" class="a-dlg-n">{{ leader.nameKey | translate }}</h2>
             <p class="a-ldr-r">{{ leader.positionKey | translate }}</p>

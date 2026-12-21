@@ -15,7 +15,9 @@ export class SegurancaComponent {
   readonly config: CategoryPageConfig = {
     badge: { pt: 'Cibersegurança', en: 'Cybersecurity', fr: 'Cybersécurité' },
     badgeIcon: 'lock',
-    heroImage: '/img/produtos/seguranca-hero.jpg',
+    heroImage: '/img/produtos/seguranca-hero.webp',
+    heroSrcset:
+      '/img/produtos/seguranca-hero-800.webp 800w, /img/produtos/seguranca-hero-1280.webp 1280w, /img/produtos/seguranca-hero.webp 1920w',
     titleLine1: {
       pt: 'Defenda a sua infra-estrutura com soluções',
       en: 'Defend your infrastructure with intelligent',
@@ -36,7 +38,7 @@ export class SegurancaComponent {
         id: 'cleanpipe',
         label: { pt: 'Clean Pipe - Anti-DDoS', en: 'Clean Pipe - Anti-DDoS', fr: 'Clean Pipe - Anti-DDoS' },
         icon: 'bolt',
-        bannerImage: '/img/shieldsbg.png',
+        bannerImage: '/img/shieldsbg.webp',
         bannerPill: { pt: 'Mitigação DDoS em Tempo Real no Backbone', en: 'Real-Time Backbone DDoS Scrubbing', fr: 'Atténuation DDoS Temps Réel' },
         kicker: { pt: 'Protecção de Rede & ISPs', en: 'Network & ISP Protection', fr: 'Protection Réseau & FAI' },
         title: {

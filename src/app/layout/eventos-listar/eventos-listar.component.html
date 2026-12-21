@@ -5,7 +5,7 @@
         @for (evento of eventos; track evento.id) {
           <div class="uk-transition-toggle" tabindex="0">
             <div class="uk-panel uk-text-center">
-              <img class="border-2" [src]="evento.imageUrl" alt="Imagem do evento" style="object-fit: cover;" />
+              <img class="border-2" [src]="evento.imageUrl" alt="Imagem do evento" style="object-fit: cover;" loading="lazy" decoding="async" />
               <div class="overlay">
                 @if (evento.eventoUrl) {
                   <a [href]="evento.eventoUrl" target="_blank" rel="noopener">

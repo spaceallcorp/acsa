@@ -50,23 +50,23 @@
                         </ul>
                     </div>
                     
-                    <img class="uk-border-rounded" src="img/artigos/clouds2africa-create-vm.jpg" alt="Tela de criação de VM na Clouds2Africa">
+                    <img class="uk-border-rounded" src="img/artigos/clouds2africa-create-vm.jpg" alt="Tela de criação de VM na Clouds2Africa" loading="lazy" decoding="async">
                     
                     <p>Preencha todos os dados solicitados para criação da instancia e clica em "Finish":</p>
                     
-                    <img class="uk-border-rounded" src="img/artigos/clouds2africa-vm-details.jpg" alt="Detalhes para criação da VM">
-                    <img class="uk-border-rounded" src="img/artigos/clouds2africa-vm-summary.jpg" alt="Resumo da VM criada">
+                    <img class="uk-border-rounded" src="img/artigos/clouds2africa-vm-details.jpg" alt="Detalhes para criação da VM" loading="lazy" decoding="async">
+                    <img class="uk-border-rounded" src="img/artigos/clouds2africa-vm-summary.jpg" alt="Resumo da VM criada" loading="lazy" decoding="async">
                     
                     <p>Com os detalhes da vm, hora de conectar-se a ela, podemos aceder via web mais prefiro faze-lo via SSH com o Termius.</p>
                     
-                    <img class="uk-border-rounded" src="img/artigos/termius-interface.jpg" alt="Tela de inicio do Termius">
+                    <img class="uk-border-rounded" src="img/artigos/termius-interface.jpg" alt="Tela de inicio do Termius" loading="lazy" decoding="async">
                     
                     <p>Como manda as boas praticas e já dizia aqueles que vieram antes de nós, software bom, é software actualizado, vamos actualizar S.O da vm, com os comandos (ubuntu):</p>
                     
                     <pre><code>sudo apt-get update
 sudo apt-get upgrade</code></pre>
                     
-                    <img class="uk-border-rounded" src="img/artigos/update-upgrade-commands.jpg" alt="Resumo dos comandos update e upgrade">
+                    <img class="uk-border-rounded" src="img/artigos/update-upgrade-commands.jpg" alt="Resumo dos comandos update e upgrade" loading="lazy" decoding="async">
 
                     <h2>2. Instalação do nginx</h2>
                     
@@ -74,7 +74,7 @@ sudo apt-get upgrade</code></pre>
                     
                     <pre><code>sudo apt-get install nginx</code></pre>
                     
-                    <img class="uk-border-rounded" src="img/artigos/nginx-installation.jpg" alt="Resumo da instalação do nginx">
+                    <img class="uk-border-rounded" src="img/artigos/nginx-installation.jpg" alt="Resumo da instalação do nginx" loading="lazy" decoding="async">
                     
                     <p>Com o servidor instalado, podemos verificar o estado, digitando o comando:</p>
                     
@@ -82,7 +82,7 @@ sudo apt-get upgrade</code></pre>
                     
                     <p>ou inserindo o Elastic IP da vm no navegador: <code>102.130.71.231</code></p>
                     
-                    <img class="uk-border-rounded" src="img/artigos/nginx-default-page.jpg" alt="Tela default do nginx">
+                    <img class="uk-border-rounded" src="img/artigos/nginx-default-page.jpg" alt="Tela default do nginx" loading="lazy" decoding="async">
                     
                     <p>Feito isto, hora de copiar o nosso website para o servidor, usaremos o meu repositório do Github, mas antes devemos instalar o git na vm, com o comando:</p>
                     
@@ -90,7 +90,7 @@ sudo apt-get upgrade</code></pre>
                     
                     <p>Caso necessário, pós alguns S.O actualizados já vem com git instalado.</p>
 
-                    <img class="uk-border-rounded" src="img/artigos/instaladou-git.jpg" alt="Tela default do nginx">
+                    <img class="uk-border-rounded" src="img/artigos/instaladou-git.jpg" alt="Tela default do nginx" loading="lazy" decoding="async">
 
 
                     <h2>3. Clonando o repositório do Git</h2>
@@ -125,7 +125,7 @@ Resolving deltas: 100% (234/234), done.</code></pre>
                     
                     <p>Acesse: <code>http://102.130.71.231/MeuSite/</code></p>
                     
-                    <img class="uk-border-rounded" src="img/artigos/website-final.jpg" alt="Website hospedado com sucesso">
+                    <img class="uk-border-rounded" src="img/artigos/website-final.jpg" alt="Website hospedado com sucesso" loading="lazy" decoding="async">
                     
                     <p>Pronto… Tens o seu website para divulgar a sua marca/empresa/instituição, sem os seus dados terem que transitar o oceano, de forma práctica e rápida, sem falar da redundância e disponibilidade que são características de uma cloud.</p>
                     
@@ -135,64 +135,30 @@ Resolving deltas: 100% (234/234), done.</code></pre>
             
             <!-- Sidebar Section for More Articles -->
             <aside style="color:white;padding: 30px; border-radius: 8px;" class="fundo-mais-artigos uk-width-1-3@m uk-margin-large-top uk-margin-left">
-                <h3 style="color:white"><span>Mais Artigos</span></h3>
+                <h2 style="color:white" class="uk-h3"><span>Mais Artigos &amp; Soluções</span></h2>
                 <ul class="uk-list uk-list-divider">
                     <li>
-                        <div class="">
-                            <div class="uk-grid-small" uk-grid>
-                                <div>
-                                    <img class="foto-mais-artigos uk-border-rounded" src="img/foto-1.jpeg" alt="Artigo relacionado">
-                                </div>
-                                <div class="uk-width-expand">
-                                    <p style="color: rgba(40, 193, 253, 1)" class="uk-margin-remove-bottom">Artigo 1</p>
-                                    <p class="uk-text-meta uk-margin-remove-top">Mollit proident consectetur elit adipisicing sunt Lorem nostrud...</p>
-                                </div>
-                            </div>
-                        </div>
+                        <a routerLink="/artigos/ip-transit-chave" class="uk-link-reset">
+                            <p style="color: #28C1FD; font-weight: 600;" class="uk-margin-remove-bottom">IP Transit: o que é e como escolher</p>
+                            <p style="color: #cbd5e1;" class="uk-text-meta uk-margin-remove-top">Estrutura da Internet, peering, BGP e redundância atlântica.</p>
+                        </a>
                     </li>
                     <li>
-                        <div class="">
-                            <div class="uk-grid-small" uk-grid>
-                                <div>
-                                    <img class="foto-mais-artigos uk-border-rounded" src="img/foto-1.jpeg" alt="Artigo relacionado">
-                                </div>
-                                <div class="uk-width-expand">
-                                    <p style="color:rgba(40, 193, 253, 1);" class="uk-margin-remove-bottom">Artigo 2</p>
-                                    <p class="uk-text-meta uk-margin-remove-top">Mollit proident consectetur elit adipisicing sunt Lorem nostrud...</p>
-                                </div>
-                            </div>
-                        </div>
+                        <a routerLink="/artigos/ciberseguranca" class="uk-link-reset">
+                            <p style="color: #28C1FD; font-weight: 600;" class="uk-margin-remove-bottom">Cibersegurança para redes empresariais</p>
+                            <p style="color: #cbd5e1;" class="uk-text-meta uk-margin-remove-top">Como proteger aplicações e servidores contra ciberameaças e DDoS.</p>
+                        </a>
                     </li>
                     <li>
-                        <div class="">
-                            <div class="uk-grid-small" uk-grid>
-                                <div>
-                                    <img class="foto-mais-artigos uk-border-rounded" src="img/foto-1.jpeg" alt="Artigo relacionado">
-                                </div>
-                                <div class="uk-width-expand">
-                                    <p style="color: rgba(40, 193, 253, 1);" class="uk-margin-remove-bottom">Artigo 3</p>
-                                    <p class="uk-text-meta uk-margin-remove-top">Mollit proident consectetur elit adipisicing sunt Lorem nostrud...</p>
-                                </div>
-                            </div>
-                        </div>
+                        <a routerLink="/cloud" class="uk-link-reset">
+                            <p style="color: #28C1FD; font-weight: 600;" class="uk-margin-remove-bottom">Soluções Cloud &amp; Kubernetes</p>
+                            <p style="color: #cbd5e1;" class="uk-text-meta uk-margin-remove-top">Clouds2Africa, Backup2Africa, Managed Kubernetes e Storage-as-a-Service.</p>
+                        </a>
                     </li>
-                    <li>
-                        <div class="">
-                            <div class="uk-grid-small" uk-grid>
-                                <div>
-                                    <img class="foto-mais-artigos uk-border-rounded" src="img/foto-1.jpeg" alt="Artigo relacionado">
-                                </div>
-                                <div class="uk-width-expand">
-                                    <p style="color: rgba(40, 193, 253, 1);" class="uk-margin-remove-bottom">Artigo 4</p>
-                                    <p class="uk-text-meta uk-margin-remove-top">Mollit proident consectetur elit adipisicing sunt Lorem nostrud...</p>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    <div class="uk-margin uk-text-center">
-                        <a class="uk-margin-large-top" style="color: rgba(40, 193, 253, 1);" href="#">Ver todos</a>
-                    </div>
                 </ul>
+                <div class="uk-margin uk-text-center">
+                    <a style="color: #28C1FD; font-weight: 600;" routerLink="/blog">Ver todos os artigos →</a>
+                </div>
             </aside>
         </div>
     </div>

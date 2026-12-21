@@ -7,6 +7,8 @@
     "build": "ng build",
     "postbuild": "node scripts/prerender.js",
     "prerender": "node scripts/prerender.js",
+    "media:audit": "node scripts/audit-unused-media.js",
+    "media:optimize": "node scripts/optimize-media.js",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

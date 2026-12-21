@@ -1,4 +1,4 @@
-<section class="pr-section" [attr.aria-label]="'nossos.parceiros' | translate">
+<section #partnersSection class="pr-section" [class.is-offscreen]="!inView()" [attr.aria-label]="'nossos.parceiros' | translate">
   <div class="uk-container">
     <div class="pr-head">
       <div class="pr-head-copy">
@@ -14,8 +14,8 @@
         @for (partner of partners; track partner.id) {
           <a class="pr-tile" [href]="partner.url" target="_blank" rel="noopener external" [title]="partner.name"
             [attr.aria-label]="partner.name + ' — ' + ('nossos.parceiros' | translate)">
-            <img [src]="partner.src" [alt]="partner.name + ' — Angola Cables'" class="pr-logo" loading="lazy"
-              decoding="async" />
+            <img [src]="partner.src" [alt]="partner.name + ' — Angola Cables'" class="pr-logo" width="150" height="62"
+              loading="lazy" decoding="async" />
             <svg class="pr-ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7M7 7h10v10" />
@@ -28,7 +28,7 @@
         @for (partner of partners; track partner.id + '-dup') {
           <a class="pr-tile" [href]="partner.url" target="_blank" rel="noopener external nofollow" tabindex="-1"
             [title]="partner.name">
-            <img [src]="partner.src" alt="" class="pr-logo" loading="lazy" decoding="async" />
+            <img [src]="partner.src" alt="" class="pr-logo" width="150" height="62" loading="lazy" decoding="async" />
             <svg class="pr-ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7M7 7h10v10" />

@@ -10,6 +10,7 @@
 
 .cta-section {
   padding-block: clamp(32px, 4.5vw, 56px);
+  contain: layout paint;
 }
 
 .cta-banner {
@@ -53,12 +54,8 @@
   align-items: center;
   gap: 7px;
   width: fit-content;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(40, 193, 253, 0.14);
-  border: 1px solid rgba(40, 193, 253, 0.36);
   color: var(--cyan);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;

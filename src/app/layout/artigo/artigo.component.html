@@ -132,7 +132,7 @@
           <article class="art-article-shell">
             @if (post.imageUrl) {
               <figure class="art-cover-figure">
-                <img class="art-cover-img" [src]="post.imageUrl" [alt]="post.title" />
+                <img class="art-cover-img" [src]="post.imageUrl" [alt]="post.title" loading="lazy" decoding="async" />
               </figure>
             }
 
@@ -196,7 +196,7 @@
                                 class="art-related-img"
                                 [src]="relatedPost.imageUrl"
                                 [alt]="relatedPost.title"
-                                loading="lazy"
+                                loading="lazy" decoding="async"
                               />
                             } @else {
                               <span class="art-related-fallback" aria-hidden="true">

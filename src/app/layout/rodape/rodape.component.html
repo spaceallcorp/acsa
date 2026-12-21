@@ -9,14 +9,19 @@
             <div class="ac-footer-card ac-brand-card">
                 <div class="ac-brand-top">
                     <a routerLink="/" class="ac-logo-link" aria-label="Angola Cables">
-                        <img class="ac-footer-logo" src="/img/logo-acangolacables-2025-branco.png" alt="Angola Cables Logo">
+                        <img class="ac-footer-logo" src="/img/logo-acangolacables-2025-branco.png"
+                            width="178" height="46" decoding="async" alt="Angola Cables Logo">
                     </a>
                     <p class="ac-brand-desc">{{ 'menu-angolacables' | translate }}</p>
                 </div>
 
                 <div class="ac-brand-cta-wrap">
                     <a routerLink="/contacto" class="ac-cta-pill">
-                        <span uk-icon="icon: mail; ratio: 0.82" aria-hidden="true"></span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
                         <span>{{ 'contato' | translate }}</span>
                     </a>
                 </div>
@@ -26,23 +31,36 @@
                     <div class="ac-social-icons">
                         <a href="https://web.facebook.com/AngolaCables/" target="_blank" rel="noopener noreferrer"
                             class="ac-glass-circle" aria-label="Facebook">
-                            <span uk-icon="icon: facebook; ratio: 0.88" aria-hidden="true"></span>
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                            </svg>
                         </a>
                         <a href="https://www.instagram.com/angolacables/" target="_blank" rel="noopener noreferrer"
                             class="ac-glass-circle" aria-label="Instagram">
-                            <span uk-icon="icon: instagram; ratio: 0.88" aria-hidden="true"></span>
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="4.5" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
                         </a>
                         <a href="https://ao.linkedin.com/company/angola-cables" target="_blank" rel="noopener noreferrer"
                             class="ac-glass-circle" aria-label="LinkedIn">
-                            <span uk-icon="icon: linkedin; ratio: 0.88" aria-hidden="true"></span>
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z" />
+                            </svg>
                         </a>
                         <a href="https://www.youtube.com/@AngolaCablesTV" target="_blank" rel="noopener noreferrer"
                             class="ac-glass-circle" aria-label="YouTube">
-                            <span uk-icon="icon: youtube; ratio: 0.88" aria-hidden="true"></span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.27 3.6-6.27 3.6z" />
+                            </svg>
                         </a>
                         <a href="https://x.com/angola_cables" target="_blank" rel="noopener noreferrer"
                             class="ac-glass-circle" aria-label="X (Twitter)">
-                            <span uk-icon="icon: twitter; ratio: 0.88" aria-hidden="true"></span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
                         </a>
                     </div>
                 </div>
@@ -51,7 +69,6 @@
             <!-- Card 2: Useful Links & Policies -->
             <div class="ac-footer-card">
                 <div class="ac-cat-head">
-                    <span class="ac-cat-badge" uk-icon="icon: link; ratio: 0.78" aria-hidden="true"></span>
                     <span class="ac-cat-label">{{ 'link.uteis' | translate }}</span>
                 </div>
 
@@ -64,13 +81,21 @@
                     <li>
                         <a href="https://www.angonix.net/" target="_blank" rel="noopener noreferrer" class="ac-footer-link">
                             <span>Angonix</span>
-                            <span class="ac-ext-arrow" uk-icon="icon: arrow-right; ratio: 0.72" aria-hidden="true"></span>
+                            <svg class="ac-ext-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
                         </a>
                     </li>
                     <li>
                         <a href="https://clouds2africa.com/#!/" target="_blank" rel="noopener noreferrer" class="ac-footer-link">
                             <span>Clouds2Africa</span>
-                            <span class="ac-ext-arrow" uk-icon="icon: arrow-right; ratio: 0.72" aria-hidden="true"></span>
+                            <svg class="ac-ext-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
                         </a>
                     </li>
                     <li>
@@ -82,7 +107,11 @@
                         <a href="https://portaldenuncias.angolacables.co.ao/" target="_blank" rel="noopener noreferrer"
                             class="ac-footer-link">
                             <span>{{ 'canal.denuncias' | translate }}</span>
-                            <span class="ac-ext-arrow" uk-icon="icon: arrow-right; ratio: 0.72" aria-hidden="true"></span>
+                            <svg class="ac-ext-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
                         </a>
                     </li>
                 </ul>
@@ -96,7 +125,6 @@
                     (click)="openPoliciesModal()"
                 >
                     <span class="ac-policies-title">
-                        <span class="ac-policies-icon" uk-icon="icon: file-text; ratio: 0.78" aria-hidden="true"></span>
                         <span>{{ 'ourpolicies' | translate }}</span>
                     </span>
                     <span class="ac-policies-meta">
@@ -113,7 +141,6 @@
             <!-- Card 3: About Us -->
             <div class="ac-footer-card">
                 <div class="ac-cat-head">
-                    <span class="ac-cat-badge" uk-icon="icon: info; ratio: 0.78" aria-hidden="true"></span>
                     <span class="ac-cat-label">{{ 'sobre.nos' | translate }}</span>
                 </div>
 
@@ -154,7 +181,6 @@
             <!-- Card 4: Global Offices -->
             <div class="ac-footer-card ac-offices-card">
                 <div class="ac-cat-head">
-                    <span class="ac-cat-badge" uk-icon="icon: world; ratio: 0.78" aria-hidden="true"></span>
                     <span class="ac-cat-label">{{ 'escritorios' | translate }}</span>
                 </div>
 
@@ -190,15 +216,27 @@
             <div class="ac-footer-tools">
                 <a target="_blank" rel="noopener noreferrer"
                     href="https://acservices.atlanticconnect.com.br/latencies/round-trip/" class="ac-tool-chip">
-                    <span uk-icon="icon: bolt; ratio: 0.74" aria-hidden="true"></span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
                     <span>{{ 'menu-latencias' | translate }}</span>
                 </a>
                 <a target="_blank" rel="noopener noreferrer" href="https://lg.angolacables.co.ao/" class="ac-tool-chip">
-                    <span uk-icon="icon: world; ratio: 0.74" aria-hidden="true"></span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M2 12h20" />
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg>
                     <span>{{ 'menu-looking-glass' | translate }}</span>
                 </a>
                 <button type="button" class="ac-tool-chip ac-tool-chip-btn" (click)="openCookieSettings()">
-                    <span uk-icon="icon: cog; ratio: 0.74" aria-hidden="true"></span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
                     <span>{{ 'cookies.manage_cookies' | translate }}</span>
                 </button>
             </div>
@@ -216,6 +254,7 @@
     (click)="onPoliciesBackdropClick($event)"
     (close)="onDialogClosed()"
 >
+    @if (policiesModalOpen()) {
     <div class="ac-policies-dialog">
             <!-- Modal Header -->
             <div class="ac-policies-dialog-head">
@@ -383,4 +422,5 @@
                 </button>
             </div>
         </div>
+    }
 </dialog>

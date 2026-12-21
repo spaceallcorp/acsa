@@ -16,6 +16,8 @@ export class ConectividadeComponent {
     badge: { pt: 'Conectividade', en: 'Connectivity', fr: 'Connectivité' },
     badgeIcon: 'world',
     heroImage: '/img/servicos/cabelhaco-servicos.webp',
+    heroSrcset:
+      '/img/servicos/cabelhaco-servicos-800.webp 800w, /img/servicos/cabelhaco-servicos.webp 1536w',
     titleLine1: {
       pt: 'Acesso rápido e resiliente às principais',
       en: 'High-speed, resilient access to the world’s',

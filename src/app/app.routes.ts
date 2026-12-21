@@ -1,12 +1,20 @@
-import { Routes } from '@angular/router';
+import { EnvironmentInjector, inject, runInInjectionContext } from '@angular/core';
+import { CanActivateFn, GuardResult, Routes } from '@angular/router';
+import { firstValueFrom, isObservable } from 'rxjs';
+import { InicioComponent } from './paginas/inicio/inicio.component';
 import { productResolver } from './resolvers/produtc-resolver';
-import { AuthGuard } from './guards/auth.guards';
+
+const lazyAuthGuard: CanActivateFn = async (route, state): Promise<GuardResult> => {
+  const injector = inject(EnvironmentInjector);
+  const { AuthGuard } = await import('./guards/auth.guards');
+  const result = runInInjectionContext(injector, () => AuthGuard.canActivate(route, state));
+  return isObservable(result) ? firstValueFrom(result) : result;
+};
 
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () =>
-      import('./paginas/inicio/inicio.component').then((m) => m.InicioComponent),
+    component: InicioComponent,
     title: 'Angola Cables | Conectividade, Cloud e Data Centers',
     data: {
       seo: {
@@ -38,14 +46,14 @@ export const routes: Routes = [
     path: 'conta',
     loadComponent: () =>
       import('./paginas/signup/signup.component').then((m) => m.SignupComponent),
-    title: 'Criar Conta - Angola Cables',
+    title: 'Criar Conta de Parceiro | Angola Cables',
     data: { seo: { noindex: true } },
   },
   {
     path: 'indicador',
     loadComponent: () =>
       import('./paginas/indicador/indicador.component').then((m) => m.IndicadorComponent),
-    title: 'Indicadores - Angola Cables',
+    title: 'Indicadores de Rede e Desempenho | Angola Cables',
     data: {
       seo: {
         description:
@@ -58,7 +66,7 @@ export const routes: Routes = [
     path: 'agente',
     loadComponent: () =>
       import('./paginas/agente/agente.component').then((m) => m.AgenteComponent),
-    title: 'Seja um Agente - Angola Cables',
+    title: 'Programa de Agentes e Parceiros | Angola Cables',
     data: {
       seo: {
         description:
@@ -97,7 +105,7 @@ export const routes: Routes = [
     path: 'eventos',
     loadComponent: () =>
       import('./paginas/eventos-ac/eventos-ac.component').then((m) => m.EventosAcComponent),
-    title: 'Eventos - Angola Cables',
+    title: 'Eventos e Conferências | Angola Cables',
     data: {
       seo: {
         description:
@@ -110,7 +118,7 @@ export const routes: Routes = [
     path: 'blog',
     loadComponent: () =>
       import('./paginas/blog/blog.component').then((m) => m.BlogComponent),
-    title: 'Blog - Angola Cables',
+    title: 'Blog de Conectividade, Cloud e Segurança | Angola Cables',
     data: {
       seo: {
         description:
@@ -123,12 +131,13 @@ export const routes: Routes = [
     path: 'artigo',
     loadComponent: () =>
       import('./templates/artigo/artigo.component').then((m) => m.ArtigoComponent),
-    title: 'Artigo - Angola Cables',
+    title: 'Artigo | Angola Cables',
     data: {
       seo: {
         description:
           'Artigos técnicos e novidades da Angola Cables sobre conectividade, cloud e cibersegurança.',
         type: 'article',
+        noindex: true,
       },
     },
   },
@@ -204,7 +213,7 @@ export const routes: Routes = [
     path: 'noticias',
     loadComponent: () =>
       import('./paginas/noticias/noticias.component').then((m) => m.NoticiasComponent),
-    title: 'Notícias - Angola Cables',
+    title: 'Notícias e Comunicados | Angola Cables',
     data: {
       seo: {
         description:
@@ -230,7 +239,7 @@ export const routes: Routes = [
     path: 'recrutamento',
     loadComponent: () =>
       import('./paginas/recrutamento/recrutamento.component').then((m) => m.RecrutamentoComponent),
-    title: 'Recrutamento - Angola Cables',
+    title: 'Carreiras e Recrutamento | Angola Cables',
     data: {
       seo: {
         description:
@@ -243,7 +252,7 @@ export const routes: Routes = [
     path: 'virtualizacao',
     loadComponent: () =>
       import('./paginas/virtualizacao/virtualizacao.component').then((m) => m.VirtualizacaoComponent),
-    title: 'Virtualização - Angola Cables',
+    title: 'Virtualização de Servidores e SD-WAN | Angola Cables',
     data: {
       seo: {
         description:
@@ -256,7 +265,7 @@ export const routes: Routes = [
     path: 'erp',
     loadComponent: () =>
       import('./paginas/erp/erp.component').then((m) => m.ErpComponent),
-    title: 'Cloud2ERP - Angola Cables',
+    title: 'Cloud2ERP: Gestão Empresarial na Cloud | Angola Cables',
     data: {
       seo: {
         description:
@@ -282,7 +291,7 @@ export const routes: Routes = [
     path: 'artigos/ip-transit-chave',
     loadComponent: () =>
       import('./dummy/artigos/iptransit/iptransit.component').then((m) => m.IptransitComponent),
-    title: 'IP Transit: o que é e como escolher - Angola Cables',
+    title: 'IP Transit: O que é e Como Escolher | Angola Cables',
     data: {
       seo: {
         description:
@@ -296,7 +305,7 @@ export const routes: Routes = [
     path: 'artigos/ciberseguranca',
     loadComponent: () =>
       import('./dummy/artigos/cibersec/cibersec.component').then((m) => m.CibersecComponent),
-    title: 'Cibersegurança para redes empresariais - Angola Cables',
+    title: 'Cibersegurança para Redes Empresariais | Angola Cables',
     data: {
       seo: {
         description:
@@ -312,7 +321,7 @@ export const routes: Routes = [
       import('./dummy/artigos/cloud2-montagem/cloud2-montagem.component').then(
         (m) => m.Cloud2MontagemComponent,
       ),
-    title: 'Cloud2Africa: como montar sua cloud - Angola Cables',
+    title: 'Clouds2Africa: Como Montar a Sua Cloud | Angola Cables',
     data: {
       seo: {
         description:
@@ -326,22 +335,22 @@ export const routes: Routes = [
     path: 'mkt-proibido',
     loadComponent: () =>
       import('./paginas/dashboard/dashboard.component').then((m) => m.DashboardComponent),
-    title: 'Marketing - Angola Cables',
+    title: 'Marketing | Angola Cables',
     data: { seo: { noindex: true } },
   },
   {
     path: 'dashboard',
     loadComponent: () =>
       import('./paginas/dashboard/dashboard.component').then((m) => m.DashboardComponent),
-    title: 'Dashboard - Angola Cables',
-    canActivate: [AuthGuard.canActivate],
+    title: 'Dashboard | Angola Cables',
+    canActivate: [lazyAuthGuard],
     data: { seo: { noindex: true } },
   },
   {
     path: 'login',
     loadComponent: () =>
       import('./paginas/login/login.component').then((m) => m.LoginComponent),
-    title: 'Login - Angola Cables',
+    title: 'Login | Angola Cables',
     data: { seo: { noindex: true } },
   },
   {
@@ -353,7 +362,7 @@ export const routes: Routes = [
     resolve: {
       productName: productResolver,
     },
-    title: 'Produtos - Angola Cables',
+    title: 'Soluções e Produtos | Angola Cables',
     data: {
       seo: {
         description:
@@ -368,7 +377,7 @@ export const routes: Routes = [
       import('./paginas/privacy-policies/privacy-policies.component').then(
         (m) => m.PrivacyPoliciesComponent,
       ),
-    title: 'Políticas de Privacidade - Angola Cables',
+    title: 'Políticas de Privacidade | Angola Cables',
     data: {
       seo: {
         description: 'Política de privacidade e tratamento de dados pessoais da Angola Cables.',
@@ -383,7 +392,7 @@ export const routes: Routes = [
       import('./paginas/politicas-cookies/politicas-cookies.component').then(
         (m) => m.PoliticasCookiesComponent,
       ),
-    title: 'Políticas de Cookies - Angola Cables',
+    title: 'Políticas de Cookies | Angola Cables',
     data: {
       seo: {
         description: 'Política de utilização de cookies no site da Angola Cables.',
@@ -398,7 +407,7 @@ export const routes: Routes = [
       import('./paginas/politicas-cont-negocios/politicas-cont-negocios.component').then(
         (m) => m.PoliticasContNegociosComponent,
       ),
-    title: 'Políticas de Continuidade de Negócios - Angola Cables',
+    title: 'Continuidade de Negócios | Angola Cables',
     data: {
       seo: {
         description:
@@ -414,7 +423,7 @@ export const routes: Routes = [
       import('./paginas/politicas-contrat/politicas-contrat.component').then(
         (m) => m.PoliticasContratComponent,
       ),
-    title: 'Políticas de Contratação - Angola Cables',
+    title: 'Políticas de Contratação | Angola Cables',
     data: {
       seo: {
         description:
@@ -430,7 +439,7 @@ export const routes: Routes = [
       import('./paginas/politicas-id-duediligence/politicas-id-duediligence.component').then(
         (m) => m.PoliticasIdDuediligenceComponent,
       ),
-    title: 'Políticas de Due Diligence - Angola Cables',
+    title: 'Políticas de Due Diligence | Angola Cables',
     data: {
       seo: {
         description:
@@ -446,7 +455,7 @@ export const routes: Routes = [
       import('./paginas/politicas-seginf/politicas-seginf.component').then(
         (m) => m.PoliticasSeginfComponent,
       ),
-    title: 'Políticas de Segurança da Informação - Angola Cables',
+    title: 'Segurança da Informação | Angola Cables',
     data: {
       seo: {
         description:
@@ -460,7 +469,7 @@ export const routes: Routes = [
     path: 'sgi',
     loadComponent: () =>
       import('./paginas/sgi/sgi.component').then((m) => m.SgiComponent),
-    title: 'SGI - Angola Cables',
+    title: 'Sistema de Gestão Integrado (SGI) | Angola Cables',
     data: {
       seo: {
         description: 'Política do Sistema de Gestão Integrado da Angola Cables.',
@@ -473,7 +482,7 @@ export const routes: Routes = [
     path: 'anti',
     loadComponent: () =>
       import('./paginas/anti/anti.component').then((m) => m.AntiComponent),
-    title: 'Política Anti-Suborno - Angola Cables',
+    title: 'Política Anti-Suborno | Angola Cables',
     data: {
       seo: {
         description: 'Política anticorrupção e anti-suborno da Angola Cables.',
@@ -488,7 +497,7 @@ export const routes: Routes = [
       import('./paginas/community-lists/community-lists.component').then(
         (m) => m.CommunityListsComponent,
       ),
-    title: 'Community Lists - Angola Cables',
+    title: 'BGP Community Lists (AS37468) | Angola Cables',
     data: {
       seo: {
         description: 'Listas comunitárias e contactos de redes da comunidade Angola Cables.',
@@ -502,7 +511,7 @@ export const routes: Routes = [
       import('./layout/artigo-lista/artigo-lista.component').then(
         (m) => m.ArtigoListaComponent,
       ),
-    title: 'Artigos - Angola Cables',
+    title: 'Artigos Técnicos e Guias | Angola Cables',
     data: {
       seo: {
         description:
@@ -515,7 +524,7 @@ export const routes: Routes = [
     path: 'artigo/:id',
     loadComponent: () =>
       import('./layout/artigo/artigo.component').then((m) => m.ArtigoComponent),
-    title: 'Artigo - Angola Cables',
+    title: 'Artigo Técnico | Angola Cables',
     data: {
       seo: {
         description:
@@ -530,7 +539,7 @@ export const routes: Routes = [
       import('./layout/artigo-postar/artigo-postar.component').then(
         (m) => m.ArtigoPostarComponent,
       ),
-    title: 'Publicar Artigo - Angola Cables',
+    title: 'Publicar Artigo | Angola Cables',
     data: { seo: { noindex: true } },
   },
   {
@@ -539,7 +548,21 @@ export const routes: Routes = [
       import('./layout/vagas-criar/vagas-criar.component').then(
         (m) => m.VagasCriarComponent,
       ),
-    title: 'Publicar Vaga - Angola Cables',
+    title: 'Publicar Vaga | Angola Cables',
     data: { seo: { noindex: true } },
+  },
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./paginas/not-found/not-found.component').then(
+        (m) => m.NotFoundComponent,
+      ),
+    title: 'Página não encontrada | Angola Cables',
+    data: {
+      seo: {
+        description: 'A página solicitada não foi encontrada no portal da Angola Cables.',
+        noindex: true,
+      },
+    },
   },
 ];

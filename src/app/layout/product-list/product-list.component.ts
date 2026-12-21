@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { AsyncPipe, CommonModule } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
-import { RouterLink } from '@angular/router';
 import { ProductService } from '../../services/product.service';
 import { Produto } from '../../models/products.model';
 
@@ -10,8 +9,7 @@ import { Produto } from '../../models/products.model';
   standalone: true,
   imports: [
     AsyncPipe,
-    CommonModule,
-    RouterLink
+    CommonModule
   ],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.css',

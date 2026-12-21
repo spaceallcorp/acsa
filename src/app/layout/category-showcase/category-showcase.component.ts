@@ -40,6 +40,7 @@ export interface CategoryPageConfig {
   badge: LocalizedText;
   badgeIcon: string;
   heroImage: string;
+  heroSrcset?: string;
   titleLine1: LocalizedText;
   titleHighlight: LocalizedText;
   subtext: LocalizedText;

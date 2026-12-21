@@ -109,7 +109,7 @@ export class CloudservicesComponent {
         id: 'backup2africa',
         label: { pt: 'Backup2Africa', en: 'Backup2Africa', fr: 'Backup2Africa' },
         icon: 'history',
-        bannerImage: '/img/servicos/backups.png',
+        bannerImage: '/img/servicos/backups.webp',
         bannerPill: { pt: 'Backup Gerido & Disaster Recovery', en: 'Managed Backup & Disaster Recovery', fr: 'Sauvegarde & Reprise d’Activité' },
         kicker: { pt: 'Continuidade de Negócio', en: 'Business Continuity', fr: 'Continuité d’Activité' },
         title: {

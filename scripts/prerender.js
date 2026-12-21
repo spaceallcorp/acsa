@@ -47,6 +47,37 @@ function pageUrl(routePath) {
   return `${SITE_URL}${routePath}`;
 }
 
+const SOCIAL_PROFILES = [
+  'https://ao.linkedin.com/company/angola-cables',
+  'https://web.facebook.com/AngolaCables/',
+  'https://www.instagram.com/angolacables/',
+  'https://www.youtube.com/@AngolaCablesTV',
+  'https://x.com/angola_cables',
+];
+
+function buildBreadcrumbs(route, url) {
+  if (!route.path || route.path === '/') return null;
+  const cleanLabel = route.title.replace(/\s*[-|]\s*Angola Cables$/i, '').trim() || route.title;
+  const items = [{ name: 'Início', item: `${SITE_URL}/` }];
+  if (route.path.startsWith('/product/')) {
+    items.push({ name: 'Conectividade & Soluções', item: `${SITE_URL}/conectividade` });
+  } else if (route.path.startsWith('/artigos/')) {
+    items.push({ name: 'Blog', item: `${SITE_URL}/blog` });
+  }
+  items.push({ name: cleanLabel, item: url });
+
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: items.map((entry, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: entry.name,
+      item: entry.item,
+    })),
+  };
+}
+
 function jsonLd(route, url) {
   const graph = [
     {
@@ -56,6 +87,13 @@ function jsonLd(route, url) {
       url: SITE_URL,
       logo: `${SITE_URL}/img/logo-partners.png`,
       image: DEFAULT_IMAGE,
+      sameAs: SOCIAL_PROFILES,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        url: `${SITE_URL}/contacto`,
+        availableLanguage: ['Portuguese', 'English', 'French'],
+      },
     },
     {
       '@type': 'WebSite',
@@ -80,9 +118,10 @@ function jsonLd(route, url) {
   };
 
   if (route.type === 'article') {
-    page.headline = route.title;
+    page.headline = route.title.replace(/\s*[-|]\s*Angola Cables$/i, '').trim();
     page.image = route.image || DEFAULT_IMAGE;
     page.publisher = { '@id': `${SITE_URL}/#organization` };
+    page.author = { '@id': `${SITE_URL}/#organization` };
   }
   if (route.type === 'product') {
     page.brand = { '@type': 'Brand', name: SITE_NAME };
@@ -93,6 +132,11 @@ function jsonLd(route, url) {
   }
 
   graph.push(page);
+
+  const breadcrumb = buildBreadcrumbs(route, url);
+  if (breadcrumb) {
+    graph.push(breadcrumb);
+  }
 
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     .replace(/</g, '\\u003c');
@@ -105,13 +149,14 @@ function seoHead(route) {
   const ogType = route.type === 'article' ? 'article' : 'website';
   const imageMeta = isDefaultImage
     ? `  <meta property="og:image:type" content="image/jpeg">\n` +
-      `  <meta property="og:image:width" content="1920">\n` +
-      `  <meta property="og:image:height" content="1080">\n`
+      `  <meta property="og:image:width" content="1200">\n` +
+      `  <meta property="og:image:height" content="630">\n`
     : '';
 
-  return `  <title>${esc(route.title)}</title>\n` +
+  return `  <!-- Pré-renderizado para ${esc(url)} -->\n` +
+    `  <title>${esc(route.title)}</title>\n` +
     `  <meta name="description" content="${esc(route.description)}">\n` +
-    `  <meta name="robots" content="index, follow">\n` +
+    `  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">\n` +
     `  <link rel="canonical" href="${esc(url)}">\n` +
     `  <meta property="og:type" content="${ogType}">\n` +
     `  <meta property="og:site_name" content="${esc(SITE_NAME)}">\n` +
@@ -126,11 +171,12 @@ function seoHead(route) {
     imageMeta +
     `  <meta property="og:image:alt" content="${esc(route.title)}">\n` +
     `  <meta name="twitter:card" content="summary_large_image">\n` +
+    `  <meta name="twitter:site" content="@angola_cables">\n` +
     `  <meta name="twitter:title" content="${esc(route.title)}">\n` +
     `  <meta name="twitter:description" content="${esc(route.description)}">\n` +
     `  <meta name="twitter:image" content="${esc(image)}">\n` +
     `  <meta name="twitter:image:alt" content="${esc(route.title)}">\n` +
-    `  <script id="ac-seo-jsonld" type="application/ld+json">${jsonLd(route, url)}</script>\n`;
+    `  <script id="ac-seo-jsonld" type="application/ld+json">${jsonLd(route, url)}</script>`;
 }
 
 /**
@@ -147,7 +193,7 @@ function semanticFallback(route) {
   const related = routes
     .filter((r) => r.path !== route.path && (r.type === 'product' || r.type === 'service'))
     .slice(0, 8)
-    .map((r) => `<li><a href="${esc(r.path)}">${esc(r.title.replace(/\s*-\s*Angola Cables$/i, ''))}</a></li>`)
+    .map((r) => `<li><a href="${esc(r.path)}">${esc(r.title.replace(/\s*[-|]\s*Angola Cables$/i, ''))}</a></li>`)
     .join('');
 
   return `<app-root>` +
@@ -170,13 +216,47 @@ function stripGenericSeo(html) {
     .replace(/<script[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, '');
 }
 
+const ROUTE_HERO_PRELOADS = {
+  '/conectividade':
+    '<link rel="preload" as="image" href="/img/servicos/cabelhaco-servicos.webp" imagesrcset="/img/servicos/cabelhaco-servicos-800.webp 800w, /img/servicos/cabelhaco-servicos.webp 1536w" imagesizes="100vw" fetchpriority="high">',
+  '/cloud':
+    '<link rel="preload" as="image" href="/img/banner-cloud-2.webp" fetchpriority="high">',
+  '/data-center':
+    '<link rel="preload" as="image" href="/img/servicos/datacenter.webp" imagesrcset="/img/servicos/datacenter-800.webp 800w, /img/servicos/datacenter.webp 1600w" imagesizes="100vw" fetchpriority="high">',
+  '/seguranca':
+    '<link rel="preload" as="image" href="/img/produtos/seguranca-hero.webp" imagesrcset="/img/produtos/seguranca-hero-800.webp 800w, /img/produtos/seguranca-hero-1280.webp 1280w, /img/produtos/seguranca-hero.webp 1920w" imagesizes="100vw" fetchpriority="high">',
+};
+
+/** Mantém o preload do mapa apenas na homepage; aplica preload dedicado nas categorias e remove nas restantes. */
+function adjustHeroPreload(html, route) {
+  if (route.path === '/') {
+    return html;
+  }
+  const replacement = ROUTE_HERO_PRELOADS[route.path] ? `\n  ${ROUTE_HERO_PRELOADS[route.path]}` : '';
+  const hasMarker = /<!--\s*HERO-PRELOAD:START\s*-->[\s\S]*?<!--\s*HERO-PRELOAD:END\s*-->/i.test(html);
+  if (hasMarker) {
+    return html.replace(/\s*<!--\s*HERO-PRELOAD:START\s*-->[\s\S]*?<!--\s*HERO-PRELOAD:END\s*-->/i, replacement);
+  }
+  return html.replace(/\s*<link\s+[^>]*rel="preload"[^>]*angolacablesmapa-geral-032026\.webp[^>]*>/i, replacement);
+}
+
 function writeHtml(route, template) {
-  const html = stripGenericSeo(template)
-    .replace(
+  const seoBlock = seoHead(route);
+  let html;
+
+  if (/<!--\s*SEO:START\s*-->[\s\S]*?<!--\s*SEO:END\s*-->/i.test(template)) {
+    html = template.replace(
+      /<!--\s*SEO:START\s*-->[\s\S]*?<!--\s*SEO:END\s*-->/i,
+      seoBlock.trimStart(),
+    );
+  } else {
+    html = stripGenericSeo(template).replace(
       /<\/head>/i,
-      `<!-- Pré-renderizado para ${esc(pageUrl(route.path))} -->\n${seoHead(route)}  </head>`,
-    )
-    .replace(/<app-root>\s*<\/app-root>/i, semanticFallback(route));
+      `${seoBlock}\n  </head>`,
+    );
+  }
+
+  html = adjustHeroPreload(html, route).replace(/<app-root>\s*<\/app-root>/i, semanticFallback(route));
 
   const relative = route.path === '/' ? '' : route.path.replace(/^\//, '');
   const dir = path.join(DIST, relative);

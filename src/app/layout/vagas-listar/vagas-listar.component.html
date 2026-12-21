@@ -48,7 +48,7 @@
           @for (vaga of filteredVagas(); track vaga.id || vaga.posicao) {
             <button type="button" class="vl-card vl-col" (click)="openVaga(vaga)">
               <div class="vl-media">
-                <img [src]="vaga.imageUrl || '/img/vaga.webp'" [alt]="vaga.posicao" class="vl-img" loading="lazy" />
+                <img [src]="vaga.imageUrl || '/img/vaga.webp'" [alt]="vaga.posicao" class="vl-img" loading="lazy" decoding="async" />
                 <div class="vl-scrim" aria-hidden="true"></div>
                 @if (vaga.departamento) {
                   <span class="vl-dept-badge">{{ vaga.departamento }}</span>
@@ -100,7 +100,7 @@
     <div class="vl-dlg-shell vl-top vl-col">
       <!-- Banner Header -->
       <header class="vl-dlg-hero">
-        <img [src]="vaga.imageUrl || '/img/vaga.webp'" [alt]="vaga.posicao" class="vl-dlg-bg" />
+        <img [src]="vaga.imageUrl || '/img/vaga.webp'" [alt]="vaga.posicao" class="vl-dlg-bg" loading="lazy" decoding="async" />
         <div class="vl-dlg-ov" aria-hidden="true"></div>
 
         <button type="button" class="vl-close" (click)="closeDialog()" aria-label="Fechar">

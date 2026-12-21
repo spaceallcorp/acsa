@@ -1,4 +1,5 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, inject, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, PLATFORM_ID, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 export interface MetricStat {
@@ -6,7 +7,6 @@ export interface MetricStat {
   readonly target: number;
   readonly prefix?: string;
   readonly labelKey: string;
-  readonly icon: 'cables' | 'ixp' | 'dc' | 'pops' | 'peering' | 'globe';
 }
 
 @Component({
@@ -19,14 +19,15 @@ export interface MetricStat {
 export class NumerosComponent implements AfterViewInit, OnDestroy {
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly translate = inject(TranslateService);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly stats: readonly MetricStat[] = [
-    { id: 'cabos', target: 3, labelKey: 'num.cabos', icon: 'cables' },
-    { id: 'ixp', target: 27, prefix: '+', labelKey: 'num.ixp', icon: 'ixp' },
-    { id: 'dc', target: 1000, prefix: '+', labelKey: 'num.datacenters', icon: 'dc' },
-    { id: 'pops', target: 30, prefix: '+', labelKey: 'num.pops', icon: 'pops' },
-    { id: 'peering', target: 6000, prefix: '+', labelKey: 'num.peering', icon: 'peering' },
-    { id: 'continentes', target: 4, prefix: '+', labelKey: 'num.continentes', icon: 'globe' },
+    { id: 'cabos', target: 3, labelKey: 'num.cabos' },
+    { id: 'ixp', target: 27, prefix: '+', labelKey: 'num.ixp' },
+    { id: 'dc', target: 1000, prefix: '+', labelKey: 'num.datacenters' },
+    { id: 'pops', target: 30, prefix: '+', labelKey: 'num.pops' },
+    { id: 'peering', target: 6000, prefix: '+', labelKey: 'num.peering' },
+    { id: 'continentes', target: 4, prefix: '+', labelKey: 'num.continentes' },
   ];
 
   readonly displayValues = signal<number[]>(this.stats.map(() => 0));
@@ -36,9 +37,13 @@ export class NumerosComponent implements AfterViewInit, OnDestroy {
   private hasAnimated = false;
 
   ngAfterViewInit(): void {
-    const reduceMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!this.isBrowser) {
+      this.displayValues.set(this.stats.map((s) => s.target));
+      this.hasAnimated = true;
+      return;
+    }
+
+    const reduceMotion = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
     if (reduceMotion || typeof IntersectionObserver === 'undefined') {
       this.displayValues.set(this.stats.map((s) => s.target));

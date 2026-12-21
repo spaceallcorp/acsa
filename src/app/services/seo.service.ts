@@ -14,6 +14,8 @@ export interface SeoConfig {
   type?: SeoPageType;
   noindex?: boolean;
   lang?: string;
+  authorName?: string;
+  datePublished?: string;
 }
 
 const SITE_URL = 'https://angolacables.com';
@@ -24,6 +26,13 @@ const DEFAULT_DESCRIPTION =
 const DEFAULT_IMAGE = `${SITE_URL}/img/og-angolacables.jpg`;
 const JSONLD_SCRIPT_ID = 'ac-seo-jsonld';
 const NOINDEX_HOSTS = new Set(['pages.angolacables.com']);
+const SOCIAL_PROFILES = [
+  'https://ao.linkedin.com/company/angola-cables',
+  'https://web.facebook.com/AngolaCables/',
+  'https://www.instagram.com/angolacables/',
+  'https://www.youtube.com/@AngolaCablesTV',
+  'https://x.com/angola_cables',
+];
 
 const PRODUCT_SEO_PRESETS: Record<string, { title: string; description: string; image?: string }> = {
   ip_transit: {
@@ -180,7 +189,7 @@ export class SeoService {
   public update(config: SeoConfig): void {
     const cleanPath = this.normalizePath(config.path ?? this.router.url);
     const url = `${SITE_URL}${cleanPath}`;
-    const title = (config.title || DEFAULT_TITLE).trim();
+    const title = this.formatTitle(config.title || DEFAULT_TITLE);
     const description = this.cleanDescription(config.description || DEFAULT_DESCRIPTION);
     const image = this.normalizeImage(config.image);
     const type: SeoPageType = config.type || 'webpage';
@@ -188,7 +197,9 @@ export class SeoService {
     const isBlockedHost =
       this.isBrowser && NOINDEX_HOSTS.has(window.location.hostname.toLowerCase());
     const shouldNoindex = Boolean(config.noindex) || isBlockedHost;
-    const robots = shouldNoindex ? 'noindex, nofollow' : 'index, follow';
+    const robots = shouldNoindex
+      ? 'noindex, nofollow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
     if (config.lang) {
       this.setLanguage(config.lang);
@@ -210,6 +221,7 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:image:alt', content: title });
 
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.meta.updateTag({ name: 'twitter:site', content: '@angola_cables' });
     this.meta.updateTag({ name: 'twitter:title', content: title });
     this.meta.updateTag({ name: 'twitter:description', content: description });
     this.meta.updateTag({ name: 'twitter:image', content: image });
@@ -220,8 +232,51 @@ export class SeoService {
     if (shouldNoindex) {
       this.removeJsonLd();
     } else {
-      this.updateJsonLd({ title, description, image, type, url });
+      this.updateJsonLd({
+        title,
+        description,
+        image,
+        type,
+        url,
+        cleanPath,
+        authorName: config.authorName,
+        datePublished: config.datePublished,
+      });
     }
+  }
+
+  public formatTitle(rawTitle: string, maxLength = 65): string {
+    const cleaned = (rawTitle || DEFAULT_TITLE).replace(/\s+/g, ' ').trim();
+    if (!cleaned) return DEFAULT_TITLE;
+
+    // Preserve hand-crafted titles that already include brand or fit comfortably
+    const hasBrand = /angola cables/i.test(cleaned);
+    if (hasBrand) {
+      const normalized = cleaned.replace(/\s+[-–]\s+Angola Cables$/i, ` | ${SITE_NAME}`);
+      if (normalized.length <= maxLength) {
+        return normalized;
+      }
+      const suffix = ` | ${SITE_NAME}`;
+      const base = normalized.replace(/\s*\|\s*Angola Cables$/i, '').trim();
+      const budget = Math.max(20, maxLength - suffix.length);
+      return `${this.truncateAtWord(base, budget)}${suffix}`;
+    }
+
+    if (cleaned.length <= maxLength && cleaned.includes('|')) {
+      return cleaned;
+    }
+
+    const suffix = ` | ${SITE_NAME}`;
+    const budget = Math.max(20, maxLength - suffix.length);
+    return `${this.truncateAtWord(cleaned, budget)}${suffix}`;
+  }
+
+  private truncateAtWord(text: string, maxLen: number): string {
+    if (text.length <= maxLen) return text;
+    const sliced = text.slice(0, maxLen - 1);
+    const lastSpace = sliced.lastIndexOf(' ');
+    const base = lastSpace > 16 ? sliced.slice(0, lastSpace) : sliced;
+    return `${base.replace(/[,:;.\-–|]+$/, '').trimEnd()}…`;
   }
 
   public getProductPreset(slug: string): { title: string; description: string; image?: string } | undefined {
@@ -297,12 +352,41 @@ export class SeoService {
     link.setAttribute('href', url);
   }
 
+  private buildBreadcrumbList(cleanPath: string, title: string, url: string): Record<string, unknown> | null {
+    if (!cleanPath || cleanPath === '/') return null;
+
+    const cleanLabel = title.replace(/\s*\|\s*Angola Cables$/i, '').trim() || title;
+    const items: Array<{ name: string; item: string }> = [{ name: 'Início', item: `${SITE_URL}/` }];
+
+    if (cleanPath.startsWith('/product/')) {
+      items.push({ name: 'Conectividade & Soluções', item: `${SITE_URL}/conectividade` });
+    } else if (cleanPath.startsWith('/artigo/') || cleanPath.startsWith('/artigos/')) {
+      items.push({ name: 'Blog', item: `${SITE_URL}/blog` });
+    }
+
+    items.push({ name: cleanLabel, item: url });
+
+    return {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: items.map((entry, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: entry.name,
+        item: entry.item,
+      })),
+    };
+  }
+
   private updateJsonLd(params: {
     title: string;
     description: string;
     image: string;
     type: SeoPageType;
     url: string;
+    cleanPath: string;
+    authorName?: string;
+    datePublished?: string;
   }): void {
     if (!this.doc?.head) return;
 
@@ -344,9 +428,15 @@ export class SeoService {
     };
 
     if (params.type === 'article') {
-      pageNode['headline'] = params.title;
+      pageNode['headline'] = params.title.replace(/\s*\|\s*Angola Cables$/i, '').trim();
       pageNode['image'] = params.image;
       pageNode['publisher'] = { '@id': `${SITE_URL}/#organization` };
+      pageNode['author'] = params.authorName
+        ? { '@type': 'Person', name: params.authorName }
+        : { '@id': `${SITE_URL}/#organization` };
+      if (params.datePublished) {
+        pageNode['datePublished'] = params.datePublished;
+      }
     } else if (params.type === 'product') {
       pageNode['brand'] = { '@type': 'Brand', name: SITE_NAME };
       pageNode['image'] = params.image;
@@ -354,27 +444,41 @@ export class SeoService {
       pageNode['provider'] = { '@id': `${SITE_URL}/#organization` };
     }
 
+    const graph: Record<string, unknown>[] = [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: `${SITE_URL}/img/logo-partners.png`,
+        image: DEFAULT_IMAGE,
+        sameAs: SOCIAL_PROFILES,
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'customer support',
+          url: `${SITE_URL}/contacto`,
+          availableLanguage: ['Portuguese', 'English', 'French'],
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        inLanguage: this.currentLang,
+      },
+      pageNode,
+    ];
+
+    const breadcrumb = this.buildBreadcrumbList(params.cleanPath, params.title, params.url);
+    if (breadcrumb) {
+      graph.push(breadcrumb);
+    }
+
     const payload = {
       '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Organization',
-          '@id': `${SITE_URL}/#organization`,
-          name: SITE_NAME,
-          url: SITE_URL,
-          logo: `${SITE_URL}/img/logo-partners.png`,
-          image: DEFAULT_IMAGE,
-        },
-        {
-          '@type': 'WebSite',
-          '@id': `${SITE_URL}/#website`,
-          url: SITE_URL,
-          name: SITE_NAME,
-          publisher: { '@id': `${SITE_URL}/#organization` },
-          inLanguage: this.currentLang,
-        },
-        pageNode,
-      ],
+      '@graph': graph,
     };
 
     script.textContent = JSON.stringify(payload);

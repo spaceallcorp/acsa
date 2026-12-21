@@ -165,7 +165,7 @@
           @if (form.get('coverUrl')?.value) {
           <div class="uk-margin-top">
             <p>Preview:</p>
-            <img   [src]="form.get('coverUrl')?.value" style="max-width: 100px; border-radius: 12px;" />
+            <img [src]="form.get('coverUrl')?.value" alt="Pré-visualização da imagem de cabeçalho" loading="lazy" decoding="async" style="max-width: 100px; border-radius: 12px;" />
           </div>
           }
         </div>
@@ -183,7 +183,7 @@
           @if (form.get('featuredImageUrl')?.value) {
           <div class="uk-margin-top">
             <p>Preview:</p>
-            <img [src]="form.get('featuredImageUrl')?.value" style="max-width: 100px; border-radius: 12px;" />
+            <img [src]="form.get('featuredImageUrl')?.value" alt="Pré-visualização da imagem em destaque" loading="lazy" decoding="async" style="max-width: 100px; border-radius: 12px;" />
           </div>
           }
         </div>

@@ -46,8 +46,8 @@
 .a-svg { width: 100%; height: auto; display: block; }
 .a-top { position: relative; }
 .a-top::before { content: ""; position: absolute; inset: 0 24px auto; height: 2px; background: linear-gradient(90deg, transparent, var(--c), var(--in), transparent); pointer-events: none; }
-.a-pill { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 6px 14px; border-radius: 999px; font: 700 .74rem/1.2 inherit; letter-spacing: .08em; text-transform: uppercase; background: var(--c14); border: 1px solid var(--c36); }
-.a-badge { color: var(--c); backdrop-filter: blur(10px); }
+.a-pill { display: inline-flex; align-items: center; gap: 8px; width: fit-content; font: 700 .74rem/1.2 inherit; letter-spacing: .09em; text-transform: uppercase; }
+.a-badge { color: var(--c); }
 .a-kicker { color: var(--ci); }
 .a-panel { overflow: hidden; display: grid; gap: clamp(24px, 3.8vw, 46px); align-items: center; padding: clamp(24px, 3.8vw, 44px); border-radius: 24px; background: #fff; border: 1px solid var(--ln); box-shadow: var(--sh); }
 .a-bar { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 999px; background: rgba(5, 11, 34, .95); border: 1px solid var(--c36); box-shadow: var(--shd); backdrop-filter: blur(12px); }
@@ -86,9 +86,7 @@
 .a-sub-wrap { position: sticky; top: 76px; z-index: 30; padding: 18px 0 6px; pointer-events: none; }
 .a-sub-scroll { display: flex; justify-content: center; padding: 4px; }
 .a-sub { pointer-events: auto; display: inline-flex; gap: 6px; }
-.a-sub-tab { display: inline-flex; align-items: center; gap: 7px; padding: 9px 17px; font-size: .82rem; }
-.a-sub-ic { display: inline-flex; color: var(--c); }
-.a-sub-tab.on .a-sub-ic { color: #02122b; }
+.a-sub-tab { display: inline-flex; align-items: center; padding: 9px 17px; font-size: .82rem; }
 
 .a-sec { padding-block: clamp(48px, 6vw, 84px); scroll-margin-top: 152px; }
 .a-team-sec { background: linear-gradient(180deg, #fff, var(--sf)); border-block: 1px solid var(--ln); }

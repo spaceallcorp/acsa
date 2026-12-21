@@ -20,7 +20,7 @@
       >
         <div class="al-featured-media">
           @if (featured.imageUrl) {
-            <img class="al-featured-img" [src]="featured.imageUrl" [alt]="featured.title" />
+            <img class="al-featured-img" [src]="featured.imageUrl" [alt]="featured.title" loading="lazy" decoding="async" />
           } @else {
             <div class="al-fallback-cover" aria-hidden="true">
               <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -98,7 +98,7 @@
             >
               <div class="al-card-media">
                 @if (post.imageUrl) {
-                  <img class="al-card-img" [src]="post.imageUrl" [alt]="post.title" loading="lazy" />
+                  <img class="al-card-img" [src]="post.imageUrl" [alt]="post.title" loading="lazy" decoding="async" />
                 } @else {
                   <div class="al-fallback-cover al-fallback-cover--sm" aria-hidden="true">
                     <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
