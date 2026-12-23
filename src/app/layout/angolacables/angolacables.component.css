@@ -87,8 +87,6 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  padding-left: 20px;
-  border-left: 4px solid var(--cyan);
 }
 
 .ac-presence-icon {
@@ -422,8 +420,6 @@
   .ac-presence-eyebrow {
     flex-direction: column;
     text-align: center;
-    padding-left: 0;
-    border-left: none;
     gap: 10px;
   }
 

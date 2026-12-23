@@ -1,87 +1,70 @@
-<!-- integrated-management-policy.component.html -->
-<app-menu></app-menu>
+<app-policy-layout
+  titleKey="policies.sgi.title"
+  categoryKey="policy.ui.category_governance"
+  [toc]="toc"
+  footerNoteKey="policies.sgi.signature">
 
-<div class="fundo-cabecalho">
-  <div class="gradiente-texto-cabecalho">
-    <div class="conteudo-cabecalho uk-margin-medium-top">
-      <div class="uk-container uk-margin-large-bottom">
-        <p class="uk-h4" style="color:white">{{ 'company.name' | translate }}</p>
-        <h1 style="color:rgba(39, 200, 227, 1); font-weight: bolder;">
-          {{ 'policies.sgi.title' | translate }}
-        </h1>
-      </div>
-    </div>
-  </div>
-</div>
+  <section id="sec-1" class="pl-section">
+    <h2><span class="pl-num">01</span> {{ 'policies.sgi.scope.title' | translate }}</h2>
+    <p>{{ 'policies.sgi.scope.p1' | translate }}</p>
+    <p>{{ 'policies.sgi.scope.p2' | translate }}</p>
+  </section>
 
-<div class="uk-container uk-margin-large-top uk-margin-large-bottom">
+  <section id="sec-2" class="pl-section">
+    <h2><span class="pl-num">02</span> {{ 'policies.sgi.certifications.title' | translate }}</h2>
+    <p>{{ 'policies.sgi.certifications.intro' | translate }}</p>
+    <ul>
+      <li>{{ 'policies.sgi.certifications.iso27001' | translate }}</li>
+      <li>{{ 'policies.sgi.certifications.iso27018' | translate }}</li>
+      <li>{{ 'policies.sgi.certifications.iso27701' | translate }}</li>
+      <li>{{ 'policies.sgi.certifications.iso20000' | translate }}</li>
+      <li>{{ 'policies.sgi.certifications.iso9001' | translate }}</li>
+      <li>{{ 'policies.sgi.certifications.iso37001' | translate }}</li>
+    </ul>
+  </section>
 
-    <section class="privacy-section">
-        <h2><span class="section-number">1</span> {{ 'policies.sgi.scope.title' | translate }}</h2>
-        <p>{{ 'policies.sgi.scope.p1' | translate }}</p>
-        <p>{{ 'policies.sgi.scope.p2' | translate }}</p>
-    </section>
+  <section id="sec-3" class="pl-section">
+    <h2><span class="pl-num">03</span> {{ 'policies.sgi.principles.title' | translate }}</h2>
+    <p>{{ 'policies.sgi.principles.p1' | translate }}</p>
+    <p>{{ 'policies.sgi.principles.p2' | translate }}</p>
+    <p>{{ 'policies.sgi.principles.p3' | translate }}</p>
+  </section>
 
-    <section class="privacy-section">
-        <h2><span class="section-number">2</span> {{ 'policies.sgi.certifications.title' | translate }}</h2>
-        <p>{{ 'policies.sgi.certifications.intro' | translate }}</p>
-        <ul>
-            <li>{{ 'policies.sgi.certifications.iso27001' | translate }}</li>
-            <li>{{ 'policies.sgi.certifications.iso27018' | translate }}</li>
-            <li>{{ 'policies.sgi.certifications.iso27701' | translate }}</li>
-            <li>{{ 'policies.sgi.certifications.iso20000' | translate }}</li>
-            <li>{{ 'policies.sgi.certifications.iso9001' | translate }}</li>
-            <li>{{ 'policies.sgi.certifications.iso37001' | translate }}</li>
-        </ul>
-    </section>
+  <section id="sec-4" class="pl-section">
+    <h2><span class="pl-num">04</span> {{ 'policies.sgi.security.title' | translate }}</h2>
+    <p>{{ 'policies.sgi.security.intro' | translate }}</p>
+    <ul>
+      <li>{{ 'policies.sgi.security.confidentiality' | translate }}</li>
+      <li>{{ 'policies.sgi.security.integrity' | translate }}</li>
+      <li>{{ 'policies.sgi.security.availability' | translate }}</li>
+    </ul>
+  </section>
 
-    <section class="privacy-section">
-        <h2><span class="section-number">3</span> {{ 'policies.sgi.principles.title' | translate }}</h2>
-        <p>{{ 'policies.sgi.principles.p1' | translate }}</p>
-        <p>{{ 'policies.sgi.principles.p2' | translate }}</p>
-        <p>{{ 'policies.sgi.principles.p3' | translate }}</p>
-    </section>
+  <section id="sec-5" class="pl-section">
+    <h2><span class="pl-num">05</span> {{ 'policies.sgi.serviceManagement.title' | translate }}</h2>
+    <p>{{ 'policies.sgi.serviceManagement.p1' | translate }}</p>
+    <p>{{ 'policies.sgi.serviceManagement.p2' | translate }}</p>
+  </section>
 
-    <section class="privacy-section">
-        <h2><span class="section-number">4</span> {{ 'policies.sgi.security.title' | translate }}</h2>
-        <p>{{ 'policies.sgi.security.intro' | translate }}</p>
-        <ul>
-            <li>{{ 'policies.sgi.security.confidentiality' | translate }}</li>
-            <li>{{ 'policies.sgi.security.integrity' | translate }}</li>
-            <li>{{ 'policies.sgi.security.availability' | translate }}</li>
-        </ul>
-    </section>
+  <section id="sec-6" class="pl-section">
+    <h2><span class="pl-num">06</span> {{ 'policies.sgi.privacy.title' | translate }}</h2>
+    <p>{{ 'policies.sgi.privacy.p1' | translate }}</p>
+    <p>{{ 'policies.sgi.privacy.p2' | translate }}</p>
+  </section>
 
-    <section class="privacy-section">
-        <h2><span class="section-number">5</span> {{ 'policies.sgi.serviceManagement.title' | translate }}</h2>
-        <p>{{ 'policies.sgi.serviceManagement.p1' | translate }}</p>
-        <p>{{ 'policies.sgi.serviceManagement.p2' | translate }}</p>
-    </section>
+  <section id="sec-7" class="pl-section">
+    <h2><span class="pl-num">07</span> {{ 'policies.sgi.ethics.title' | translate }}</h2>
+    <p>{{ 'policies.sgi.ethics.intro' | translate }}</p>
+    <ul>
+      <li>{{ 'policies.sgi.ethics.antibribery' | translate }}</li>
+      <li>{{ 'policies.sgi.ethics.transparency' | translate }}</li>
+      <li>{{ 'policies.sgi.ethics.integrity' | translate }}</li>
+    </ul>
+  </section>
 
-    <section class="privacy-section">
-        <h2><span class="section-number">6</span> {{ 'policies.sgi.privacy.title' | translate }}</h2>
-        <p>{{ 'policies.sgi.privacy.p1' | translate }}</p>
-        <p>{{ 'policies.sgi.privacy.p2' | translate }}</p>
-    </section>
+  <section id="sec-8" class="pl-section">
+    <h2><span class="pl-num">08</span> {{ 'policies.sgi.environment.title' | translate }}</h2>
+    <p>{{ 'policies.sgi.environment.intro' | translate }}</p>
+  </section>
 
-    <section class="privacy-section">
-        <h2><span class="section-number">7</span> {{ 'policies.sgi.ethics.title' | translate }}</h2>
-        <p>{{ 'policies.sgi.ethics.intro' | translate }}</p>
-        <ul>
-            <li>{{ 'policies.sgi.ethics.antibribery' | translate }}</li>
-            <li>{{ 'policies.sgi.ethics.transparency' | translate }}</li>
-            <li>{{ 'policies.sgi.ethics.integrity' | translate }}</li>
-        </ul>
-    </section>
-
-    <section class="privacy-section">
-        <h2><span class="section-number">8</span> {{ 'policies.sgi.environment.title' | translate }}</h2>
-        <p>{{ 'policies.sgi.environment.intro' | translate }}</p>
-    </section>
-
-    <footer>
-        <p class="last-updated">{{ 'policies.sgi.signature' | translate }}</p>
-    </footer>
-</div>
-
-<app-rodape></app-rodape>
+</app-policy-layout>

@@ -1,45 +1,30 @@
-import { Component, inject } from '@angular/core';
-import { RodapeComponent } from '../../layout/rodape/rodape.component';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { MenuComponent } from '../../layout/menu/menu.component';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { PolicyLayoutComponent, PolicyTocItem } from '../../layout/policy-layout/policy-layout.component';
 import { CookieConsentService } from '../../services/cookie-consent.service';
 
 @Component({
   selector: 'app-politicas-cookies',
-  imports: [RodapeComponent, TranslatePipe, MenuComponent],
+  standalone: true,
+  imports: [PolicyLayoutComponent, TranslatePipe],
   templateUrl: './politicas-cookies.component.html',
-  styleUrl: './politicas-cookies.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PoliticasCookiesComponent {
-  private cookieConsent = inject(CookieConsentService);
-  cookiesUpdatedDate = '2025-01-15'; // January is 0, so this represents January 15, 2025
+  private readonly cookieConsent = inject(CookieConsentService);
+  readonly cookiesUpdatedDate = '2025-01-15';
 
-  useLanguage(language: string): void {
-    this.translate.use(language);
-  }
+  readonly toc: readonly PolicyTocItem[] = [
+    { id: 'sec-1', number: '01', labelKey: 'policies.cookies.intro.title' },
+    { id: 'sec-2', number: '02', labelKey: 'policies.cookies.definitions.title' },
+    { id: 'sec-3', number: '03', labelKey: 'policies.cookies.purpose.title' },
+    { id: 'sec-4', number: '04', labelKey: 'policies.cookies.whatAre.title' },
+    { id: 'sec-5', number: '05', labelKey: 'policies.cookies.types.title' },
+    { id: 'sec-6', number: '06', labelKey: 'policies.cookies.management.title' },
+    { id: 'sec-7', number: '07', labelKey: 'policies.cookies.updates.title' },
+  ];
 
   openCookieSettings(): void {
     this.cookieConsent.openPreferences();
-  }
-
-  constructor(private translate: TranslateService) {}
-
-  languages = [
-    { code: 'pt', name: 'PT', flag: 'assets/flags/pt-flag.svg' },
-    { code: 'en', name: 'EN', flag: 'assets/flags/us-flag.svg' },
-    // Add more languages as needed
-    { code: 'fr', name: 'FR', flag: 'assets/flags/fr-flag.svg' },
-    { code: 'es', name: 'ES', flag: 'assets/flags/es-flag.svg' },
-  ];
-
-  selectedLanguage = this.languages[0]; // Default to first language
-
-  onLanguageChange(event: Event) {
-    const select = event.target as HTMLSelectElement;
-    const langCode = select.value;
-    const foundLang = this.languages.find((l) => l.code === langCode);
-    if (foundLang) {
-      this.selectedLanguage = foundLang;
-    }
   }
 }

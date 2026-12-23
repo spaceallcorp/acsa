@@ -8,14 +8,6 @@
         </span>
         <h2 class="bl-title">{{ 'aprenda.team' | translate }}</h2>
       </div>
-
-      <a class="bl-cta" routerLink="/blog">
-        <span>{{ 'ver.todos' | translate }}</span>
-        <svg class="bl-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14M13 5l7 7-7 7" />
-        </svg>
-      </a>
     </header>
 
     <!-- Latest 3 Articles Grid -->
@@ -91,5 +83,15 @@
         <div class="bl-skeleton"></div>
       </div>
     }
+
+    <div class="bl-cta-wrap">
+      <a class="bl-cta" routerLink="/blog">
+        <span>{{ 'ver.todos' | translate }}</span>
+        <svg class="bl-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
   </div>
 </section>

@@ -372,6 +372,21 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'termos-condicoes',
+    loadComponent: () =>
+      import('./paginas/termos-condicoes/termos-condicoes.component').then(
+        (m) => m.TermosCondicoesComponent,
+      ),
+    title: 'Termos e Condições | Angola Cables',
+    data: {
+      seo: {
+        description: 'Termos e condições gerais de acesso e utilização do portal da Angola Cables.',
+        type: 'webpage',
+        noindex: true,
+      },
+    },
+  },
+  {
     path: 'privacy-policies',
     loadComponent: () =>
       import('./paginas/privacy-policies/privacy-policies.component').then(

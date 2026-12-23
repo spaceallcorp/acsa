@@ -1,41 +1,23 @@
-import { Component } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { MenuComponent } from '../../layout/menu/menu.component';
-import { RodapeComponent } from '../../layout/rodape/rodape.component';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { PolicyLayoutComponent, PolicyTocItem } from '../../layout/policy-layout/policy-layout.component';
 
 @Component({
   selector: 'app-sgi',
-  imports: [TranslatePipe, MenuComponent, MenuComponent, RodapeComponent],
+  standalone: true,
+  imports: [PolicyLayoutComponent, TranslatePipe],
   templateUrl: './sgi.component.html',
-  styleUrl: './sgi.component.css'
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SgiComponent {
-
-
-   useLanguage(language: string): void {
-                this.translate.use(language);
-            }
-            
-            constructor(private translate: TranslateService) {}
-    
-            languages = [
-              { code: 'pt', name: 'PT', flag: 'assets/flags/pt-flag.svg' },
-              { code: 'en', name: 'EN', flag: 'assets/flags/us-flag.svg' },
-              // Add more languages as needed
-              { code: 'fr', name: 'FR', flag: 'assets/flags/fr-flag.svg' },
-              { code: 'es', name: 'ES', flag: 'assets/flags/es-flag.svg' }
-            ];
-          
-            selectedLanguage = this.languages[0]; // Default to first language
-          
-            onLanguageChange(event: Event) {
-              const select = event.target as HTMLSelectElement;
-              const langCode = select.value;
-              const foundLang = this.languages.find(l => l.code === langCode);
-              if (foundLang) {
-                this.selectedLanguage = foundLang;
-              }
-            }
-  
-
+  readonly toc: readonly PolicyTocItem[] = [
+    { id: 'sec-1', number: '01', labelKey: 'policies.sgi.scope.title' },
+    { id: 'sec-2', number: '02', labelKey: 'policies.sgi.certifications.title' },
+    { id: 'sec-3', number: '03', labelKey: 'policies.sgi.principles.title' },
+    { id: 'sec-4', number: '04', labelKey: 'policies.sgi.security.title' },
+    { id: 'sec-5', number: '05', labelKey: 'policies.sgi.serviceManagement.title' },
+    { id: 'sec-6', number: '06', labelKey: 'policies.sgi.privacy.title' },
+    { id: 'sec-7', number: '07', labelKey: 'policies.sgi.ethics.title' },
+    { id: 'sec-8', number: '08', labelKey: 'policies.sgi.environment.title' },
+  ];
 }

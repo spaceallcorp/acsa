@@ -1,77 +1,51 @@
-<!-- integrated-management-policy.component.html -->
-<app-menu></app-menu>
+<app-policy-layout
+  titleKey="policies.anti.title"
+  categoryKey="policy.ui.category_governance"
+  [toc]="toc">
 
-<div class="fundo-cabecalho">
-    <div class="gradiente-texto-cabecalho">
-        <div class="conteudo-cabecalho uk-margin-medium-top">
-            <div class="uk-container uk-margin-large-bottom">
-                <p class="uk-h4" style="color:white">{{ 'company.name' | translate }}</p>
-                <h1 style="color:rgba(39, 200, 227, 1); font-weight: bolder;">
-                    {{ 'policies.anti.title' | translate }}
-                </h1>
-            </div>
-        </div>
+  <p class="pl-lead-banner">{{ 'policies.anti.standards' | translate }}</p>
+
+  <section id="sec-1" class="pl-section">
+    <h2><span class="pl-num">01</span> {{ 'policies.anti.section1.title' | translate }}</h2>
+    <p>{{ 'policies.anti.section1.description' | translate }}</p>
+
+    <div class="pl-callout pl-callout--contact">
+      <ul>
+        <li>
+          <strong>{{ 'policies.shared.portal' | translate }}:</strong>
+          <a [href]="'policies.anti.section1.link' | translate" target="_blank" rel="noopener noreferrer">
+            {{ 'policies.anti.section1.link' | translate }}
+          </a>
+        </li>
+        <li>
+          <strong>{{ 'policies.shared.email' | translate }}:</strong>
+          <a [href]="'mailto:' + ('policies.anti.section1.email' | translate)">
+            {{ 'policies.anti.section1.email' | translate }}
+          </a>
+        </li>
+      </ul>
     </div>
-</div>
+  </section>
 
-<div class="uk-container uk-margin-large-top uk-margin-large-bottom">
+  <section id="sec-2" class="pl-section">
+    <h2><span class="pl-num">02</span> {{ 'policies.anti.section2.title' | translate }}</h2>
+    <p>{{ 'policies.anti.section2.intro' | translate }}</p>
+    <ul>
+      <li>{{ 'policies.anti.section2.itemA' | translate }}</li>
+      <li>{{ 'policies.anti.section2.itemB' | translate }}</li>
+      <li>{{ 'policies.anti.section2.itemC' | translate }}</li>
+    </ul>
+  </section>
 
-    <section class="policy anti-bribery uk-section uk-section-default">
-    <div class="uk-container">
+  <section id="sec-3" class="pl-section">
+    <h2><span class="pl-num">03</span> {{ 'policies.anti.section3.title' | translate }}</h2>
+    <p>{{ 'policies.anti.section3.conditions' | translate }}</p>
+    <ul>
+      <li>{{ 'policies.anti.section3.itemA' | translate }}</li>
+      <li>{{ 'policies.anti.section3.itemB' | translate }}</li>
+      <li>{{ 'policies.anti.section3.itemC' | translate }}</li>
+      <li>{{ 'policies.anti.section3.itemD' | translate }}</li>
+    </ul>
+  </section>
 
-     
-        <!-- Standards paragraph -->
-        <p class="uk-text-meta">{{ 'policies.anti.standards' | translate }}</p>
-
-        <hr class="uk-divider-small">
-
-        <!-- SECTION 1 -->
-        <h2>{{ 'policies.anti.section1.title' | translate }}</h2>
-        <p>{{ 'policies.anti.section1.description' | translate }}</p>
-
-        <ul class="uk-list uk-list-striped">
-            <li>
-                <strong>{{ 'policies.shared.portal' | translate }}</strong>:
-                <a [href]="'policies.anti.section1.link' | translate" target="_blank">
-                    {{ 'policies.anti.section1.link' | translate }}
-                </a>
-            </li>
-            <li>
-                <strong>{{ 'policies.shared.email' | translate }}</strong>:
-                <a [href]="'mailto:' + ('policies.anti.section1.email' | translate)">
-                    {{ 'policies.anti.section1.email' | translate }}
-                </a>
-            </li>
-        </ul>
-
-        <hr class="uk-divider-small">
-
-        <!-- SECTION 2 -->
-        <h2>{{ 'policies.anti.section2.title' | translate }}</h2>
-        <p>{{ 'policies.anti.section2.intro' | translate }}</p>
-
-        <ul class="uk-list uk-list-bullet">
-            <li>{{ 'policies.anti.section2.itemA' | translate }}</li>
-            <li>{{ 'policies.anti.section2.itemB' | translate }}</li>
-            <li>{{ 'policies.anti.section2.itemC' | translate }}</li>
-        </ul>
-
-        <hr class="uk-divider-small">
-
-        <!-- SECTION 3 -->
-        <h2>{{ 'policies.anti.section3.title' | translate }}</h2>
-        <p>{{ 'policies.anti.section3.conditions' | translate }}</p>
-
-        <ul class="uk-list uk-list-bullet">
-            <li>{{ 'policies.anti.section3.itemA' | translate }}</li>
-            <li>{{ 'policies.anti.section3.itemB' | translate }}</li>
-            <li>{{ 'policies.anti.section3.itemC' | translate }}</li>
-            <li>{{ 'policies.anti.section3.itemD' | translate }}</li>
-        </ul>
-
-    </div>
-</section>
-
-</div>
-
-<app-rodape></app-rodape>
+</app-policy-layout>

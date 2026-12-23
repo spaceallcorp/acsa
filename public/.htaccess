@@ -50,7 +50,7 @@ DirectorySlash Off
   RewriteRule ^$ index.html [L]
 
   # Dynamic & non-prerendered SPA routes still use the app shell
-  RewriteRule ^(product|artigo|eventos|noticias|blog|recrutamento|community-lists|login|dashboard|conta|mkt-proibido|postar|postar-vaga|privacy-policies|cookies-policies|politicas-cont-negocios|politicas-contrat|politicas-id-dued|politicas-seginf|sgi|anti)(/|$) index.html [L]
+  RewriteRule ^(product|artigo|eventos|noticias|blog|recrutamento|community-lists|login|dashboard|conta|mkt-proibido|postar|postar-vaga|termos-condicoes|privacy-policies|cookies-policies|politicas-cont-negocios|politicas-contrat|politicas-id-dued|politicas-seginf|sgi|anti)(/|$) index.html [L]
 
   # Everything else is a real 404, never a 200 with the home page
   RewriteRule ^ - [R=404,L]

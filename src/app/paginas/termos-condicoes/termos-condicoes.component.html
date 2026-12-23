@@ -1,0 +1,81 @@
+<app-policy-layout
+  titleKey="terms.title"
+  categoryKey="policy.ui.category_legal"
+  summaryKey="terms.summary"
+  [toc]="toc"
+  updatedLabelKey="policy.ui.updated"
+  [updatedValue]="updatedDate">
+
+  <section id="sec-1" class="pl-section">
+    <h2><span class="pl-num">01</span> {{ 'terms.s1.title' | translate }}</h2>
+    <p>{{ 'terms.s1.p1' | translate }}</p>
+    <p>{{ 'terms.s1.p2' | translate }}</p>
+  </section>
+
+  <section id="sec-2" class="pl-section">
+    <h2><span class="pl-num">02</span> {{ 'terms.s2.title' | translate }}</h2>
+    <p>{{ 'terms.s2.p1' | translate }}</p>
+    <ul>
+      <li>{{ 'terms.s2.i1' | translate }}</li>
+      <li>{{ 'terms.s2.i2' | translate }}</li>
+      <li>{{ 'terms.s2.i3' | translate }}</li>
+      <li>{{ 'terms.s2.i4' | translate }}</li>
+    </ul>
+  </section>
+
+  <section id="sec-3" class="pl-section">
+    <h2><span class="pl-num">03</span> {{ 'terms.s3.title' | translate }}</h2>
+    <p>{{ 'terms.s3.p1' | translate }}</p>
+    <p>{{ 'terms.s3.p2' | translate }}</p>
+  </section>
+
+  <section id="sec-4" class="pl-section">
+    <h2><span class="pl-num">04</span> {{ 'terms.s4.title' | translate }}</h2>
+    <p>{{ 'terms.s4.p1' | translate }}</p>
+    <p>{{ 'terms.s4.p2' | translate }}</p>
+  </section>
+
+  <section id="sec-5" class="pl-section">
+    <h2><span class="pl-num">05</span> {{ 'terms.s5.title' | translate }}</h2>
+    <p>{{ 'terms.s5.p1' | translate }}</p>
+    <p>{{ 'terms.s5.p2' | translate }}</p>
+  </section>
+
+  <section id="sec-6" class="pl-section">
+    <h2><span class="pl-num">06</span> {{ 'terms.s6.title' | translate }}</h2>
+    <p>{{ 'terms.s6.p1' | translate }}</p>
+  </section>
+
+  <section id="sec-7" class="pl-section">
+    <h2><span class="pl-num">07</span> {{ 'terms.s7.title' | translate }}</h2>
+    <p>{{ 'terms.s7.p1' | translate }}</p>
+    <div class="pl-callout">
+      <p>
+        <a routerLink="/privacy-policies">{{ 'privacy.policies.title' | translate }}</a>
+        &nbsp;·&nbsp;
+        <a routerLink="/cookies-policies">{{ 'policies.cookies.title' | translate }}</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="sec-8" class="pl-section">
+    <h2><span class="pl-num">08</span> {{ 'terms.s8.title' | translate }}</h2>
+    <p>{{ 'terms.s8.p1' | translate }}</p>
+    <p>{{ 'terms.s8.p2' | translate }}</p>
+  </section>
+
+  <section id="sec-9" class="pl-section">
+    <h2><span class="pl-num">09</span> {{ 'terms.s9.title' | translate }}</h2>
+    <div class="pl-callout pl-callout--contact">
+      <p>{{ 'terms.s9.p1' | translate }}</p>
+      <p>
+        <a routerLink="/contacto">{{ 'contato' | translate }}</a>
+        &nbsp;·&nbsp;
+        <a href="https://portaldenuncias.angolacables.co.ao/" target="_blank" rel="noopener noreferrer">
+          {{ 'canal.denuncias' | translate }}
+        </a>
+      </p>
+    </div>
+  </section>
+
+</app-policy-layout>

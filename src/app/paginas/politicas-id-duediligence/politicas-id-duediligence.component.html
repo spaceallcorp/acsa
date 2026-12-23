@@ -1,34 +1,19 @@
-<!-- privacy-policy.component.html -->
-<app-menu></app-menu>
+<app-policy-layout
+  titleKey="customer.dueDiligence.policy.title"
+  categoryKey="policy.ui.category_governance"
+  [toc]="toc">
 
-<div class="fundo-cabecalho">
-  <div class="gradiente-texto-cabecalho">
-    <div class="conteudo-cabecalho uk-margin-medium-top">
-      <div class="uk-container uk-margin-large-bottom">
-        <p class="uk-h4" style="color:white">{{ 'company.name' | translate }}</p>
-        <h1 style="color:rgba(39, 200, 227, 1); font-weight: bolder;">{{ 'customer.dueDiligence.policy.title' | translate }}</h1>
-      </div>
-    </div>
-  </div>
-</div>
+  <section id="sec-1" class="pl-section">
+    <h2><span class="pl-num">01</span> {{ 'customer.dueDiligence.objective.title' | translate }}</h2>
+    <p>{{ 'customer.dueDiligence.objective.paragraph1' | translate }}</p>
+    <p>{{ 'customer.dueDiligence.objective.paragraph2' | translate }}</p>
+  </section>
 
-<div class="uk-container uk-margin-large-top uk-margin-large-bottom">
-    <section class="privacy-section">
-        <h2>{{ 'customer.dueDiligence.objective.title' | translate }}</h2>
-        <p>{{ 'customer.dueDiligence.objective.paragraph1' | translate }}</p>
-        <p>{{ 'customer.dueDiligence.objective.paragraph2' | translate }}</p>
-    </section>
+  <section id="sec-2" class="pl-section">
+    <h2><span class="pl-num">02</span> {{ 'customer.dueDiligence.scope.title' | translate }}</h2>
+    <p>{{ 'customer.dueDiligence.scope.paragraph1' | translate }}</p>
+    <p>{{ 'customer.dueDiligence.scope.paragraph2' | translate }}</p>
+    <p>{{ 'customer.dueDiligence.scope.paragraph3' | translate }}</p>
+  </section>
 
-    <section class="privacy-section">
-        <h2>{{ 'customer.dueDiligence.scope.title' | translate }}</h2>
-        <p>{{ 'customer.dueDiligence.scope.paragraph1' | translate }}</p>
-        <p>{{ 'customer.dueDiligence.scope.paragraph2' | translate }}</p>
-        <p>{{ 'customer.dueDiligence.scope.paragraph3' | translate }}</p>
-    </section>
-
-    <footer>
-        <p class="last-updated">{{ 'company.name' | translate }} - {{ 'customer.dueDiligence.policy.title' | translate }}</p>
-    </footer>
-</div>
-
-<app-rodape></app-rodape>
+</app-policy-layout>

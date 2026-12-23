@@ -1,0 +1,550 @@
+/* Angola Cables — Unified Legal, Governance & Policy Editorial Layout */
+.pl-page {
+  --pl-navy-deep: #02071a;
+  --pl-navy: #050d26;
+  --pl-navy-mid: #081844;
+  --pl-cyan: #28C1FD;
+  --pl-cyan-deep: #0ea5e9;
+  --pl-cyan-ink: #0284c7;
+  --pl-indigo: #6366f1;
+  --pl-surface: #f4f7fb;
+  --pl-ink: #0f172a;
+  --pl-muted: #475569;
+  --pl-line: rgba(5, 13, 38, 0.09);
+  --pl-ease: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--pl-surface);
+  color: var(--pl-ink);
+  min-height: 100vh;
+}
+
+.pl-container {
+  max-width: 1260px;
+}
+
+/* Command Hero */
+.pl-hero {
+  position: relative;
+  min-height: 350px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 0 0 32px 32px;
+  background: var(--pl-navy-deep);
+}
+
+.pl-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.42;
+  z-index: 0;
+}
+
+.pl-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(58% 72% at 16% 18%, rgba(40, 193, 253, 0.22), transparent 65%),
+    linear-gradient(180deg, rgba(2, 7, 26, 0.78) 0%, rgba(4, 15, 48, 0.92) 58%, rgba(2, 9, 32, 0.98) 100%);
+}
+
+.pl-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 132px 0 54px;
+}
+
+.pl-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(40, 193, 253, 0.14);
+  border: 1px solid rgba(40, 193, 253, 0.38);
+  color: var(--pl-cyan);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pl-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(226, 232, 240, 0.88);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.pl-hero-title {
+  margin: 0 0 14px !important;
+  color: #ffffff;
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  max-width: 920px;
+  text-wrap: balance;
+}
+
+.pl-hero-summary {
+  margin: 0 0 24px !important;
+  color: rgba(226, 232, 240, 0.85);
+  font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+  line-height: 1.65;
+  max-width: 760px;
+}
+
+.pl-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.pl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--pl-ease), box-shadow var(--pl-ease), background-color var(--pl-ease), border-color var(--pl-ease);
+}
+
+.pl-btn:hover {
+  transform: translateY(-1px);
+}
+
+.pl-btn-primary {
+  background: linear-gradient(135deg, var(--pl-cyan) 0%, var(--pl-cyan-deep) 100%);
+  color: #02122b !important;
+  box-shadow: 0 8px 22px rgba(40, 193, 253, 0.28);
+}
+
+.pl-btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff !important;
+}
+
+.pl-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(40, 193, 253, 0.5);
+}
+
+/* Main 2-Column Editorial Grid */
+.pl-main {
+  padding: clamp(28px, 4vw, 48px) 0 clamp(56px, 6vw, 84px);
+}
+
+.pl-grid {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 38px);
+  align-items: start;
+}
+
+/* Sticky Sidebar */
+.pl-sidebar {
+  position: sticky;
+  top: 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pl-side-card {
+  background: #ffffff;
+  border: 1px solid var(--pl-line);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 14px 36px -24px rgba(2, 7, 26, 0.18);
+}
+
+.pl-side-heading {
+  margin: 0 0 12px !important;
+  color: var(--pl-navy);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.pl-toc-list,
+.pl-policy-nav {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pl-toc-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  color: var(--pl-muted) !important;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.38;
+  text-decoration: none !important;
+  transition: background-color var(--pl-ease), color var(--pl-ease);
+}
+
+.pl-toc-link:hover {
+  background: rgba(40, 193, 253, 0.1);
+  color: var(--pl-navy) !important;
+}
+
+.pl-toc-num {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--pl-cyan-ink);
+  padding-top: 2px;
+}
+
+.pl-policy-link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: var(--pl-muted) !important;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none !important;
+  transition: background-color var(--pl-ease), color var(--pl-ease), border-color var(--pl-ease);
+}
+
+.pl-policy-link:hover {
+  background: rgba(5, 13, 38, 0.04);
+  color: var(--pl-navy) !important;
+}
+
+.pl-policy-link.is-active {
+  background: rgba(40, 193, 253, 0.12);
+  border-color: rgba(2, 132, 199, 0.28);
+  color: var(--pl-navy) !important;
+  font-weight: 700;
+}
+
+/* Main Document Card */
+.pl-doc {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--pl-line);
+  border-radius: 24px;
+  box-shadow: 0 22px 54px -26px rgba(2, 7, 26, 0.16);
+  overflow: hidden;
+}
+
+.pl-doc::before {
+  content: "";
+  position: absolute;
+  inset: 0 28px auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--pl-cyan), var(--pl-indigo), transparent);
+}
+
+.pl-doc-body {
+  padding: clamp(24px, 3.6vw, 44px);
+}
+
+/* Projected Legal Sections */
+.pl-section {
+  scroll-margin-top: 112px;
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(5, 13, 38, 0.07);
+}
+
+.pl-section:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.pl-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px !important;
+  color: var(--pl-navy);
+  font-size: clamp(1.18rem, 1.8vw, 1.42rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.pl-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--pl-navy) 0%, var(--pl-navy-mid) 100%);
+  color: var(--pl-cyan);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.pl-section h3 {
+  margin: 22px 0 10px !important;
+  color: var(--pl-navy-mid);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.pl-section p {
+  margin: 0 0 14px !important;
+  color: var(--pl-muted);
+  font-size: 0.96rem;
+  line-height: 1.72;
+}
+
+.pl-section p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.pl-section ul,
+.pl-section ol {
+  margin: 10px 0 18px !important;
+  padding-left: 20px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.pl-section li {
+  color: var(--pl-muted);
+  font-size: 0.95rem;
+  line-height: 1.66;
+}
+
+.pl-section li strong {
+  color: var(--pl-ink);
+  font-weight: 700;
+}
+
+.pl-section a {
+  color: var(--pl-cyan-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pl-section a:hover {
+  color: var(--pl-navy);
+}
+
+.pl-lead-banner {
+  margin: 0 0 26px !important;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: rgba(5, 13, 38, 0.035);
+  border: 1px solid rgba(5, 13, 38, 0.08);
+  color: var(--pl-navy);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.62;
+}
+
+/* Callout Boxes */
+.pl-callout {
+  margin: 18px 0;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(2, 132, 199, 0.22);
+  background: rgba(40, 193, 253, 0.08);
+}
+
+.pl-callout p {
+  color: var(--pl-ink) !important;
+  font-size: 0.93rem;
+}
+
+.pl-callout--warn {
+  border-color: rgba(217, 119, 6, 0.3);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.pl-callout--contact {
+  border-color: rgba(5, 13, 38, 0.14);
+  background: linear-gradient(135deg, rgba(5, 13, 38, 0.04) 0%, rgba(40, 193, 253, 0.08) 100%);
+}
+
+/* Interactive Cookie Management Card */
+.pl-action-card {
+  margin: 20px 0;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--pl-navy) 0%, var(--pl-navy-mid) 100%);
+  border: 1px solid rgba(40, 193, 253, 0.32);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pl-action-card h3 {
+  margin: 0 0 6px !important;
+  color: #ffffff !important;
+  font-size: 1.02rem;
+}
+
+.pl-action-card p {
+  margin: 0 !important;
+  color: rgba(226, 232, 240, 0.85) !important;
+  font-size: 0.9rem;
+  max-width: 540px;
+}
+
+/* Document Footer */
+.pl-doc-footer {
+  padding: 20px clamp(24px, 3.6vw, 44px);
+  background: rgba(5, 13, 38, 0.025);
+  border-top: 1px solid var(--pl-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pl-doc-sign {
+  margin: 0 !important;
+  color: var(--pl-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.pl-doc-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pl-muted);
+  font-size: 0.84rem;
+}
+
+.pl-inline-link {
+  color: var(--pl-cyan-ink) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pl-inline-link:hover {
+  text-decoration: underline;
+}
+
+.pl-btn:focus-visible,
+.pl-toc-link:focus-visible,
+.pl-policy-link:focus-visible {
+  outline: 2px solid var(--pl-cyan);
+  outline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width: 959px) {
+  .pl-hero {
+    min-height: 300px;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .pl-hero-content {
+    padding: 112px 0 42px;
+  }
+
+  .pl-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pl-sidebar {
+    position: static;
+    order: 2;
+  }
+
+  .pl-doc {
+    order: 1;
+  }
+}
+
+/* Print-friendly Legal PDF export */
+@media print {
+  app-menu,
+  app-rodape,
+  .pl-sidebar,
+  .pl-hero-actions,
+  .pl-hero-bg,
+  .pl-hero-overlay,
+  .pl-action-card {
+    display: none !important;
+  }
+
+  .pl-page,
+  .pl-hero,
+  .pl-doc {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    min-height: auto !important;
+  }
+
+  .pl-hero-content {
+    padding: 0 0 16px !important;
+  }
+
+  .pl-hero-title {
+    color: #000000 !important;
+    font-size: 1.75rem !important;
+  }
+
+  .pl-badge,
+  .pl-meta-pill {
+    color: #333333 !important;
+    border: 1px solid #cccccc !important;
+    background: transparent !important;
+  }
+
+  .pl-grid {
+    display: block !important;
+  }
+
+  .pl-doc-body {
+    padding: 0 !important;
+  }
+}

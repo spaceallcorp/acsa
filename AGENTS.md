@@ -67,7 +67,9 @@ Guia técnico e convenções obrigatórias para desenvolvimento, SEO, performanc
 
 - **Ortografia & Conteúdo:** adoptar ortografia portuguesa pré-AO90 (ex.: *infra-estrutura*, *directa*, *óptica*, *protecção*, *actividade*) e não incluir menções a "Tier III".
 - **Acessibilidade:** manter o link `Saltar para o conteúdo principal` (`.ac-skip-link`) em `app.component.html` ligado a `<main id="main-content">`, `theme-color: #02071a`, `app-root:empty` escuro (zero flash branco) e `<noscript>` em `src/index.html`.
-- **UI:** manter `.cs-hero-title` sem `<br />` forçado (`text-wrap: balance`) e `.cs-tabs` com fundo sólido opaco (`#050b22`).
+- **UI:**
+  - Manter `.cs-hero-title` sem `<br />` forçado (`text-wrap: balance`) e `.cs-tabs` com fundo sólido opaco (`#050b22`).
+  - **Sem `border-left` decorativo (padrão típico de código gerado por IA):** não usar faixas laterais de destaque (`border-left: 2px/3px/4px solid ...`) em *callouts*, cartões, alertas, *toasts*, cabeçalhos ou itens activos de navegação. Preferir bordas uniformes subtis (`border: 1px solid ...`), contraste de superfície, espaçamento e hierarquia tipográfica. Só é aceitável `border-left` estrutural de `1px` em separadores de colunas/drawers ou em citações editoriais (`<blockquote>`).
 
 ---
 

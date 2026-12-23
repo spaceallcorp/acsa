@@ -1,0 +1,137 @@
+<app-menu></app-menu>
+
+<div class="pl-page">
+  <!-- Command Hero Banner -->
+  <header class="pl-hero" role="banner">
+    <img
+      class="pl-hero-bg"
+      src="/img/produtos/seguranca-banner.webp"
+      alt=""
+      aria-hidden="true"
+      loading="eager"
+      fetchpriority="high"
+      decoding="sync" />
+    <div class="pl-hero-overlay" aria-hidden="true"></div>
+
+    <div class="pl-hero-content">
+      <div class="uk-container pl-container">
+        <div class="pl-kicker-row">
+          <span class="pl-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>{{ 'company.name' | translate }} · {{ categoryKey | translate }}</span>
+          </span>
+
+          @if (updatedValue) {
+            <span class="pl-meta-pill">
+              {{ updatedLabelKey ? (updatedLabelKey | translate) : ('policy.ui.updated' | translate) }}: {{ updatedValue }}
+            </span>
+          }
+        </div>
+
+        <h1 class="pl-hero-title">{{ titleKey | translate }}</h1>
+
+        @if (summaryKey) {
+          <p class="pl-hero-summary">{{ summaryKey | translate }}</p>
+        }
+
+        <div class="pl-hero-actions">
+          <button type="button" class="pl-btn pl-btn-primary" (click)="printDocument()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>{{ 'policy.ui.print' | translate }}</span>
+          </button>
+
+          <a routerLink="/trust-center" class="pl-btn pl-btn-ghost">
+            <span>{{ 'menu-trust' | translate }}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Editorial 2-Column Layout -->
+  <main id="main-content" class="pl-main">
+    <div class="uk-container pl-container">
+      <div class="pl-grid">
+        <!-- Sticky Navigation Sidebar -->
+        <aside class="pl-sidebar" [attr.aria-label]="'policy.ui.navigation' | translate">
+          @if (toc.length > 0) {
+            <nav class="pl-side-card" [attr.aria-label]="'policy.ui.on_this_page' | translate">
+              <p class="pl-side-heading">{{ 'policy.ui.on_this_page' | translate }}</p>
+              <ol class="pl-toc-list">
+                @for (item of toc; track item.id; let idx = $index) {
+                  <li>
+                    <a
+                      class="pl-toc-link"
+                      [href]="'#' + item.id"
+                      (click)="scrollToSection(item.id, $event)">
+                      <span class="pl-toc-num">{{ item.number || (idx + 1).toString().padStart(2, '0') }}</span>
+                      <span class="pl-toc-text">{{ item.labelKey | translate }}</span>
+                    </a>
+                  </li>
+                }
+              </ol>
+            </nav>
+          }
+
+          <nav class="pl-side-card pl-side-policies" [attr.aria-label]="'ourpolicies' | translate">
+            <p class="pl-side-heading">{{ 'policy.ui.all_documents' | translate }}</p>
+            <ul class="pl-policy-nav">
+              @for (doc of policyLinks; track doc.path) {
+                <li>
+                  <a
+                    class="pl-policy-link"
+                    [routerLink]="doc.path"
+                    routerLinkActive="is-active"
+                    [routerLinkActiveOptions]="{ exact: true }">
+                    <span>{{ doc.labelKey | translate }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          </nav>
+        </aside>
+
+        <!-- Legal Document Content Card -->
+        <article class="pl-doc">
+          <div class="pl-doc-body">
+            <ng-content></ng-content>
+          </div>
+
+          <footer class="pl-doc-footer">
+            @if (footerNoteKey) {
+              <p class="pl-doc-sign">{{ footerNoteKey | translate }}</p>
+            } @else if (updatedLabelKey && updatedValue) {
+              <p class="pl-doc-sign">{{ updatedLabelKey | translate }} {{ updatedValue }}</p>
+            } @else {
+              <p class="pl-doc-sign">{{ 'company.name' | translate }} · {{ titleKey | translate }}</p>
+            }
+
+            <div class="pl-doc-footer-links">
+              <a routerLink="/contacto" class="pl-inline-link">{{ 'contato' | translate }}</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://portaldenuncias.angolacables.co.ao/" target="_blank" rel="noopener noreferrer"
+                class="pl-inline-link">
+                {{ 'canal.denuncias' | translate }}
+              </a>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </main>
+</div>
+
+<app-rodape></app-rodape>
