@@ -234,8 +234,21 @@ export class ThreatReportPopupComponent implements OnInit, OnDestroy {
     this.showValidationError.set(false);
     this.isSubmitting.set(true);
 
+    const raw = this.form.getRawValue();
+    const nameParts = raw.fullName.trim().split(/\s+/);
+    const firstName = nameParts[0] || raw.fullName.trim();
+    const lastName = nameParts.slice(1).join(' ');
+    const reportLangUpper = this.activeLang().toUpperCase();
+
     const payload = {
-      ...this.form.getRawValue(),
+      ...raw,
+      firstName,
+      lastName,
+      companyName: raw.company || '',
+      companyPosition: raw.role || '',
+      region: raw.country,
+      department: 'Threat Report 2026',
+      message: `Lead requested report download (Africa Cybersecurity Report — DDoS Attacks 2026 · ${reportLangUpper} · page: ${this.page} · source: ${this.launchSource()}).`,
       page: this.page,
       source: this.launchSource(),
       report_lang: this.activeLang(),
