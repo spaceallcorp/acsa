@@ -210,6 +210,27 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
+    path: 'security/report',
+    loadComponent: () =>
+      import('./paginas/security-report/security-report.component').then(
+        (m) => m.SecurityReportComponent,
+      ),
+    title: 'Relatório CiberSegurança África 2026 | Angola Cables',
+    data: {
+      seo: {
+        description:
+          'Nigéria, Angola e África do Sul: os ataques DDoS, as leis e o que vimos na rede Shields2Africa da Angola Cables em 2026. Descarregue o relatório completo em PT ou EN.',
+        image: '/img/produtos/seguranca-banner.webp',
+        type: 'article',
+      },
+    },
+  },
+  {
+    path: 'service-contact',
+    redirectTo: 'contacto',
+    pathMatch: 'full',
+  },
+  {
     path: 'noticias',
     loadComponent: () =>
       import('./paginas/noticias/noticias.component').then((m) => m.NoticiasComponent),

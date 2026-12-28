@@ -110,196 +110,270 @@
         </button>
       </header>
 
-      <!-- Modal Intro -->
-      <div class="tr-modal-intro">
-        <p id="tr-modal-title" class="tr-modal-title">{{ 'threatReport.modalTitle' | translate }}</p>
-        <p class="tr-modal-desc">{{ 'threatReport.modalDesc' | translate }}</p>
+      @switch (modalStep()) {
+        <!-- STEP 1: Narrative Overview (No form until clicking "Get the Report") -->
+        @case ('intro') {
+          <div class="tr-modal-intro">
+            <p id="tr-modal-title" class="tr-modal-title">{{ 'threatReport.modalTitle' | translate }}</p>
+            <p class="tr-modal-narrative">{{ 'threatReport.narrativeSubtitle' | translate }}</p>
+            <p class="tr-modal-desc">{{ 'threatReport.modalDesc' | translate }}</p>
 
-        <ul class="tr-highlights">
-          @for (key of highlightKeys; track key) {
-            <li>
-              <span class="tr-check" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </span>
-              <span>{{ key | translate }}</span>
-            </li>
-          }
-        </ul>
-      </div>
-
-      <!-- Report Language Switcher (PT / EN only) -->
-      <div class="tr-lang-bar">
-        <span class="tr-lang-label">{{ 'threatReport.langLabel' | translate }}</span>
-        <div class="tr-lang-pills" role="group" [attr.aria-label]="'threatReport.langLabel' | translate">
-          @for (item of reportLanguages; track item.code) {
-            <button
-              type="button"
-              class="tr-lang-pill"
-              [class.is-active]="activeLang() === item.code"
-              [attr.aria-pressed]="activeLang() === item.code"
-              (click)="selectReportLang(item.code)"
-            >
-              {{ item.label }}
-            </button>
-          }
-        </div>
-      </div>
-
-      @if (!submitSuccess()) {
-        <!-- Download Registration Form -->
-        <form class="tr-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-          <div class="tr-form-grid">
-            <div class="tr-field">
-              <label class="tr-label" for="tr-full-name">{{ 'threatReport.fullName' | translate }} *</label>
-              <input
-                id="tr-full-name"
-                type="text"
-                class="tr-input"
-                [class.is-invalid]="hasFieldError('fullName')"
-                formControlName="fullName"
-                autocomplete="name"
-                [placeholder]="'threatReport.fullNamePlaceholder' | translate"
-              />
+            <div class="tr-chips">
+              @for (chip of narrativeChips; track chip.valueKey) {
+                <span class="tr-chip">
+                  <strong>{{ chip.valueKey | translate }}</strong>
+                  <span>{{ chip.labelKey | translate }}</span>
+                </span>
+              }
             </div>
 
-            <div class="tr-field">
-              <label class="tr-label" for="tr-email">{{ 'threatReport.email' | translate }} *</label>
-              <input
-                id="tr-email"
-                type="email"
-                class="tr-input"
-                [class.is-invalid]="hasFieldError('email')"
-                formControlName="email"
-                autocomplete="email"
-                [placeholder]="'threatReport.emailPlaceholder' | translate"
-              />
-            </div>
+            <ul class="tr-highlights">
+              @for (key of highlightKeys; track key) {
+                <li>
+                  <span class="tr-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span>{{ key | translate }}</span>
+                </li>
+              }
+            </ul>
+          </div>
 
-            <div class="tr-field">
-              <label class="tr-label" for="tr-company">{{ 'threatReport.company' | translate }} *</label>
-              <input
-                id="tr-company"
-                type="text"
-                class="tr-input"
-                [class.is-invalid]="hasFieldError('company')"
-                formControlName="company"
-                autocomplete="organization"
-                [placeholder]="'threatReport.companyPlaceholder' | translate"
-              />
-            </div>
-
-            <div class="tr-field">
-              <label class="tr-label" for="tr-role">{{ 'threatReport.role' | translate }} *</label>
-              <input
-                id="tr-role"
-                type="text"
-                class="tr-input"
-                [class.is-invalid]="hasFieldError('role')"
-                formControlName="role"
-                autocomplete="organization-title"
-                [placeholder]="'threatReport.rolePlaceholder' | translate"
-              />
-            </div>
-
-            <div class="tr-field">
-              <label class="tr-label" for="tr-country">{{ 'threatReport.country' | translate }} *</label>
-              <input
-                id="tr-country"
-                type="text"
-                class="tr-input"
-                [class.is-invalid]="hasFieldError('country')"
-                formControlName="country"
-                autocomplete="country-name"
-                [placeholder]="'threatReport.countryPlaceholder' | translate"
-              />
-            </div>
-
-            <div class="tr-field">
-              <label class="tr-label" for="tr-phone">{{ 'threatReport.phone' | translate }}</label>
-              <input
-                id="tr-phone"
-                type="tel"
-                class="tr-input"
-                formControlName="phone"
-                autocomplete="tel"
-                [placeholder]="'threatReport.phonePlaceholder' | translate"
-              />
+          <!-- Report Edition Language Switcher (PT / EN only) -->
+          <div class="tr-lang-bar">
+            <span class="tr-lang-label">{{ 'threatReport.langLabel' | translate }}</span>
+            <div class="tr-lang-pills" role="group" [attr.aria-label]="'threatReport.langLabel' | translate">
+              @for (item of reportLanguages; track item.code) {
+                <button
+                  type="button"
+                  class="tr-lang-pill"
+                  [class.is-active]="activeLang() === item.code"
+                  [attr.aria-pressed]="activeLang() === item.code"
+                  (click)="selectReportLang(item.code)"
+                >
+                  {{ item.label }}
+                </button>
+              }
             </div>
           </div>
 
-          <label class="tr-consent">
-            <input type="checkbox" class="tr-checkbox" formControlName="consent" />
-            <span>
-              {{ 'threatReport.consentPrefix' | translate }}
-              <a routerLink="/privacy-policies" class="tr-policy-link" (click)="close()">
-                {{ 'threatReport.consentLink' | translate }}
-              </a>.
-            </span>
-          </label>
-
-          @if (showValidationError()) {
-            <p class="tr-error" role="alert">{{ 'threatReport.validationError' | translate }}</p>
-          }
-
-          <div class="tr-form-actions">
-            <button type="submit" class="tr-submit-btn" [disabled]="isSubmitting()">
+          <div class="tr-intro-actions">
+            <button type="button" class="tr-submit-btn" (click)="proceedToForm()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              <span>{{ (isSubmitting() ? 'threatReport.submittingLabel' : 'threatReport.submitLabel') | translate }}</span>
+              <span>{{ 'threatReport.getReportCta' | translate }} ({{ activeLang().toUpperCase() }})</span>
             </button>
           </div>
-        </form>
-      } @else {
-        <!-- Download Ready Confirmation State -->
-        <div class="tr-success" role="status" aria-live="polite">
-          <div class="tr-success-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-          </div>
-          <p class="tr-success-title">{{ 'threatReport.successTitle' | translate }}</p>
-          <p class="tr-success-desc">{{ 'threatReport.successDesc' | translate }}</p>
+        }
 
-          <div class="tr-success-actions">
-            @if (isExternalDownload()) {
-              <a
-                class="tr-submit-btn"
-                [href]="activeDownloadUrl()"
-                target="_blank"
-                rel="noopener noreferrer"
-                (click)="onDownloadClick()"
-              >
+        <!-- STEP 2: Registration Form (Shown only after clicking "Get the Report") -->
+        @case ('form') {
+          <div class="tr-form-header">
+            <button type="button" class="tr-back-btn" (click)="backToIntro()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              <span>{{ 'threatReport.backLabel' | translate }}</span>
+            </button>
+
+            <div class="tr-lang-pills" role="group" [attr.aria-label]="'threatReport.langLabel' | translate">
+              @for (item of reportLanguages; track item.code) {
+                <button
+                  type="button"
+                  class="tr-lang-pill"
+                  [class.is-active]="activeLang() === item.code"
+                  [attr.aria-pressed]="activeLang() === item.code"
+                  (click)="selectReportLang(item.code)"
+                >
+                  {{ item.label }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="tr-form-intro">
+            <p id="tr-modal-title" class="tr-modal-title tr-modal-title--sm">{{ 'threatReport.modalTitle' | translate }}</p>
+            <p class="tr-modal-desc">{{ 'threatReport.formIntro' | translate }}</p>
+          </div>
+
+          <form class="tr-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+            <div class="tr-form-grid">
+              <div class="tr-field">
+                <label class="tr-label" for="tr-full-name">{{ 'threatReport.fullName' | translate }} *</label>
+                <input
+                  id="tr-full-name"
+                  type="text"
+                  class="tr-input"
+                  [class.is-invalid]="hasFieldError('fullName')"
+                  formControlName="fullName"
+                  autocomplete="name"
+                  [placeholder]="'threatReport.fullNamePlaceholder' | translate"
+                />
+              </div>
+
+              <div class="tr-field">
+                <label class="tr-label" for="tr-email">{{ 'threatReport.email' | translate }} *</label>
+                <input
+                  id="tr-email"
+                  type="email"
+                  class="tr-input"
+                  [class.is-invalid]="hasFieldError('email')"
+                  formControlName="email"
+                  autocomplete="email"
+                  [placeholder]="'threatReport.emailPlaceholder' | translate"
+                />
+              </div>
+
+              <div class="tr-field">
+                <label class="tr-label" for="tr-company">{{ 'threatReport.company' | translate }} *</label>
+                <input
+                  id="tr-company"
+                  type="text"
+                  class="tr-input"
+                  [class.is-invalid]="hasFieldError('company')"
+                  formControlName="company"
+                  autocomplete="organization"
+                  [placeholder]="'threatReport.companyPlaceholder' | translate"
+                />
+              </div>
+
+              <div class="tr-field">
+                <label class="tr-label" for="tr-role">{{ 'threatReport.role' | translate }} *</label>
+                <input
+                  id="tr-role"
+                  type="text"
+                  class="tr-input"
+                  [class.is-invalid]="hasFieldError('role')"
+                  formControlName="role"
+                  autocomplete="organization-title"
+                  [placeholder]="'threatReport.rolePlaceholder' | translate"
+                />
+              </div>
+
+              <div class="tr-field">
+                <label class="tr-label" for="tr-country">{{ 'threatReport.country' | translate }} *</label>
+                <input
+                  id="tr-country"
+                  type="text"
+                  class="tr-input"
+                  [class.is-invalid]="hasFieldError('country')"
+                  formControlName="country"
+                  autocomplete="country-name"
+                  [placeholder]="'threatReport.countryPlaceholder' | translate"
+                />
+              </div>
+
+              <div class="tr-field">
+                <label class="tr-label" for="tr-phone">{{ 'threatReport.phone' | translate }}</label>
+                <input
+                  id="tr-phone"
+                  type="tel"
+                  class="tr-input"
+                  formControlName="phone"
+                  autocomplete="tel"
+                  [placeholder]="'threatReport.phonePlaceholder' | translate"
+                />
+              </div>
+            </div>
+
+            <label class="tr-consent">
+              <input type="checkbox" class="tr-checkbox" formControlName="consent" />
+              <span>
+                {{ 'threatReport.consentPrefix' | translate }}
+                <a routerLink="/privacy-policies" class="tr-policy-link" (click)="close()">
+                  {{ 'threatReport.consentLink' | translate }}
+                </a>.
+              </span>
+            </label>
+
+            @if (showValidationError()) {
+              <p class="tr-error" role="alert">{{ 'threatReport.validationError' | translate }}</p>
+            }
+
+            <div class="tr-form-actions">
+              <button type="submit" class="tr-submit-btn" [disabled]="isSubmitting()">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span>{{ 'threatReport.downloadCta' | translate }} ({{ activeLang().toUpperCase() }})</span>
-              </a>
-            } @else {
-              <a
-                class="tr-submit-btn"
-                [routerLink]="activeDownloadUrl()"
-                (click)="onDownloadClick(); close()"
-              >
-                <span>{{ 'threatReport.downloadCta' | translate }}</span>
-              </a>
-            }
+                <span>{{ (isSubmitting() ? 'threatReport.submittingLabel' : 'threatReport.submitLabel') | translate }}</span>
+              </button>
+            </div>
+          </form>
+        }
 
-            <button type="button" class="tr-ghost-btn" (click)="close()">
-              {{ 'threatReport.closeLabel' | translate }}
-            </button>
+        <!-- STEP 3: Download Ready Confirmation State -->
+        @case ('success') {
+          <div class="tr-success" role="status" aria-live="polite">
+            <div class="tr-success-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <p id="tr-modal-title" class="tr-success-title">{{ 'threatReport.successTitle' | translate }}</p>
+            <p class="tr-success-desc">{{ 'threatReport.successDesc' | translate }}</p>
+
+            <div class="tr-lang-bar tr-lang-bar--center">
+              <span class="tr-lang-label">{{ 'threatReport.langLabel' | translate }}</span>
+              <div class="tr-lang-pills" role="group" [attr.aria-label]="'threatReport.langLabel' | translate">
+                @for (item of reportLanguages; track item.code) {
+                  <button
+                    type="button"
+                    class="tr-lang-pill"
+                    [class.is-active]="activeLang() === item.code"
+                    [attr.aria-pressed]="activeLang() === item.code"
+                    (click)="selectReportLang(item.code)"
+                  >
+                    {{ item.label }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="tr-success-actions">
+              @if (isExternalDownload()) {
+                <a
+                  class="tr-submit-btn"
+                  [href]="activeDownloadUrl()"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  (click)="onDownloadClick()"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>{{ 'threatReport.downloadCta' | translate }} ({{ activeLang().toUpperCase() }})</span>
+                </a>
+              } @else {
+                <a
+                  class="tr-submit-btn"
+                  [routerLink]="activeDownloadUrl()"
+                  (click)="onDownloadClick(); close()"
+                >
+                  <span>{{ 'threatReport.downloadCta' | translate }}</span>
+                </a>
+              }
+
+              <button type="button" class="tr-ghost-btn" (click)="close()">
+                {{ 'threatReport.closeLabel' | translate }}
+              </button>
+            </div>
           </div>
-        </div>
+        }
       }
     </div>
   </div>

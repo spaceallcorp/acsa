@@ -27,12 +27,10 @@
 
     <!-- Animated light-pulse fiber streams -->
     <g fill="none" stroke="url(#ac-line-glow)" stroke-linecap="round">
-      <path class="vec-pulse vec-p1" stroke-width="2.2"
-        d="M -40 90 C 260 20, 480 210, 780 120 S 1220 40, 1480 130" />
+      <path class="vec-pulse vec-p1" stroke-width="2.2" d="M -40 90 C 260 20, 480 210, 780 120 S 1220 40, 1480 130" />
       <path class="vec-pulse vec-p2" stroke-width="2.4"
         d="M -40 230 C 220 310, 520 140, 820 240 S 1200 320, 1480 210" />
-      <path class="vec-pulse vec-p3" stroke-width="2"
-        d="M -40 370 C 300 280, 560 420, 900 330 S 1260 250, 1480 350" />
+      <path class="vec-pulse vec-p3" stroke-width="2" d="M -40 370 C 300 280, 560 420, 900 330 S 1260 250, 1480 350" />
       <path class="vec-pulse vec-p4" stroke-width="1.6" d="M 160 -20 L 340 480" />
       <path class="vec-pulse vec-p5" stroke-width="1.6" d="M 1220 -20 L 1060 480" />
     </g>
@@ -50,32 +48,34 @@
   <div class="uk-container featured-section">
     <div class="featured-cards-grid">
       @for (service of featuredServices; track service.id) {
-        <article class="featured-card">
-          <img class="featured-card-bg" [src]="service.bgImage" [alt]="service.alt" width="640" height="420" loading="lazy" fetchpriority="low" decoding="async">
-          <div class="featured-card-scrim" aria-hidden="true"></div>
-          <div class="featured-card-body">
-            <div class="featured-card-top">
-              <img class="featured-service-logo" [src]="service.logo" [alt]="service.alt" width="180" height="48" loading="lazy" decoding="async">
-            </div>
-            <div class="featured-card-bottom">
-              <h2 class="featured-card-title">{{ service.titleKey | translate }}</h2>
-              <p class="featured-card-desc">{{ service.descKey | translate }}</p>
-              @if (service.routerLink) {
-                <a class="featured-card-cta" [routerLink]="service.routerLink"
-                  [attr.target]="service.openInNewTab ? '_blank' : null"
-                  [attr.rel]="service.openInNewTab ? 'noopener noreferrer' : null">
-                  <span>{{ service.ctaKey | translate }}</span>
-                  <span class="featured-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.85" aria-hidden="true"></span>
-                </a>
-              } @else if (service.href) {
-                <a class="featured-card-cta" [href]="service.href" target="_blank" rel="noopener noreferrer">
-                  <span>{{ service.ctaKey | translate }}</span>
-                  <span class="featured-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.85" aria-hidden="true"></span>
-                </a>
-              }
-            </div>
+      <article class="featured-card">
+        <img class="featured-card-bg" [src]="service.bgImage" [alt]="service.alt" width="640" height="420"
+          loading="lazy" fetchpriority="low" decoding="async">
+        <div class="featured-card-scrim" aria-hidden="true"></div>
+        <div class="featured-card-body">
+          <div class="featured-card-top">
+            <img class="featured-service-logo" [src]="service.logo" [alt]="service.alt" width="180" height="48"
+              loading="lazy" decoding="async">
           </div>
-        </article>
+          <div class="featured-card-bottom">
+            <h2 class="featured-card-title">{{ service.titleKey | translate }}</h2>
+            <p class="featured-card-desc">{{ service.descKey | translate }}</p>
+            @if (service.routerLink) {
+            <a class="featured-card-cta" [routerLink]="service.routerLink"
+              [attr.target]="service.openInNewTab ? '_blank' : null"
+              [attr.rel]="service.openInNewTab ? 'noopener noreferrer' : null">
+              <span>{{ service.ctaKey | translate }}</span>
+              <span class="featured-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.85" aria-hidden="true"></span>
+            </a>
+            } @else if (service.href) {
+            <a class="featured-card-cta" [href]="service.href" target="_blank" rel="noopener noreferrer">
+              <span>{{ service.ctaKey | translate }}</span>
+              <span class="featured-cta-arrow" uk-icon="icon: arrow-right; ratio: 0.85" aria-hidden="true"></span>
+            </a>
+            }
+          </div>
+        </div>
+      </article>
       }
     </div>
   </div>
@@ -86,24 +86,14 @@
   <div class="uk-container">
     <h2 class="ac-sr-only">{{ activeTab().labelKey | translate }}</h2>
     <div class="s-tabs-wrap">
-      <div
-        class="s-tabs"
-        role="tablist"
-        [style.--n]="solutionTabs.length"
-        [style.--i]="activeTabIndex()">
+      <div class="s-tabs" role="tablist" [style.--n]="solutionTabs.length" [style.--i]="activeTabIndex()">
         <span class="s-glider" aria-hidden="true"></span>
         @for (tab of solutionTabs; track tab.id) {
-          <button
-            type="button"
-            role="tab"
-            class="s-tab"
-            [class.is-active]="activeTabId() === tab.id"
-            [attr.aria-selected]="activeTabId() === tab.id"
-            [attr.aria-controls]="'panel-' + tab.id"
-            [id]="'tab-' + tab.id"
-            (click)="selectTab(tab.id)">
-            {{ tab.labelKey | translate }}
-          </button>
+        <button type="button" role="tab" class="s-tab" [class.is-active]="activeTabId() === tab.id"
+          [attr.aria-selected]="activeTabId() === tab.id" [attr.aria-controls]="'panel-' + tab.id"
+          [id]="'tab-' + tab.id" (click)="selectTab(tab.id)">
+          {{ tab.labelKey | translate }}
+        </button>
         }
       </div>
     </div>
@@ -111,32 +101,24 @@
     @let currentTab = activeTab();
     @let spot = activeSpotlight();
     @let current = spot.item;
-    <div
-      class="s-stage"
-      role="tabpanel"
-      [id]="'panel-' + currentTab.id"
+    <div class="s-stage" role="tabpanel" [id]="'panel-' + currentTab.id"
       [attr.aria-labelledby]="'tab-' + currentTab.id">
 
       <!-- Left Column: Vertical Selector Rail -->
       <div class="s-rail">
         @for (item of currentTab.items; track item.id; let idx = $index) {
-          <button
-            type="button"
-            class="s-row"
-            [class.is-selected]="selectedItemIndex() === idx"
-            [attr.aria-pressed]="selectedItemIndex() === idx"
-            (click)="selectItem(idx)"
-            (pointerenter)="onRowPointerEnter(idx, $event)"
-            (pointerleave)="cancelPendingHover()">
-            <span class="s-row-text">
-              <span class="s-row-title">{{ item.titleKey | translate }}</span>
-              <span class="s-row-sub">{{ item.descKey | translate }}</span>
-            </span>
-            <svg class="s-row-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 5l7 7-7 7" />
-            </svg>
-          </button>
+        <button type="button" class="s-row" [class.is-selected]="selectedItemIndex() === idx"
+          [attr.aria-pressed]="selectedItemIndex() === idx" (click)="selectItem(idx)"
+          (pointerenter)="onRowPointerEnter(idx, $event)" (pointerleave)="cancelPendingHover()">
+          <span class="s-row-text">
+            <span class="s-row-title">{{ item.titleKey | translate }}</span>
+            <span class="s-row-sub">{{ item.descKey | translate }}</span>
+          </span>
+          <svg class="s-row-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </button>
         }
       </div>
 
@@ -144,16 +126,11 @@
       <article class="s-preview">
         <div class="s-preview-media" [class.is-digital]="currentTab.id === 'ict'">
           @for (item of currentTab.items; track item.id; let idx = $index) {
-            @if (selectedItemIndex() === idx || isImageWarmed(item.image)) {
-              <img
-                class="s-preview-img"
-                [class.is-visible]="selectedItemIndex() === idx"
-                [src]="item.image"
-                [style.object-position]="item.imagePosition || '50% 50%'"
-                [alt]="item.titleKey | translate"
-                loading="eager"
-                decoding="async">
-            }
+          @if (selectedItemIndex() === idx || isImageWarmed(item.image)) {
+          <img class="s-preview-img" [class.is-visible]="selectedItemIndex() === idx" [src]="item.image"
+            [style.object-position]="item.imagePosition || '50% 50%'" [alt]="item.titleKey | translate" loading="eager"
+            decoding="async">
+          }
           }
           <div class="s-preview-scrim" aria-hidden="true"></div>
           <div class="s-preview-top">
@@ -169,63 +146,60 @@
             </p>
 
             @if (spot.metrics.length > 0) {
-              <div class="s-metrics">
-                @for (metric of spot.metrics; track $index) {
-                  <div class="s-metric">
-                    <span class="s-metric-val">{{ metric.value }}</span>
-                    <span class="s-metric-lbl">{{ metric.title }}</span>
-                  </div>
-                }
+            <div class="s-metrics">
+              @for (metric of spot.metrics; track $index) {
+              <div class="s-metric">
+                <span class="s-metric-val">{{ metric.value }}</span>
+                <span class="s-metric-lbl">{{ metric.title }}</span>
               </div>
+              }
+            </div>
             }
 
             @if (spot.features.length > 0) {
-              <ul class="s-feats">
-                @for (feat of spot.features; track $index) {
-                  <li class="s-feat">
-                    <span class="s-feat-check" aria-hidden="true">✓</span>
-                    <span>{{ feat }}</span>
-                  </li>
-                }
-              </ul>
+            <ul class="s-feats">
+              @for (feat of spot.features; track $index) {
+              <li class="s-feat">
+                <span class="s-feat-check" aria-hidden="true">✓</span>
+                <span>{{ feat }}</span>
+              </li>
+              }
+            </ul>
             }
 
             <div class="s-actions">
               @if (current.routerLink) {
-                <a class="featured-card-cta s-preview-cta"
-                  [routerLink]="current.routerLink"
-                  [attr.target]="current.openInNewTab ? '_blank' : null"
-                  [attr.rel]="current.openInNewTab ? 'noopener noreferrer' : null">
-                  <span>{{ 'saber.mais' | translate }}</span>
-                  <svg class="s-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 5l7 7-7 7" />
-                  </svg>
-                </a>
+              <a class="featured-card-cta s-preview-cta" [routerLink]="current.routerLink"
+                [attr.target]="current.openInNewTab ? '_blank' : null"
+                [attr.rel]="current.openInNewTab ? 'noopener noreferrer' : null">
+                <span>{{ 'saber.mais' | translate }}</span>
+                <svg class="s-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
               } @else if (current.href) {
-                <a class="featured-card-cta s-preview-cta"
-                  [href]="current.href"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  <span>{{ 'saber.mais' | translate }}</span>
-                  <svg class="s-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 5l7 7-7 7" />
-                  </svg>
-                </a>
+              <a class="featured-card-cta s-preview-cta" [href]="current.href" target="_blank"
+                rel="noopener noreferrer">
+                <span>{{ 'saber.mais' | translate }}</span>
+                <svg class="s-arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
               }
 
               @if (spot.guideUrl) {
-                <a class="s-guide-btn" [href]="spot.guideUrl" target="_blank" rel="noopener noreferrer">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <polyline points="14 2 14 8 20 8" />
-                    <line x1="12" y1="18" x2="12" y2="12" />
-                    <polyline points="9 15 12 18 15 15" />
-                  </svg>
-                  <span>{{ 'guia_produto' | translate }}</span>
-                </a>
+              <a class="s-guide-btn" [href]="spot.guideUrl" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="12" y1="18" x2="12" y2="12" />
+                  <polyline points="9 15 12 18 15 15" />
+                </svg>
+                <span>{{ 'guia_produto' | translate }}</span>
+              </a>
               }
             </div>
           </div>

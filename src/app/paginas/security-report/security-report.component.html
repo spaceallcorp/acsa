@@ -1,0 +1,272 @@
+<app-menu></app-menu>
+
+<main id="main-content" class="sr-page">
+  <!-- 1. CONVERSION HERO -->
+  <section class="sr-hero" [attr.aria-label]="'securityReport.hero.aria' | translate">
+    <img
+      class="sr-hero-bg"
+      src="/img/produtos/seguranca-banner.webp"
+      alt=""
+      width="1920"
+      height="1080"
+      loading="eager"
+      fetchpriority="high"
+      decoding="sync"
+    />
+    <div class="sr-hero-overlay" aria-hidden="true"></div>
+
+    <div class="uk-container sr-hero-content">
+      <div class="sr-hero-inner">
+        <div class="sr-brand-row">
+          <div class="sr-brand-logos">
+            <img
+              class="sr-ac-logo"
+              src="/img/logo-acangolacables-2025-branco.png"
+              alt="Angola Cables"
+              width="148"
+              height="36"
+              decoding="sync"
+            />
+            <span class="sr-brand-sep" aria-hidden="true"></span>
+            <img
+              class="sr-shield-logo"
+              src="/img/shields2africa_logo.png"
+              alt="Shields2Africa"
+              width="82"
+              height="46"
+              decoding="sync"
+            />
+          </div>
+
+          <span class="sr-pill">{{ 'securityReport.hero.pill' | translate }}</span>
+        </div>
+
+        <h1 class="sr-hero-title">{{ 'securityReport.hero.title' | translate }}</h1>
+
+        <p class="sr-hero-narrative">{{ 'securityReport.hero.narrative' | translate }}</p>
+
+        <p class="sr-hero-lead">{{ 'securityReport.hero.lead' | translate }}</p>
+
+        <div class="sr-cta-block">
+          <p class="sr-cta-kicker">{{ 'securityReport.hero.ctaLabel' | translate }}</p>
+
+          <div class="sr-cta-buttons">
+            <a
+              class="sr-btn sr-btn-primary"
+              [href]="reportUrls.pt"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.download]="downloadFilenames.pt"
+              (click)="trackDownload('pt', 'hero')"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>{{ 'securityReport.cta.pt' | translate }}</span>
+            </a>
+
+            <a
+              class="sr-btn sr-btn-secondary"
+              [href]="reportUrls.en"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.download]="downloadFilenames.en"
+              (click)="trackDownload('en', 'hero')"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>{{ 'securityReport.cta.en' | translate }}</span>
+            </a>
+          </div>
+
+          <p class="sr-hero-note">{{ 'securityReport.hero.note' | translate }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THREE KEY METRICS BAND -->
+  <section class="sr-metrics-section" [attr.aria-label]="'securityReport.metrics.aria' | translate">
+    <div class="uk-container">
+      <div class="uk-child-width-1-1 uk-child-width-1-3@s uk-grid-medium uk-grid-match" uk-grid>
+        @for (metric of keyMetrics; track metric.id) {
+          <div>
+            <article class="sr-metric-card">
+              <p class="sr-metric-value">{{ metric.valueKey | translate }}</p>
+              <p class="sr-metric-label">{{ metric.labelKey | translate }}</p>
+              <p class="sr-metric-source">{{ metric.sourceKey | translate }}</p>
+            </article>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TWO-COLUMN TEASER: INSIDE THE FULL 2026 REPORT -->
+  <section class="sr-teaser-section" aria-labelledby="sr-teaser-heading">
+    <div class="uk-container">
+      <div class="sr-teaser-grid">
+        <!-- Left Column: Brand + Context + Regional/Global Network Map -->
+        <div class="sr-teaser-left">
+          <div class="sr-teaser-brand-bar">
+            <img
+              class="sr-ac-logo-color"
+              src="/img/logo.png"
+              alt="Angola Cables"
+              width="132"
+              height="44"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="sr-shield-badge">
+              <img
+                src="/img/shields2africa_logo.png"
+                alt="Shields2Africa"
+                width="54"
+                height="30"
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+          </div>
+
+          <p class="sr-kicker">{{ 'securityReport.teaser.eyebrow' | translate }}</p>
+          <h2 id="sr-teaser-heading" class="sr-h2">{{ 'securityReport.teaser.title' | translate }}</h2>
+          <p class="sr-teaser-copy">{{ 'securityReport.teaser.description' | translate }}</p>
+
+          <figure class="sr-map-frame">
+            <img
+              class="sr-map-img"
+              src="/img/mapas/angolacablesmapa-geral-032026-1280.webp"
+              [alt]="'securityReport.teaser.mapAlt' | translate"
+              width="1280"
+              height="642"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+
+        <!-- Right Column: 4 Numbered Teaser Chapters + Exclusive Lock Strip -->
+        <div class="sr-teaser-right">
+          <ol class="sr-chapters-list">
+            @for (chapter of chapters; track chapter.number) {
+              <li class="sr-chapter-card">
+                <span class="sr-chapter-num">{{ chapter.number }}</span>
+                <div class="sr-chapter-body">
+                  <h3 class="sr-chapter-title">{{ chapter.titleKey | translate }}</h3>
+                  <p class="sr-chapter-summary">{{ chapter.summaryKey | translate }}</p>
+                </div>
+              </li>
+            }
+          </ol>
+
+          <div class="sr-lock-strip">
+            <span class="sr-lock-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
+            <p class="sr-lock-text">{{ 'securityReport.teaser.lockNotice' | translate }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FINAL DARK CTA CARD -->
+  <section class="sr-final-section" aria-labelledby="sr-final-heading">
+    <div class="uk-container">
+      <div class="sr-final-card">
+        <img
+          class="sr-final-bg"
+          src="/img/servicos/seguranca.jpeg"
+          alt=""
+          width="300"
+          height="300"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="sr-final-overlay" aria-hidden="true"></div>
+
+        <div class="sr-final-content">
+          <div class="sr-brand-logos">
+            <img
+              class="sr-ac-logo"
+              src="/img/logo-acangolacables-2025-branco.png"
+              alt="Angola Cables"
+              width="140"
+              height="34"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="sr-brand-sep" aria-hidden="true"></span>
+            <img
+              class="sr-shield-logo"
+              src="/img/shields2africa_logo.png"
+              alt="Shields2Africa"
+              width="82"
+              height="46"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <h2 id="sr-final-heading" class="sr-final-title">{{ 'securityReport.final.title' | translate }}</h2>
+          <p class="sr-final-desc">{{ 'securityReport.final.description' | translate }}</p>
+
+          <div class="sr-cta-buttons sr-cta-buttons--center">
+            <a
+              class="sr-btn sr-btn-primary"
+              [href]="reportUrls.pt"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.download]="downloadFilenames.pt"
+              (click)="trackDownload('pt', 'final_cta')"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>{{ 'securityReport.cta.pt' | translate }}</span>
+            </a>
+
+            <a
+              class="sr-btn sr-btn-secondary"
+              [href]="reportUrls.en"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.download]="downloadFilenames.en"
+              (click)="trackDownload('en', 'final_cta')"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>{{ 'securityReport.cta.en' | translate }}</span>
+            </a>
+          </div>
+
+          <a routerLink="/seguranca" class="sr-back-suite-link">
+            &larr; {{ 'securityReport.final.backToSuite' | translate }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-rodape></app-rodape>

@@ -3,6 +3,82 @@
 <h1 class="ac-sr-only">{{ 'home.hero_h1' | translate }}</h1>
 <app-slider></app-slider>
 
+<!-- Threat Report 2026 Fixed Horizontal Banner -->
+<section class="tr-home-banner-section" [attr.aria-label]="'homeBanner.aria' | translate">
+  <div class="uk-container">
+    <div class="tr-home-banner-card">
+      <!-- Left Block: Identity + Message + Compact Stat Chips -->
+      <div class="tr-home-banner-copy">
+        <div class="tr-home-banner-top">
+          <img
+            class="tr-home-banner-logo"
+            src="/img/shields2africa_logo.png"
+            alt="Shields2Africa"
+            width="68"
+            height="38"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="tr-home-banner-pill">{{ 'homeBanner.badge' | translate }}</span>
+        </div>
+
+        <h2 class="tr-home-banner-title">{{ 'homeBanner.title' | translate }}</h2>
+        <p class="tr-home-banner-subtitle">{{ 'homeBanner.subtitle' | translate }}</p>
+
+        <div class="tr-home-banner-chips">
+          @for (stat of bannerStats; track stat.valueKey) {
+            <span class="tr-home-chip">
+              <strong>{{ stat.valueKey | translate }}</strong>
+              <span>{{ stat.labelKey | translate }}</span>
+            </span>
+          }
+        </div>
+      </div>
+
+      <!-- Right Block: Download CTAs + Highlights Link -->
+      <div class="tr-home-banner-actions">
+        <div class="tr-home-banner-btns">
+          <button
+            type="button"
+            class="tr-home-btn tr-home-btn-primary"
+            (click)="openThreatReportPopup('home_banner', 'pt')"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>{{ 'homeBanner.ctaPt' | translate }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="tr-home-btn tr-home-btn-secondary"
+            (click)="openThreatReportPopup('home_banner', 'en')"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>{{ 'homeBanner.ctaEn' | translate }}</span>
+          </button>
+        </div>
+
+        <a
+          routerLink="/security/report"
+          class="tr-home-banner-link"
+          (click)="trackThreatReportHighlights()"
+        >
+          {{ 'homeBanner.highlightsLink' | translate }} &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div>
   @defer (on viewport; on idle) {
     <app-servicos></app-servicos>
@@ -176,4 +252,4 @@
   }
 </div>
 
-<app-threat-report-popup #threatReportPopup page="home" [autoLaunch]="true"></app-threat-report-popup>
+<app-threat-report-popup page="/" [autoLaunch]="true"></app-threat-report-popup>

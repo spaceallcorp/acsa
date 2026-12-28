@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, ViewChild, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MenuComponent } from '../../layout/menu/menu.component';
 import { AngolacablesComponent } from '../../layout/angolacables/angolacables.component';
@@ -21,6 +23,7 @@ import {
 @Component({
   selector: 'app-inicio',
   imports: [
+    RouterLink,
     TranslatePipe,
     MenuComponent,
     SliderComponent,
@@ -42,9 +45,33 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InicioComponent {
-  @ViewChild('threatReportPopup') threatReportPopup?: ThreatReportPopupComponent;
+  @ViewChild(ThreatReportPopupComponent)
+  private threatReportPopup?: ThreatReportPopupComponent;
 
-  openThreatReport(source = 'home_cta', lang?: ThreatReportLang): void {
+  private readonly platformId = inject(PLATFORM_ID);
+
+  readonly bannerStats = [
+    { valueKey: 'homeBanner.chip1Value', labelKey: 'homeBanner.chip1Label' },
+    { valueKey: 'homeBanner.chip2Value', labelKey: 'homeBanner.chip2Label' },
+    { valueKey: 'homeBanner.chip3Value', labelKey: 'homeBanner.chip3Label' },
+  ] as const;
+
+  openThreatReportPopup(source = 'home_banner', lang?: ThreatReportLang): void {
+    this.trackThreatReportCta(source, { report_lang: lang ?? 'auto' });
     this.threatReportPopup?.open(source, lang);
+  }
+
+  trackThreatReportHighlights(): void {
+    this.trackThreatReportCta('home_banner', { action: 'highlights' });
+  }
+
+  private trackThreatReportCta(source: string, extra: Record<string, unknown> = {}): void {
+    if (isPlatformBrowser(this.platformId) && typeof window.gtag === 'function') {
+      window.gtag('event', 'threat_report_cta_click', {
+        source,
+        page: '/',
+        ...extra,
+      });
+    }
   }
 }

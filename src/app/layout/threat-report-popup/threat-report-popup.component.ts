@@ -18,6 +18,7 @@ import emailjs from '@emailjs/browser';
 import { environment } from '../../../environments/environment';
 
 export type ThreatReportLang = 'en' | 'pt';
+export type ThreatReportModalStep = 'intro' | 'form' | 'success';
 
 export const DEFAULT_THREAT_REPORT_URLS: Record<ThreatReportLang, string> = {
   pt: 'https://marketing.host2africa.com/drive/docs/Relatorio_CiberSeguranca_Africa_Ataques_DDoS_2026.pdf',
@@ -51,12 +52,19 @@ export class ThreatReportPopupComponent implements OnInit, OnDestroy {
 
   readonly showLauncher = signal(false);
   readonly isOpen = signal(false);
+  readonly modalStep = signal<ThreatReportModalStep>('intro');
   readonly countdown = signal(7);
   readonly isSubmitting = signal(false);
   readonly submitSuccess = signal(false);
   readonly showValidationError = signal(false);
   readonly activeLang = signal<ThreatReportLang>('pt');
   readonly launchSource = signal<string>('auto_countdown');
+
+  readonly narrativeChips = [
+    { valueKey: 'homeBanner.chip1Value', labelKey: 'homeBanner.chip1Label' },
+    { valueKey: 'homeBanner.chip2Value', labelKey: 'homeBanner.chip2Label' },
+    { valueKey: 'homeBanner.chip3Value', labelKey: 'homeBanner.chip3Label' },
+  ] as const;
 
   readonly highlightKeys = [
     'threatReport.highlight1',
@@ -150,6 +158,7 @@ export class ThreatReportPopupComponent implements OnInit, OnDestroy {
     }
 
     this.showValidationError.set(false);
+    this.modalStep.set(this.submitSuccess() ? 'success' : 'intro');
     this.isOpen.set(true);
     this.setBodyScrollLocked(true);
     this.trackEvent('threat_report_popup_open', {
@@ -157,6 +166,22 @@ export class ThreatReportPopupComponent implements OnInit, OnDestroy {
       source,
       report_lang: this.activeLang(),
     });
+  }
+
+  /** Reveal the registration form inside the modal when user clicks "Get the Report" */
+  proceedToForm(): void {
+    this.showValidationError.set(false);
+    this.modalStep.set('form');
+    this.trackEvent('threat_report_form_reveal', {
+      page: this.page,
+      source: this.launchSource(),
+      report_lang: this.activeLang(),
+    });
+  }
+
+  backToIntro(): void {
+    this.showValidationError.set(false);
+    this.modalStep.set('intro');
   }
 
   /** Public API to close the modal */
@@ -227,6 +252,7 @@ export class ThreatReportPopupComponent implements OnInit, OnDestroy {
     const finalizeSuccess = () => {
       this.isSubmitting.set(false);
       this.submitSuccess.set(true);
+      this.modalStep.set('success');
       this.trackEvent('threat_report_download_submit', {
         page: this.page,
         source: this.launchSource(),
