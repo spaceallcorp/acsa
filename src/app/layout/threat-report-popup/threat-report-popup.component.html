@@ -5,7 +5,7 @@
     role="status"
     aria-live="polite"
     tabindex="0"
-    [attr.aria-label]="copy().launcherAria"
+    [attr.aria-label]="'threatReport.launcherAria' | translate"
     (click)="onLauncherClick()"
     (keydown.enter)="onLauncherClick()"
     (keydown.space)="$event.preventDefault(); onLauncherClick()"
@@ -38,15 +38,17 @@
             decoding="async"
           />
         </div>
-        <p class="tr-launcher-title">{{ copy().launcherTitle }}</p>
-        <p class="tr-launcher-sub">{{ launcherSubtitle() }}</p>
+        <p class="tr-launcher-title">{{ 'threatReport.launcherTitle' | translate }}</p>
+        <p class="tr-launcher-sub">
+          {{ 'threatReport.launcherSubtitle' | translate:{ seconds: countdown() } }}
+        </p>
       </div>
 
       <!-- Dismiss Button -->
       <button
         type="button"
         class="tr-launcher-close"
-        [attr.aria-label]="copy().dismissAria"
+        [attr.aria-label]="'threatReport.dismissAria' | translate"
         (click)="dismissLauncher($event)"
       >
         <span aria-hidden="true">&times;</span>
@@ -95,13 +97,13 @@
               decoding="async"
             />
           </div>
-          <span class="tr-badge">{{ copy().badge }}</span>
+          <span class="tr-badge">{{ 'threatReport.badge' | translate }}</span>
         </div>
 
         <button
           type="button"
           class="tr-close-btn"
-          [attr.aria-label]="copy().closeAria"
+          [attr.aria-label]="'threatReport.closeAria' | translate"
           (click)="close()"
         >
           <span aria-hidden="true">&times;</span>
@@ -110,11 +112,11 @@
 
       <!-- Modal Intro -->
       <div class="tr-modal-intro">
-        <p id="tr-modal-title" class="tr-modal-title">{{ copy().modalTitle }}</p>
-        <p class="tr-modal-desc">{{ copy().modalDesc }}</p>
+        <p id="tr-modal-title" class="tr-modal-title">{{ 'threatReport.modalTitle' | translate }}</p>
+        <p class="tr-modal-desc">{{ 'threatReport.modalDesc' | translate }}</p>
 
         <ul class="tr-highlights">
-          @for (item of copy().highlights; track item) {
+          @for (key of highlightKeys; track key) {
             <li>
               <span class="tr-check" aria-hidden="true">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -122,16 +124,16 @@
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
               </span>
-              <span>{{ item }}</span>
+              <span>{{ key | translate }}</span>
             </li>
           }
         </ul>
       </div>
 
-      <!-- Report Language Switcher -->
+      <!-- Report Language Switcher (PT / EN only) -->
       <div class="tr-lang-bar">
-        <span class="tr-lang-label">{{ copy().langLabel }}</span>
-        <div class="tr-lang-pills" role="group" [attr.aria-label]="copy().langLabel">
+        <span class="tr-lang-label">{{ 'threatReport.langLabel' | translate }}</span>
+        <div class="tr-lang-pills" role="group" [attr.aria-label]="'threatReport.langLabel' | translate">
           @for (item of reportLanguages; track item.code) {
             <button
               type="button"
@@ -151,7 +153,7 @@
         <form class="tr-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
           <div class="tr-form-grid">
             <div class="tr-field">
-              <label class="tr-label" for="tr-full-name">{{ copy().fullName }} *</label>
+              <label class="tr-label" for="tr-full-name">{{ 'threatReport.fullName' | translate }} *</label>
               <input
                 id="tr-full-name"
                 type="text"
@@ -159,12 +161,12 @@
                 [class.is-invalid]="hasFieldError('fullName')"
                 formControlName="fullName"
                 autocomplete="name"
-                [placeholder]="copy().fullNamePlaceholder"
+                [placeholder]="'threatReport.fullNamePlaceholder' | translate"
               />
             </div>
 
             <div class="tr-field">
-              <label class="tr-label" for="tr-email">{{ copy().email }} *</label>
+              <label class="tr-label" for="tr-email">{{ 'threatReport.email' | translate }} *</label>
               <input
                 id="tr-email"
                 type="email"
@@ -172,12 +174,12 @@
                 [class.is-invalid]="hasFieldError('email')"
                 formControlName="email"
                 autocomplete="email"
-                [placeholder]="copy().emailPlaceholder"
+                [placeholder]="'threatReport.emailPlaceholder' | translate"
               />
             </div>
 
             <div class="tr-field">
-              <label class="tr-label" for="tr-company">{{ copy().company }} *</label>
+              <label class="tr-label" for="tr-company">{{ 'threatReport.company' | translate }} *</label>
               <input
                 id="tr-company"
                 type="text"
@@ -185,12 +187,12 @@
                 [class.is-invalid]="hasFieldError('company')"
                 formControlName="company"
                 autocomplete="organization"
-                [placeholder]="copy().companyPlaceholder"
+                [placeholder]="'threatReport.companyPlaceholder' | translate"
               />
             </div>
 
             <div class="tr-field">
-              <label class="tr-label" for="tr-role">{{ copy().role }} *</label>
+              <label class="tr-label" for="tr-role">{{ 'threatReport.role' | translate }} *</label>
               <input
                 id="tr-role"
                 type="text"
@@ -198,12 +200,12 @@
                 [class.is-invalid]="hasFieldError('role')"
                 formControlName="role"
                 autocomplete="organization-title"
-                [placeholder]="copy().rolePlaceholder"
+                [placeholder]="'threatReport.rolePlaceholder' | translate"
               />
             </div>
 
             <div class="tr-field">
-              <label class="tr-label" for="tr-country">{{ copy().country }} *</label>
+              <label class="tr-label" for="tr-country">{{ 'threatReport.country' | translate }} *</label>
               <input
                 id="tr-country"
                 type="text"
@@ -211,19 +213,19 @@
                 [class.is-invalid]="hasFieldError('country')"
                 formControlName="country"
                 autocomplete="country-name"
-                [placeholder]="copy().countryPlaceholder"
+                [placeholder]="'threatReport.countryPlaceholder' | translate"
               />
             </div>
 
             <div class="tr-field">
-              <label class="tr-label" for="tr-phone">{{ copy().phone }}</label>
+              <label class="tr-label" for="tr-phone">{{ 'threatReport.phone' | translate }}</label>
               <input
                 id="tr-phone"
                 type="tel"
                 class="tr-input"
                 formControlName="phone"
                 autocomplete="tel"
-                [placeholder]="copy().phonePlaceholder"
+                [placeholder]="'threatReport.phonePlaceholder' | translate"
               />
             </div>
           </div>
@@ -231,15 +233,15 @@
           <label class="tr-consent">
             <input type="checkbox" class="tr-checkbox" formControlName="consent" />
             <span>
-              {{ copy().consentPrefix }}
+              {{ 'threatReport.consentPrefix' | translate }}
               <a routerLink="/privacy-policies" class="tr-policy-link" (click)="close()">
-                {{ copy().consentLink }}
+                {{ 'threatReport.consentLink' | translate }}
               </a>.
             </span>
           </label>
 
           @if (showValidationError()) {
-            <p class="tr-error" role="alert">{{ copy().validationError }}</p>
+            <p class="tr-error" role="alert">{{ 'threatReport.validationError' | translate }}</p>
           }
 
           <div class="tr-form-actions">
@@ -250,7 +252,7 @@
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              <span>{{ isSubmitting() ? copy().submittingLabel : copy().submitLabel }}</span>
+              <span>{{ (isSubmitting() ? 'threatReport.submittingLabel' : 'threatReport.submitLabel') | translate }}</span>
             </button>
           </div>
         </form>
@@ -263,8 +265,8 @@
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </div>
-          <p class="tr-success-title">{{ copy().successTitle }}</p>
-          <p class="tr-success-desc">{{ copy().successDesc }}</p>
+          <p class="tr-success-title">{{ 'threatReport.successTitle' | translate }}</p>
+          <p class="tr-success-desc">{{ 'threatReport.successDesc' | translate }}</p>
 
           <div class="tr-success-actions">
             @if (isExternalDownload()) {
@@ -281,7 +283,7 @@
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span>{{ copy().downloadCta }}</span>
+                <span>{{ 'threatReport.downloadCta' | translate }} ({{ activeLang().toUpperCase() }})</span>
               </a>
             } @else {
               <a
@@ -289,12 +291,12 @@
                 [routerLink]="activeDownloadUrl()"
                 (click)="onDownloadClick(); close()"
               >
-                <span>{{ copy().downloadCta }}</span>
+                <span>{{ 'threatReport.downloadCta' | translate }}</span>
               </a>
             }
 
             <button type="button" class="tr-ghost-btn" (click)="close()">
-              {{ copy().closeLabel }}
+              {{ 'threatReport.closeLabel' | translate }}
             </button>
           </div>
         </div>

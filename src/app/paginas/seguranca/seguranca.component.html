@@ -2,12 +2,12 @@
 
 <main id="main-content" class="sec-page">
   <!-- 1. HERO SLIDESHOW (2 SLIDES) -->
-  <section class="sec-hero" aria-label="Security Suite and Threat Report 2026">
+  <section class="sec-hero" [attr.aria-label]="'security.hero.aria' | translate">
     <div
       class="sec-hero-slideshow"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Security Suite and Threat Report 2026"
+      [attr.aria-label]="'security.hero.aria' | translate"
       tabindex="0"
       (pointerenter)="onHeroPointerEnter($event)"
       (pointerleave)="onHeroPointerLeave($event)"
@@ -57,29 +57,30 @@
                 />
               </div>
 
-              <p class="sec-eyebrow">Threat Intelligence 2026</p>
+              <p class="sec-eyebrow">{{ 'security.hero.slide1.eyebrow' | translate }}</p>
 
               <h1 class="sec-hero-title">
-                DDoS Attacks in 2026 Are Faster, Larger &amp;
-                <span class="sec-hero-accent">Multi-Vector</span>
+                {{ 'security.hero.slide1.titleBefore' | translate }}
+                <span class="sec-hero-accent">{{ 'security.hero.slide1.titleAccent' | translate }}</span>
               </h1>
 
-              <p class="sec-hero-lead">
-                Explore real backbone telemetry from Africa and the Atlantic. Understand emerging volumetric,
-                protocol, and Layer 7 attack trends — and how to keep critical digital services resilient.
-              </p>
+              <p class="sec-hero-lead">{{ 'security.hero.slide1.lead' | translate }}</p>
 
               <div class="sec-hero-actions">
                 <a routerLink="/security/report" class="sec-btn sec-btn-cyan">
-                  <span>Read the Threat Report</span>
+                  <span>{{ 'security.hero.slide1.ctaPrimary' | translate }}</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7" />
                   </svg>
                 </a>
 
-                <div class="sec-report-shortcuts" role="group" aria-label="Get the Report">
-                  <span class="sec-shortcut-label">Get the Report:</span>
+                <div
+                  class="sec-report-shortcuts"
+                  role="group"
+                  [attr.aria-label]="'security.hero.slide1.shortcutLabel' | translate"
+                >
+                  <span class="sec-shortcut-label">{{ 'security.hero.slide1.shortcutLabel' | translate }}</span>
                   <button
                     type="button"
                     class="sec-lang-btn sec-lang-btn--active"
@@ -98,7 +99,7 @@
               </div>
 
               <ul class="sec-trust-list">
-                @for (point of reportTrustPoints; track point) {
+                @for (key of reportTrustKeys; track key) {
                   <li>
                     <span class="sec-trust-check" aria-hidden="true">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -106,7 +107,7 @@
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                     </span>
-                    <span>{{ point }}</span>
+                    <span>{{ key | translate }}</span>
                   </li>
                 }
               </ul>
@@ -156,21 +157,18 @@
                 />
               </div>
 
-              <p class="sec-eyebrow">Carrier-Grade Security Suite</p>
+              <p class="sec-eyebrow">{{ 'security.hero.slide2.eyebrow' | translate }}</p>
 
               <p class="sec-hero-title">
-                Multi-Layer Security for Networks, Origins,
-                <span class="sec-hero-accent">Applications &amp; DNS</span>
+                {{ 'security.hero.slide2.titleBefore' | translate }}
+                <span class="sec-hero-accent">{{ 'security.hero.slide2.titleAccent' | translate }}</span>
               </p>
 
-              <p class="sec-hero-lead">
-                Protect networks, origin servers, web portals, APIs, and authoritative DNS with always-on
-                backbone scrubbing and 24/7/365 SOC expertise engineered for business continuity.
-              </p>
+              <p class="sec-hero-lead">{{ 'security.hero.slide2.lead' | translate }}</p>
 
               <div class="sec-hero-actions">
                 <a href="#security-services" class="sec-btn sec-btn-cyan">
-                  <span>Explore Security Suite</span>
+                  <span>{{ 'security.hero.slide2.ctaPrimary' | translate }}</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7" />
@@ -178,12 +176,12 @@
                 </a>
 
                 <a routerLink="/service-contact" class="sec-btn sec-btn-ghost">
-                  <span>Talk to a Security Specialist</span>
+                  <span>{{ 'security.hero.slide2.ctaSecondary' | translate }}</span>
                 </a>
               </div>
 
               <ul class="sec-trust-list">
-                @for (point of suiteTrustPoints; track point) {
+                @for (key of suiteTrustKeys; track key) {
                   <li>
                     <span class="sec-trust-check" aria-hidden="true">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -191,7 +189,7 @@
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                     </span>
-                    <span>{{ point }}</span>
+                    <span>{{ key | translate }}</span>
                   </li>
                 }
               </ul>
@@ -204,7 +202,7 @@
       <button
         type="button"
         class="sec-slide-arrow sec-slide-prev"
-        aria-label="Previous slide"
+        [attr.aria-label]="'security.hero.prevSlide' | translate"
         (click)="prevSlide()"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -216,7 +214,7 @@
       <button
         type="button"
         class="sec-slide-arrow sec-slide-next"
-        aria-label="Next slide"
+        [attr.aria-label]="'security.hero.nextSlide' | translate"
         (click)="nextSlide()"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -226,7 +224,11 @@
       </button>
 
       <!-- Centered Frosted Dots Capsule -->
-      <div class="sec-slide-dots" role="tablist" aria-label="Choose slide">
+      <div
+        class="sec-slide-dots"
+        role="tablist"
+        [attr.aria-label]="'security.hero.chooseSlide' | translate"
+      >
         @for (idx of slideIndices; track idx) {
           <button
             type="button"
@@ -234,7 +236,7 @@
             role="tab"
             [class.is-active]="activeSlide() === idx"
             [attr.aria-selected]="activeSlide() === idx"
-            [attr.aria-label]="'Slide ' + (idx + 1) + ': ' + slideLabels[idx]"
+            [attr.aria-label]="slideLabelKeys[idx] | translate"
             (click)="goToSlide(idx)"
           ></button>
         }
@@ -243,14 +245,14 @@
   </section>
 
   <!-- 2. KEY METRICS BAND -->
-  <section class="sec-metrics-band" aria-label="Security suite highlights">
+  <section class="sec-metrics-band" [attr.aria-label]="'security.metrics.aria' | translate">
     <div class="uk-container">
       <div class="sec-metrics-grid">
-        @for (metric of metrics; track metric.value) {
+        @for (metric of metrics; track metric.id) {
           <div class="sec-metric-card">
-            <p class="sec-metric-value">{{ metric.value }}</p>
-            <p class="sec-metric-label">{{ metric.label }}</p>
-            <p class="sec-metric-detail">{{ metric.detail }}</p>
+            <p class="sec-metric-value">{{ metric.valueKey | translate }}</p>
+            <p class="sec-metric-label">{{ metric.labelKey | translate }}</p>
+            <p class="sec-metric-detail">{{ metric.detailKey | translate }}</p>
           </div>
         }
       </div>
@@ -261,12 +263,9 @@
   <section id="security-services" class="sec-section sec-section--light">
     <div class="uk-container">
       <div class="sec-section-head">
-        <p class="sec-kicker">End-to-End Protection Portfolio</p>
-        <h2 class="sec-h2">Four Specialized Layers of Managed Cyber Defense</h2>
-        <p class="sec-section-sub">
-          Deploy individual protection modules or combine all four layers into a unified carrier-grade
-          security posture monitored 24/7.
-        </p>
+        <p class="sec-kicker">{{ 'security.services.kicker' | translate }}</p>
+        <h2 class="sec-h2">{{ 'security.services.title' | translate }}</h2>
+        <p class="sec-section-sub">{{ 'security.services.subtitle' | translate }}</p>
       </div>
 
       <div class="uk-child-width-1-1 uk-child-width-1-2@m uk-grid-medium uk-grid-match sec-services-grid" uk-grid>
@@ -311,17 +310,17 @@
                   }
                 </span>
 
-                <span class="sec-layer-badge">{{ service.layerBadge }}</span>
+                <span class="sec-layer-badge">{{ service.layerBadgeKey | translate }}</span>
               </div>
 
               <h3 class="sec-card-title">
-                <a [routerLink]="service.route" class="sec-card-title-link">{{ service.title }}</a>
+                <a [routerLink]="service.route" class="sec-card-title-link">{{ service.titleKey | translate }}</a>
               </h3>
-              <p class="sec-card-tagline">{{ service.tagline }}</p>
-              <p class="sec-card-desc">{{ service.description }}</p>
+              <p class="sec-card-tagline">{{ service.taglineKey | translate }}</p>
+              <p class="sec-card-desc">{{ service.descriptionKey | translate }}</p>
 
               <ul class="sec-cap-list">
-                @for (cap of service.capabilities; track cap) {
+                @for (capKey of service.capabilityKeys; track capKey) {
                   <li>
                     <span class="sec-cap-check" aria-hidden="true">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -329,27 +328,27 @@
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                     </span>
-                    <span>{{ cap }}</span>
+                    <span>{{ capKey | translate }}</span>
                   </li>
                 }
               </ul>
 
               <div class="sec-ideal-wrap">
-                <span class="sec-ideal-label">Ideal for</span>
+                <span class="sec-ideal-label">{{ 'security.services.idealForLabel' | translate }}</span>
                 <div class="sec-ideal-tags">
-                  @for (tag of service.idealFor; track tag) {
-                    <span class="sec-ideal-tag">{{ tag }}</span>
+                  @for (tagKey of service.idealForKeys; track tagKey) {
+                    <span class="sec-ideal-tag">{{ tagKey | translate }}</span>
                   }
                 </div>
               </div>
 
               <div class="sec-card-highlight">
-                <p>{{ service.highlight }}</p>
+                <p>{{ service.highlightKey | translate }}</p>
               </div>
 
               <div class="sec-card-footer">
                 <a [routerLink]="service.route" class="sec-btn sec-btn-navy">
-                  <span>{{ service.ctaLabel }}</span>
+                  <span>{{ service.ctaKey | translate }}</span>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7" />
@@ -401,11 +400,11 @@
                 decoding="async"
               />
             </div>
-            <p class="sec-eyebrow">Annual Research · Threat Report 2026</p>
-            <h2 class="sec-h2">Stay Ahead of Evolving DDoS &amp; Cyber Threats in 2026</h2>
+            <p class="sec-eyebrow">{{ 'security.reportCard.eyebrow' | translate }}</p>
+            <h2 class="sec-h2">{{ 'security.reportCard.title' | translate }}</h2>
 
             <ul class="sec-report-points">
-              @for (item of reportHighlights; track item) {
+              @for (pointKey of reportHighlightKeys; track pointKey) {
                 <li>
                   <span class="sec-trust-check" aria-hidden="true">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -413,14 +412,14 @@
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
                   </span>
-                  <span>{{ item }}</span>
+                  <span>{{ pointKey | translate }}</span>
                 </li>
               }
             </ul>
           </div>
 
           <div class="sec-report-actions-panel">
-            <p class="sec-report-panel-label">Get the Report</p>
+            <p class="sec-report-panel-label">{{ 'security.reportCard.panelLabel' | translate }}</p>
 
             <div class="sec-report-btn-stack">
               <button
@@ -434,7 +433,7 @@
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span>Get the Report (PT)</span>
+                <span>{{ 'security.reportCard.ctaPt' | translate }}</span>
               </button>
 
               <button
@@ -448,11 +447,11 @@
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span>Get the Report (EN)</span>
+                <span>{{ 'security.reportCard.ctaEn' | translate }}</span>
               </button>
 
               <a routerLink="/security/report" class="sec-report-teaser-link">
-                <span>Read the Threat Report Overview</span>
+                <span>{{ 'security.reportCard.teaserLink' | translate }}</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7" />
@@ -469,12 +468,9 @@
   <section class="sec-section sec-section--depth" aria-labelledby="defense-depth-heading">
     <div class="uk-container">
       <div class="sec-section-head">
-        <p class="sec-kicker">Layered Architecture</p>
-        <h2 id="defense-depth-heading" class="sec-h2">Defense-in-Depth Flow</h2>
-        <p class="sec-section-sub">
-          Every packet passes through four coordinated inspection checkpoints from DNS resolution to
-          Layer 7 application delivery.
-        </p>
+        <p class="sec-kicker">{{ 'security.depth.kicker' | translate }}</p>
+        <h2 id="defense-depth-heading" class="sec-h2">{{ 'security.depth.title' | translate }}</h2>
+        <p class="sec-section-sub">{{ 'security.depth.subtitle' | translate }}</p>
       </div>
 
       <ol class="sec-depth-grid">
@@ -483,12 +479,12 @@
             <a [routerLink]="item.route" class="sec-depth-card">
               <div class="sec-depth-top">
                 <span class="sec-depth-num">{{ item.step }}</span>
-                <span class="sec-depth-layer">{{ item.layer }}</span>
+                <span class="sec-depth-layer">{{ item.layerKey | translate }}</span>
               </div>
-              <h3 class="sec-depth-title">{{ item.title }}</h3>
-              <p class="sec-depth-summary">{{ item.summary }}</p>
+              <h3 class="sec-depth-title">{{ item.titleKey | translate }}</h3>
+              <p class="sec-depth-summary">{{ item.summaryKey | translate }}</p>
               <span class="sec-depth-link">
-                <span>View solution</span>
+                <span>{{ 'security.depth.viewSolution' | translate }}</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7" />

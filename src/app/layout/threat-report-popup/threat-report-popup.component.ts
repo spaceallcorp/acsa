@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import emailjs from '@emailjs/browser';
 import { environment } from '../../../environments/environment';
@@ -24,125 +24,10 @@ export const DEFAULT_THREAT_REPORT_URLS: Record<ThreatReportLang, string> = {
   en: 'https://marketing.host2africa.com/drive/docs/Cybersecurity_Report_Africa_DDoS_Attacks_2026.pdf',
 };
 
-interface ReportCopy {
-  readonly badge: string;
-  readonly launcherTitle: string;
-  readonly launcherSubtitle: (seconds: number) => string;
-  readonly launcherAria: string;
-  readonly dismissAria: string;
-  readonly modalTitle: string;
-  readonly modalDesc: string;
-  readonly highlights: readonly string[];
-  readonly langLabel: string;
-  readonly fullName: string;
-  readonly fullNamePlaceholder: string;
-  readonly email: string;
-  readonly emailPlaceholder: string;
-  readonly company: string;
-  readonly companyPlaceholder: string;
-  readonly role: string;
-  readonly rolePlaceholder: string;
-  readonly country: string;
-  readonly countryPlaceholder: string;
-  readonly phone: string;
-  readonly phonePlaceholder: string;
-  readonly consentPrefix: string;
-  readonly consentLink: string;
-  readonly submitLabel: string;
-  readonly submittingLabel: string;
-  readonly validationError: string;
-  readonly successTitle: string;
-  readonly successDesc: string;
-  readonly downloadCta: string;
-  readonly closeLabel: string;
-  readonly closeAria: string;
-}
-
-const REPORT_COPY: Record<ThreatReportLang, ReportCopy> = {
-  en: {
-    badge: 'Threat Intelligence · 2026 Edition',
-    launcherTitle: 'Threat Report 2026 Is Here!',
-    launcherSubtitle: (s: number) => `Get the Report in ${s}s...`,
-    launcherAria: 'Open Threat Report 2026 download popup',
-    dismissAria: 'Dismiss Threat Report countdown',
-    modalTitle: 'Angola Cables Threat Report 2026',
-    modalDesc:
-      'Access exclusive backbone telemetry, DDoS mitigation trends across Africa and the Atlantic, and practical defense insights for critical digital infrastructure.',
-    highlights: [
-      'Real-time DDoS attack vectors & volumetric trends',
-      'Regional threat landscape across Africa, LatAm & Europe',
-      'Actionable resilience blueprint for ISPs and enterprises',
-    ],
-    langLabel: 'Report language',
-    fullName: 'Full name',
-    fullNamePlaceholder: 'Your full name',
-    email: 'Work email',
-    emailPlaceholder: 'name@company.com',
-    company: 'Company / Organization',
-    companyPlaceholder: 'Company name',
-    role: 'Job title',
-    rolePlaceholder: 'e.g. CTO, CISO, Network Engineer',
-    country: 'Country / Region',
-    countryPlaceholder: 'e.g. Angola, South Africa, Brazil',
-    phone: 'Phone (optional)',
-    phonePlaceholder: '+244 900 000 000',
-    consentPrefix: 'I agree to the processing of my details according to the',
-    consentLink: 'Privacy Policy',
-    submitLabel: 'Download Threat Report 2026',
-    submittingLabel: 'Preparing your report...',
-    validationError: 'Please complete all required fields and accept the Privacy Policy.',
-    successTitle: 'Your Threat Report 2026 is ready!',
-    successDesc:
-      'Thank you for registering. Click below to download your copy or explore our Anti-DDoS and cybersecurity solutions.',
-    downloadCta: 'Download PDF Report',
-    closeLabel: 'Close',
-    closeAria: 'Close Threat Report popup',
-  },
-  pt: {
-    badge: 'Inteligência de Ameaças · Edição 2026',
-    launcherTitle: 'Threat Report 2026 Já Chegou!',
-    launcherSubtitle: (s: number) => `Obter o Relatório em ${s}s...`,
-    launcherAria: 'Abrir janela para descarregar o Threat Report 2026',
-    dismissAria: 'Fechar contador do Threat Report',
-    modalTitle: 'Relatório de Ameaças Angola Cables 2026',
-    modalDesc:
-      'Aceda a telemetria exclusiva do backbone, tendências de mitigação DDoS em África e no Atlântico e recomendações práticas de protecção para infra-estruturas críticas.',
-    highlights: [
-      'Vectores de ataques DDoS e tendências volumétricas reais',
-      'Panorama regional de ameaças em África, América Latina e Europa',
-      'Guia prático de resiliência para ISPs e empresas',
-    ],
-    langLabel: 'Idioma do relatório',
-    fullName: 'Nome completo',
-    fullNamePlaceholder: 'O seu nome completo',
-    email: 'E-mail profissional',
-    emailPlaceholder: 'nome@empresa.com',
-    company: 'Empresa / Organização',
-    companyPlaceholder: 'Nome da empresa',
-    role: 'Cargo / Função',
-    rolePlaceholder: 'Ex.: CTO, CISO, Engenheiro de Redes',
-    country: 'País / Região',
-    countryPlaceholder: 'Ex.: Angola, Brasil, Portugal',
-    phone: 'Telefone (opcional)',
-    phonePlaceholder: '+244 900 000 000',
-    consentPrefix: 'Concordo com o tratamento dos meus dados de acordo com a',
-    consentLink: 'Política de Privacidade',
-    submitLabel: 'Descarregar Threat Report 2026',
-    submittingLabel: 'A preparar o relatório...',
-    validationError: 'Por favor, preencha todos os campos obrigatórios e aceite a Política de Privacidade.',
-    successTitle: 'O seu Threat Report 2026 está pronto!',
-    successDesc:
-      'Obrigado pelo registo. Clique abaixo para descarregar o documento ou explorar as nossas soluções de protecção Anti-DDoS.',
-    downloadCta: 'Descarregar Relatório PDF',
-    closeLabel: 'Fechar',
-    closeAria: 'Fechar janela do Threat Report',
-  },
-};
-
 @Component({
   selector: 'app-threat-report-popup',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
   templateUrl: './threat-report-popup.component.html',
   styleUrl: './threat-report-popup.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -170,11 +55,15 @@ export class ThreatReportPopupComponent implements OnInit, OnDestroy {
   readonly isSubmitting = signal(false);
   readonly submitSuccess = signal(false);
   readonly showValidationError = signal(false);
-  readonly activeLang = signal<ThreatReportLang>('en');
+  readonly activeLang = signal<ThreatReportLang>('pt');
   readonly launchSource = signal<string>('auto_countdown');
 
-  readonly copy = computed(() => REPORT_COPY[this.activeLang()]);
-  readonly launcherSubtitle = computed(() => this.copy().launcherSubtitle(this.countdown()));
+  readonly highlightKeys = [
+    'threatReport.highlight1',
+    'threatReport.highlight2',
+    'threatReport.highlight3',
+  ] as const;
+
   readonly activeDownloadUrl = computed(() => {
     const lang = this.activeLang();
     return (
@@ -184,7 +73,9 @@ export class ThreatReportPopupComponent implements OnInit, OnDestroy {
       DEFAULT_THREAT_REPORT_URLS.en
     );
   });
-  readonly isExternalDownload = computed(() => /^https?:\/\//i.test(this.activeDownloadUrl()) || this.activeDownloadUrl().endsWith('.pdf'));
+  readonly isExternalDownload = computed(
+    () => /^https?:\/\//i.test(this.activeDownloadUrl()) || this.activeDownloadUrl().endsWith('.pdf'),
+  );
 
   readonly reportLanguages: readonly { code: ThreatReportLang; label: string }[] = [
     { code: 'pt', label: 'PT' },

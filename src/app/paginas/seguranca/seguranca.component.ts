@@ -10,6 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { MenuComponent } from '../../layout/menu/menu.component';
 import { RodapeComponent } from '../../layout/rodape/rodape.component';
 import {
@@ -20,37 +21,38 @@ import {
 export type SecurityIconKey = 'cleanpipe' | 'origin' | 'waf' | 'dns';
 
 export interface SecurityMetric {
-  readonly value: string;
-  readonly label: string;
-  readonly detail: string;
+  readonly id: string;
+  readonly valueKey: string;
+  readonly labelKey: string;
+  readonly detailKey: string;
 }
 
 export interface SecurityServiceCard {
   readonly id: string;
   readonly icon: SecurityIconKey;
-  readonly layerBadge: string;
-  readonly title: string;
-  readonly tagline: string;
-  readonly description: string;
-  readonly capabilities: readonly string[];
-  readonly idealFor: readonly string[];
-  readonly highlight: string;
+  readonly layerBadgeKey: string;
+  readonly titleKey: string;
+  readonly taglineKey: string;
+  readonly descriptionKey: string;
+  readonly capabilityKeys: readonly string[];
+  readonly idealForKeys: readonly string[];
+  readonly highlightKey: string;
   readonly route: string;
-  readonly ctaLabel: string;
+  readonly ctaKey: string;
 }
 
 export interface DefenseStep {
   readonly step: string;
-  readonly title: string;
-  readonly layer: string;
-  readonly summary: string;
+  readonly titleKey: string;
+  readonly layerKey: string;
+  readonly summaryKey: string;
   readonly route: string;
 }
 
 @Component({
   selector: 'app-seguranca',
   standalone: true,
-  imports: [RouterLink, MenuComponent, RodapeComponent, ThreatReportPopupComponent],
+  imports: [RouterLink, TranslatePipe, MenuComponent, RodapeComponent, ThreatReportPopupComponent],
   templateUrl: './seguranca.component.html',
   styleUrl: './seguranca.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -63,7 +65,10 @@ export class SegurancaComponent implements OnInit, OnDestroy {
   private readonly document = inject(DOCUMENT);
 
   readonly slideIndices = [0, 1] as const;
-  readonly slideLabels: readonly string[] = ['Threat Report 2026', 'Security Suite'];
+  readonly slideLabelKeys: readonly string[] = [
+    'security.hero.slide1.label',
+    'security.hero.slide2.label',
+  ];
   readonly slideDurationsMs: readonly number[] = [8000, 8000];
   readonly activeSlide = signal(0);
   readonly isHeroPaused = signal(false);
@@ -73,38 +78,42 @@ export class SegurancaComponent implements OnInit, OnDestroy {
   private touchStartY: number | null = null;
   private visibilityHandler: (() => void) | null = null;
 
-  readonly reportTrustPoints: readonly string[] = [
-    'Real Atlantic & African Backbone Telemetry',
-    '2026 DDoS Attack Vector & Volume Benchmarks',
-    'Actionable Playbooks for ISPs & Enterprises',
+  readonly reportTrustKeys: readonly string[] = [
+    'security.hero.slide1.trust1',
+    'security.hero.slide1.trust2',
+    'security.hero.slide1.trust3',
   ];
 
-  readonly suiteTrustPoints: readonly string[] = [
-    'Carrier-Grade Scrubbing Centers',
-    '24/7/365 Security Operations Support',
-    'Zero On-Premises Hardware Footprint',
+  readonly suiteTrustKeys: readonly string[] = [
+    'security.hero.slide2.trust1',
+    'security.hero.slide2.trust2',
+    'security.hero.slide2.trust3',
   ];
 
   readonly metrics: readonly SecurityMetric[] = [
     {
-      value: '4 Layers',
-      label: 'Defense-in-Depth Suite',
-      detail: 'Network, origin, application & DNS protection',
+      id: 'm1',
+      valueKey: 'security.metrics.m1.value',
+      labelKey: 'security.metrics.m1.label',
+      detailKey: 'security.metrics.m1.detail',
     },
     {
-      value: '24/7/365',
-      label: 'SOC Oversight',
-      detail: 'Continuous monitoring and rapid incident response',
+      id: 'm2',
+      valueKey: 'security.metrics.m2.value',
+      labelKey: 'security.metrics.m2.label',
+      detailKey: 'security.metrics.m2.detail',
     },
     {
-      value: 'Always-On',
-      label: 'DDoS Scrubbing',
-      detail: 'Sub-minute mitigation at the carrier backbone',
+      id: 'm3',
+      valueKey: 'security.metrics.m3.value',
+      labelKey: 'security.metrics.m3.label',
+      detailKey: 'security.metrics.m3.detail',
     },
     {
-      value: 'Anycast',
-      label: 'Resilient DNS',
-      detail: 'Global distributed resolution with DNSSEC',
+      id: 'm4',
+      valueKey: 'security.metrics.m4.value',
+      labelKey: 'security.metrics.m4.label',
+      detailKey: 'security.metrics.m4.detail',
     },
   ];
 
@@ -112,114 +121,130 @@ export class SegurancaComponent implements OnInit, OnDestroy {
     {
       id: 'cleanpipe',
       icon: 'cleanpipe',
-      layerBadge: 'L3/L4 · Backbone',
-      title: 'Clean Pipe - Anti-DDoS',
-      tagline: 'Real-time volumetric & protocol scrubbing directly on the backbone',
-      description:
-        'Continuously inspects inbound network traffic inside Angola Cables scrubbing centers, removing malicious floods before they saturate your links and forwarding only clean traffic.',
-      capabilities: [
-        'Always-on and on-demand BGP / FlowSpec mitigation',
-        'Multi-terabit absorption of SYN, UDP, DNS & NTP floods',
-        'Native integration with IP Transit and DIA circuits',
-        'Detailed incident telemetry and 24/7 SOC engineering support',
+      layerBadgeKey: 'security.services.cleanpipe.layerBadge',
+      titleKey: 'security.services.cleanpipe.title',
+      taglineKey: 'security.services.cleanpipe.tagline',
+      descriptionKey: 'security.services.cleanpipe.description',
+      capabilityKeys: [
+        'security.services.cleanpipe.cap1',
+        'security.services.cleanpipe.cap2',
+        'security.services.cleanpipe.cap3',
+        'security.services.cleanpipe.cap4',
       ],
-      idealFor: ['ISPs & Carriers', 'Banking & Payments', 'Government', 'Energy'],
-      highlight: 'Stops volumetric DDoS floods upstream with minimal latency impact on legitimate traffic.',
+      idealForKeys: [
+        'security.services.cleanpipe.ideal1',
+        'security.services.cleanpipe.ideal2',
+        'security.services.cleanpipe.ideal3',
+        'security.services.cleanpipe.ideal4',
+      ],
+      highlightKey: 'security.services.cleanpipe.highlight',
       route: '/product/cleanpipe_-_anti-ddos',
-      ctaLabel: 'Explore Clean Pipe',
+      ctaKey: 'security.services.cleanpipe.cta',
     },
     {
       id: 'origin',
       icon: 'origin',
-      layerBadge: 'L3/L4 · Origin',
-      title: 'Origin Protection',
-      tagline: 'Shield origin servers and critical IPs from direct-to-origin attacks',
-      description:
-        'Prevents attackers from bypassing CDN or reverse-proxy layers to overwhelm origin infrastructure directly, enforcing clean validated forwarding tunnels 24/7.',
-      capabilities: [
-        'Origin IP masking and strict allowlist access enforcement',
-        'Continuous anomalous packet filtering protecting origin bandwidth',
-        'Clean traffic delivery via GRE tunnel or private interconnect',
-        'Compatible with on-premises servers and hybrid cloud workloads',
+      layerBadgeKey: 'security.services.origin.layerBadge',
+      titleKey: 'security.services.origin.title',
+      taglineKey: 'security.services.origin.tagline',
+      descriptionKey: 'security.services.origin.description',
+      capabilityKeys: [
+        'security.services.origin.cap1',
+        'security.services.origin.cap2',
+        'security.services.origin.cap3',
+        'security.services.origin.cap4',
       ],
-      idealFor: ['Digital Banking', 'E-commerce', 'SaaS Platforms', 'Enterprise APIs'],
-      highlight: 'Keeps core portals and origin servers unreachable to direct IP saturation attacks.',
+      idealForKeys: [
+        'security.services.origin.ideal1',
+        'security.services.origin.ideal2',
+        'security.services.origin.ideal3',
+        'security.services.origin.ideal4',
+      ],
+      highlightKey: 'security.services.origin.highlight',
       route: '/product/origin_protection_-_anti-ddos',
-      ctaLabel: 'Explore Origin Protection',
+      ctaKey: 'security.services.origin.cta',
     },
     {
       id: 'application',
       icon: 'waf',
-      layerBadge: 'WAF / L7',
-      title: 'Application Protection',
-      tagline: 'Managed Web Application Firewall & API security for Layer 7',
-      description:
-        'Deep HTTP/HTTPS inspection that blocks OWASP Top 10 exploits, malicious bots, credential stuffing, and abusive API spikes before requests reach your application stack.',
-      capabilities: [
-        'Continuous OWASP Top 10 & zero-day virtual patching rules',
-        'Automated bot mitigation and credential-stuffing defense',
-        'Granular rate limiting for REST and GraphQL API endpoints',
-        'Forensic audit logs supporting PCI-DSS & ISO 27001 readiness',
+      layerBadgeKey: 'security.services.application.layerBadge',
+      titleKey: 'security.services.application.title',
+      taglineKey: 'security.services.application.tagline',
+      descriptionKey: 'security.services.application.description',
+      capabilityKeys: [
+        'security.services.application.cap1',
+        'security.services.application.cap2',
+        'security.services.application.cap3',
+        'security.services.application.cap4',
       ],
-      idealFor: ['Fintech & Banking', 'E-commerce', 'Public Portals', 'Mobile APIs'],
-      highlight: 'Shrinks zero-day exposure windows with managed edge WAF rules and bot controls.',
+      idealForKeys: [
+        'security.services.application.ideal1',
+        'security.services.application.ideal2',
+        'security.services.application.ideal3',
+        'security.services.application.ideal4',
+      ],
+      highlightKey: 'security.services.application.highlight',
       route: '/product/application_protection_service',
-      ctaLabel: 'Explore Application Protection',
+      ctaKey: 'security.services.application.cta',
     },
     {
       id: 'dns',
       icon: 'dns',
-      layerBadge: 'DNS · Anycast',
-      title: 'DNS Protection',
-      tagline: 'High-availability Anycast authoritative DNS hardened against hijacking',
-      description:
-        'Protects domain resolution uptime across a resilient global Anycast constellation that absorbs NXDOMAIN storms, reflection floods, and cache-poisoning attempts.',
-      capabilities: [
-        'Global Anycast routing to the closest healthy resolution node',
-        'Native DNSSEC cryptographic signing against spoofing',
-        'Granular query rate limiting against DNS flood waves',
-        'Full IPv6 (AAAA), ALIAS, CNAME flattening & auto-failover',
+      layerBadgeKey: 'security.services.dns.layerBadge',
+      titleKey: 'security.services.dns.title',
+      taglineKey: 'security.services.dns.tagline',
+      descriptionKey: 'security.services.dns.description',
+      capabilityKeys: [
+        'security.services.dns.cap1',
+        'security.services.dns.cap2',
+        'security.services.dns.cap3',
+        'security.services.dns.cap4',
       ],
-      idealFor: ['Mission-Critical Portals', 'Financial Services', 'Telecom', 'Enterprises'],
-      highlight: 'Preserves fast, authenticated domain resolution even during regional attack waves.',
+      idealForKeys: [
+        'security.services.dns.ideal1',
+        'security.services.dns.ideal2',
+        'security.services.dns.ideal3',
+        'security.services.dns.ideal4',
+      ],
+      highlightKey: 'security.services.dns.highlight',
       route: '/product/dns_protection_service',
-      ctaLabel: 'Explore DNS Protection',
+      ctaKey: 'security.services.dns.cta',
     },
   ];
 
-  readonly reportHighlights: readonly string[] = [
-    'Breakdown of the largest L3/L4 and L7 DDoS campaigns observed across Africa and the South Atlantic.',
-    'Emerging attack automation, multi-vector bursts, and API-targeting patterns shaping 2026.',
-    'Practical multi-layer defense roadmap for network operators, financial institutions, and enterprises.',
+  readonly reportHighlightKeys: readonly string[] = [
+    'security.reportCard.point1',
+    'security.reportCard.point2',
+    'security.reportCard.point3',
   ];
 
   readonly defenseSteps: readonly DefenseStep[] = [
     {
       step: '01',
-      title: 'DNS Protection',
-      layer: 'Edge Resolution',
-      summary: 'Authenticate domain lookups and absorb DNS floods across Anycast nodes.',
+      titleKey: 'security.depth.s1.title',
+      layerKey: 'security.depth.s1.layer',
+      summaryKey: 'security.depth.s1.summary',
       route: '/product/dns_protection_service',
     },
     {
       step: '02',
-      title: 'Clean Pipe - Anti-DDoS',
-      layer: 'Backbone L3/L4',
-      summary: 'Scrub volumetric and protocol-level floods upstream before link saturation.',
+      titleKey: 'security.depth.s2.title',
+      layerKey: 'security.depth.s2.layer',
+      summaryKey: 'security.depth.s2.summary',
       route: '/product/cleanpipe_-_anti-ddos',
     },
     {
       step: '03',
-      title: 'Origin Protection',
-      layer: 'Origin Shield',
-      summary: 'Mask real origin IPs and forward only clean, validated traffic tunnels.',
+      titleKey: 'security.depth.s3.title',
+      layerKey: 'security.depth.s3.layer',
+      summaryKey: 'security.depth.s3.summary',
       route: '/product/origin_protection_-_anti-ddos',
     },
     {
       step: '04',
-      title: 'Application Protection',
-      layer: 'WAF / Layer 7',
-      summary: 'Inspect HTTP/HTTPS payloads to stop OWASP exploits, bots, and API abuse.',
+      titleKey: 'security.depth.s4.title',
+      layerKey: 'security.depth.s4.layer',
+      summaryKey: 'security.depth.s4.summary',
       route: '/product/application_protection_service',
     },
   ];
