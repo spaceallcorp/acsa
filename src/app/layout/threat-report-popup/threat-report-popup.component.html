@@ -1,0 +1,304 @@
+<!-- Floating Countdown Ad Launcher -->
+@if (showLauncher()) {
+  <div
+    class="tr-launcher"
+    role="status"
+    aria-live="polite"
+    tabindex="0"
+    [attr.aria-label]="copy().launcherAria"
+    (click)="onLauncherClick()"
+    (keydown.enter)="onLauncherClick()"
+    (keydown.space)="$event.preventDefault(); onLauncherClick()"
+  >
+    <div class="tr-launcher-main">
+      <!-- Circular Animated Countdown Ring -->
+      <div class="tr-spinner-wrap" aria-hidden="true">
+        <span class="tr-spinner-ring"></span>
+        <span class="tr-spinner-num">{{ countdown() }}</span>
+      </div>
+
+      <!-- Brand Logos & Dynamic Copy -->
+      <div class="tr-launcher-copy">
+        <div class="tr-launcher-brands">
+          <img
+            class="tr-launcher-logo"
+            src="/img/logo-acangolacables-2025-branco.png"
+            alt="Angola Cables"
+            width="96"
+            height="23"
+            decoding="async"
+          />
+          <span class="tr-brand-sep" aria-hidden="true"></span>
+          <img
+            class="tr-launcher-shield"
+            src="/img/shields2africa_logo.png"
+            alt="Shields2Africa"
+            width="50"
+            height="28"
+            decoding="async"
+          />
+        </div>
+        <p class="tr-launcher-title">{{ copy().launcherTitle }}</p>
+        <p class="tr-launcher-sub">{{ launcherSubtitle() }}</p>
+      </div>
+
+      <!-- Dismiss Button -->
+      <button
+        type="button"
+        class="tr-launcher-close"
+        [attr.aria-label]="copy().dismissAria"
+        (click)="dismissLauncher($event)"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <!-- Synchronized Linear Progress Bar -->
+    <div class="tr-progress-track" aria-hidden="true">
+      <span
+        class="tr-progress-fill"
+        [style.animation-duration.s]="countdownSeconds"
+      ></span>
+    </div>
+  </div>
+}
+
+<!-- Blurred Full-Viewport Download Modal -->
+@if (isOpen()) {
+  <div
+    class="tr-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tr-modal-title"
+    (click)="close()"
+  >
+    <div class="tr-modal" (click)="$event.stopPropagation()">
+      <!-- Modal Header -->
+      <header class="tr-modal-head">
+        <div class="tr-head-brand">
+          <div class="tr-modal-logos">
+            <img
+              class="tr-modal-logo"
+              src="/img/logo-acangolacables-2025-branco.png"
+              alt="Angola Cables"
+              width="124"
+              height="30"
+              decoding="async"
+            />
+            <span class="tr-brand-sep tr-brand-sep--lg" aria-hidden="true"></span>
+            <img
+              class="tr-modal-shield"
+              src="/img/shields2africa_logo.png"
+              alt="Shields2Africa"
+              width="64"
+              height="36"
+              decoding="async"
+            />
+          </div>
+          <span class="tr-badge">{{ copy().badge }}</span>
+        </div>
+
+        <button
+          type="button"
+          class="tr-close-btn"
+          [attr.aria-label]="copy().closeAria"
+          (click)="close()"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </header>
+
+      <!-- Modal Intro -->
+      <div class="tr-modal-intro">
+        <p id="tr-modal-title" class="tr-modal-title">{{ copy().modalTitle }}</p>
+        <p class="tr-modal-desc">{{ copy().modalDesc }}</p>
+
+        <ul class="tr-highlights">
+          @for (item of copy().highlights; track item) {
+            <li>
+              <span class="tr-check" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span>{{ item }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Report Language Switcher -->
+      <div class="tr-lang-bar">
+        <span class="tr-lang-label">{{ copy().langLabel }}</span>
+        <div class="tr-lang-pills" role="group" [attr.aria-label]="copy().langLabel">
+          @for (item of reportLanguages; track item.code) {
+            <button
+              type="button"
+              class="tr-lang-pill"
+              [class.is-active]="activeLang() === item.code"
+              [attr.aria-pressed]="activeLang() === item.code"
+              (click)="selectReportLang(item.code)"
+            >
+              {{ item.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      @if (!submitSuccess()) {
+        <!-- Download Registration Form -->
+        <form class="tr-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="tr-form-grid">
+            <div class="tr-field">
+              <label class="tr-label" for="tr-full-name">{{ copy().fullName }} *</label>
+              <input
+                id="tr-full-name"
+                type="text"
+                class="tr-input"
+                [class.is-invalid]="hasFieldError('fullName')"
+                formControlName="fullName"
+                autocomplete="name"
+                [placeholder]="copy().fullNamePlaceholder"
+              />
+            </div>
+
+            <div class="tr-field">
+              <label class="tr-label" for="tr-email">{{ copy().email }} *</label>
+              <input
+                id="tr-email"
+                type="email"
+                class="tr-input"
+                [class.is-invalid]="hasFieldError('email')"
+                formControlName="email"
+                autocomplete="email"
+                [placeholder]="copy().emailPlaceholder"
+              />
+            </div>
+
+            <div class="tr-field">
+              <label class="tr-label" for="tr-company">{{ copy().company }} *</label>
+              <input
+                id="tr-company"
+                type="text"
+                class="tr-input"
+                [class.is-invalid]="hasFieldError('company')"
+                formControlName="company"
+                autocomplete="organization"
+                [placeholder]="copy().companyPlaceholder"
+              />
+            </div>
+
+            <div class="tr-field">
+              <label class="tr-label" for="tr-role">{{ copy().role }} *</label>
+              <input
+                id="tr-role"
+                type="text"
+                class="tr-input"
+                [class.is-invalid]="hasFieldError('role')"
+                formControlName="role"
+                autocomplete="organization-title"
+                [placeholder]="copy().rolePlaceholder"
+              />
+            </div>
+
+            <div class="tr-field">
+              <label class="tr-label" for="tr-country">{{ copy().country }} *</label>
+              <input
+                id="tr-country"
+                type="text"
+                class="tr-input"
+                [class.is-invalid]="hasFieldError('country')"
+                formControlName="country"
+                autocomplete="country-name"
+                [placeholder]="copy().countryPlaceholder"
+              />
+            </div>
+
+            <div class="tr-field">
+              <label class="tr-label" for="tr-phone">{{ copy().phone }}</label>
+              <input
+                id="tr-phone"
+                type="tel"
+                class="tr-input"
+                formControlName="phone"
+                autocomplete="tel"
+                [placeholder]="copy().phonePlaceholder"
+              />
+            </div>
+          </div>
+
+          <label class="tr-consent">
+            <input type="checkbox" class="tr-checkbox" formControlName="consent" />
+            <span>
+              {{ copy().consentPrefix }}
+              <a routerLink="/privacy-policies" class="tr-policy-link" (click)="close()">
+                {{ copy().consentLink }}
+              </a>.
+            </span>
+          </label>
+
+          @if (showValidationError()) {
+            <p class="tr-error" role="alert">{{ copy().validationError }}</p>
+          }
+
+          <div class="tr-form-actions">
+            <button type="submit" class="tr-submit-btn" [disabled]="isSubmitting()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>{{ isSubmitting() ? copy().submittingLabel : copy().submitLabel }}</span>
+            </button>
+          </div>
+        </form>
+      } @else {
+        <!-- Download Ready Confirmation State -->
+        <div class="tr-success" role="status" aria-live="polite">
+          <div class="tr-success-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <p class="tr-success-title">{{ copy().successTitle }}</p>
+          <p class="tr-success-desc">{{ copy().successDesc }}</p>
+
+          <div class="tr-success-actions">
+            @if (isExternalDownload()) {
+              <a
+                class="tr-submit-btn"
+                [href]="activeDownloadUrl()"
+                target="_blank"
+                rel="noopener noreferrer"
+                (click)="onDownloadClick()"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>{{ copy().downloadCta }}</span>
+              </a>
+            } @else {
+              <a
+                class="tr-submit-btn"
+                [routerLink]="activeDownloadUrl()"
+                (click)="onDownloadClick(); close()"
+              >
+                <span>{{ copy().downloadCta }}</span>
+              </a>
+            }
+
+            <button type="button" class="tr-ghost-btn" (click)="close()">
+              {{ copy().closeLabel }}
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}

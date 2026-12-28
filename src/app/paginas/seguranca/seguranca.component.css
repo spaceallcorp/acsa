@@ -1,3 +1,946 @@
+/* Angola Cables — Security Suite & Threat Report 2026 Page */
 :host {
+  --navy: #022561;
+  --navy-deep: #02143a;
+  --navy-mid: #0a4a8f;
+  --cyan: #43d3fa;
+  --cyan-deep: #0ea5e9;
+  --surface: #f4f7fb;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: rgba(2, 37, 97, 0.11);
+  --ease: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   display: block;
+}
+
+.sec-page {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* =========================================================
+   1. HERO SLIDESHOW (CSS GRID STACK — ZERO OVERLAP)
+   ========================================================= */
+.sec-hero {
+  position: relative;
+  background: var(--navy-deep);
+  overflow: hidden;
+}
+
+.sec-hero-slideshow {
+  position: relative;
+}
+
+.sec-hero-slideshow:focus {
+  outline: none;
+}
+
+.sec-hero-slideshow-items {
+  display: grid;
+  min-height: 580px;
+  list-style: none;
+}
+
+.sec-hero-slideshow-items > li {
+  grid-area: 1 / 1;
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  min-height: 580px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.55s;
+}
+
+.sec-hero-slideshow-items > li.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.sec-slide-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.sec-slide-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.sec-slide-overlay--report {
+  background:
+    radial-gradient(60% 70% at 18% 20%, rgba(67, 211, 250, 0.24), transparent 64%),
+    linear-gradient(125deg, rgba(2, 20, 58, 0.94) 0%, rgba(2, 37, 97, 0.86) 55%, rgba(10, 74, 143, 0.78) 100%);
+}
+
+.sec-slide-overlay--suite {
+  background:
+    radial-gradient(55% 65% at 15% 18%, rgba(67, 211, 250, 0.2), transparent 62%),
+    linear-gradient(120deg, rgba(2, 16, 48, 0.95) 0%, rgba(2, 37, 97, 0.84) 60%, rgba(2, 20, 58, 0.82) 100%);
+}
+
+.sec-slide-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: 124px;
+  padding-bottom: 86px;
+}
+
+.sec-slide-inner {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.sec-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.sec-hero-logo,
+.sec-report-logo {
+  width: auto;
+  height: 36px;
+  display: block;
+  object-fit: contain;
+}
+
+.sec-brand-sep {
+  width: 1px;
+  height: 32px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.sec-shield-logo {
+  width: auto;
+  height: 48px;
+  display: block;
+  object-fit: contain;
+}
+
+.sec-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(67, 211, 250, 0.14);
+  border: 1px solid rgba(67, 211, 250, 0.42);
+  color: var(--cyan);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sec-hero-title {
+  color: #ffffff;
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.sec-hero-accent {
+  color: var(--cyan);
+}
+
+.sec-hero-lead {
+  color: rgba(241, 245, 249, 0.88);
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  line-height: 1.65;
+  max-width: 660px;
+}
+
+.sec-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding-top: 4px;
+}
+
+/* Quick Report Language Shortcuts */
+.sec-report-shortcuts {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(2, 20, 58, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.sec-shortcut-label {
+  color: rgba(241, 245, 249, 0.86);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.sec-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--ease);
+}
+
+.sec-lang-btn--active {
+  background: var(--cyan);
+  color: #02143a;
+}
+
+.sec-lang-btn--active:hover {
+  background: #ffffff;
+  color: var(--navy);
+}
+
+/* Hero Trust Indicators */
+.sec-trust-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding-top: 6px;
+}
+
+.sec-trust-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(241, 245, 249, 0.9);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.sec-trust-check {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: rgba(67, 211, 250, 0.18);
+  color: var(--cyan);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Always-Visible Frosted Slideshow Arrows */
+.sec-slide-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: rgba(2, 20, 58, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.52);
+  color: #ffffff !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0, 8, 28, 0.45);
+  transition: var(--ease);
+}
+
+.sec-slide-prev { left: 20px; }
+.sec-slide-next { right: 20px; }
+
+.sec-slide-arrow:hover {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--navy-deep) !important;
+  box-shadow: 0 0 22px rgba(67, 211, 250, 0.5);
+}
+
+/* Centered Frosted Dots Capsule */
+.sec-slide-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(2, 20, 58, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.sec-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: width 0.24s ease, background-color 0.24s ease, border-color 0.24s ease;
+}
+
+.sec-dot:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.sec-dot.is-active {
+  width: 28px;
+  background: #43d3fa;
+  border-color: #43d3fa;
+}
+
+/* =========================================================
+   2. KEY METRICS BAND
+   ========================================================= */
+.sec-metrics-band {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, #021844 0%, var(--navy) 100%);
+  border-top: 1px solid rgba(67, 211, 250, 0.24);
+  border-bottom: 1px solid rgba(67, 211, 250, 0.18);
+  padding: 28px 0;
+}
+
+.sec-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sec-metric-card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sec-metric-value {
+  color: var(--cyan);
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.sec-metric-label {
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.sec-metric-detail {
+  color: rgba(226, 232, 240, 0.78);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   SHARED SECTION HEADINGS & BUTTONS
+   ========================================================= */
+.sec-section {
+  padding: clamp(48px, 6vw, 80px) 0;
+}
+
+.sec-section--light {
+  background: var(--surface);
+}
+
+.sec-section--report {
+  background: #ffffff;
+}
+
+.sec-section--depth {
+  background: var(--surface);
+}
+
+.sec-section-head {
+  max-width: 760px;
+  margin: 0 auto 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sec-kicker {
+  color: #0284c7;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.sec-h2 {
+  color: var(--navy);
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.sec-section-sub {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.sec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: var(--ease);
+}
+
+.sec-btn-full {
+  width: 100%;
+}
+
+.sec-btn-cyan {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-deep) 100%);
+  color: var(--navy-deep) !important;
+  box-shadow: 0 8px 22px rgba(67, 211, 250, 0.34);
+}
+
+.sec-btn-cyan:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(67, 211, 250, 0.48);
+}
+
+.sec-btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff !important;
+}
+
+.sec-btn-ghost:hover {
+  background: rgba(67, 211, 250, 0.16);
+  border-color: var(--cyan);
+}
+
+.sec-btn-navy {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  color: #ffffff !important;
+  border-color: rgba(67, 211, 250, 0.3);
+}
+
+.sec-btn-navy:hover {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-deep) 100%);
+  color: var(--navy-deep) !important;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   3. 2x2 SECURITY PORTFOLIO CARDS
+   ========================================================= */
+.sec-service-card {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 28px 26px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 48px -28px rgba(2, 20, 58, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+.sec-service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 24px auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--navy-mid), transparent);
+  opacity: 0.6;
+  transition: opacity var(--ease);
+}
+
+.sec-service-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(67, 211, 250, 0.55);
+  box-shadow: 0 26px 56px -24px rgba(2, 37, 97, 0.24);
+}
+
+.sec-service-card:hover::before {
+  opacity: 1;
+}
+
+.sec-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sec-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(2, 37, 97, 0.08), rgba(67, 211, 250, 0.16));
+  border: 1px solid rgba(2, 37, 97, 0.12);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sec-layer-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(2, 37, 97, 0.07);
+  border: 1px solid rgba(2, 37, 97, 0.14);
+  color: var(--navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sec-card-title {
+  font-size: 1.28rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.sec-card-title-link {
+  color: var(--navy) !important;
+  text-decoration: none !important;
+  transition: color var(--ease);
+}
+
+.sec-card-title-link:hover {
+  color: #0284c7 !important;
+}
+
+.sec-card-tagline {
+  color: #0284c7;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sec-card-desc {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.sec-cap-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sec-cap-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--ink);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.sec-cap-check {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: rgba(67, 211, 250, 0.18);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sec-ideal-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.sec-ideal-label {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.sec-ideal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sec-ideal-tag {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--navy);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.sec-card-highlight {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(2, 37, 97, 0.045), rgba(67, 211, 250, 0.1));
+  border: 1px solid rgba(2, 37, 97, 0.1);
+}
+
+.sec-card-highlight p {
+  color: var(--navy);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.sec-card-footer {
+  padding-top: 6px;
+  margin-top: auto;
+}
+
+/* =========================================================
+   4. THREAT REPORT 2026 FEATURED CARD
+   ========================================================= */
+.sec-report-card {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--navy);
+  border: 1px solid rgba(67, 211, 250, 0.34);
+  box-shadow: 0 28px 60px -22px rgba(2, 20, 58, 0.52);
+}
+
+.sec-report-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+}
+
+.sec-report-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(2, 37, 97, 0.96) 0%, rgba(5, 52, 118, 0.9) 55%, rgba(10, 74, 143, 0.86) 100%);
+}
+
+.sec-report-content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(28px, 4.5vw, 48px);
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.sec-report-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.sec-report-card .sec-h2 {
+  color: #ffffff;
+}
+
+.sec-report-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.sec-report-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(241, 245, 249, 0.9);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.sec-report-actions-panel {
+  padding: 24px;
+  border-radius: 20px;
+  background: rgba(2, 20, 58, 0.7);
+  border: 1px solid rgba(67, 211, 250, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sec-report-panel-label {
+  color: var(--cyan);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sec-report-btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sec-report-teaser-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 6px 2px;
+  color: #ffffff !important;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--ease);
+}
+
+.sec-report-teaser-link:hover {
+  color: var(--cyan) !important;
+}
+
+/* =========================================================
+   5. DEFENSE-IN-DEPTH 4-STEP FLOW
+   ========================================================= */
+.sec-depth-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sec-depth-item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.sec-depth-card {
+  width: 100%;
+  padding: 22px 20px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -26px rgba(2, 20, 58, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none !important;
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+.sec-depth-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+  box-shadow: 0 24px 48px -22px rgba(2, 37, 97, 0.24);
+}
+
+.sec-depth-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sec-depth-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--cyan);
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sec-depth-layer {
+  color: #0284c7;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sec-depth-title {
+  color: var(--navy);
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.sec-depth-summary {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  flex: 1 1 auto;
+}
+
+.sec-depth-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding-top: 4px;
+}
+
+.sec-depth-card:hover .sec-depth-link {
+  color: #0284c7;
+}
+
+.sec-depth-arrow {
+  position: absolute;
+  right: -17px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--cyan);
+  border: 2px solid var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1360px) and (min-width: 641px) {
+  .sec-slide-content {
+    padding-left: 76px;
+    padding-right: 76px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .sec-slide-prev { left: 12px; }
+  .sec-slide-next { right: 12px; }
+  .sec-depth-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sec-depth-arrow { display: none; }
+}
+
+@media (max-width: 959px) {
+  .sec-hero-slideshow-items,
+  .sec-hero-slideshow-items > li {
+    min-height: 520px;
+  }
+
+  .sec-slide-content {
+    padding-top: 108px;
+    padding-bottom: 84px;
+  }
+
+  .sec-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sec-report-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sec-slide-arrow {
+    display: none;
+  }
+
+  .sec-hero-actions,
+  .sec-report-shortcuts {
+    width: 100%;
+  }
+
+  .sec-hero-actions .sec-btn {
+    width: 100%;
+  }
+
+  .sec-metrics-grid,
+  .sec-depth-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sec-service-card {
+    padding: 22px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sec-hero-slideshow-items > li {
+    transition: none;
+  }
 }

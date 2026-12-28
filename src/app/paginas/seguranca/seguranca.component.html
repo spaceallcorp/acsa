@@ -1,1 +1,515 @@
-<app-category-showcase [config]="config"></app-category-showcase>
+<app-menu></app-menu>
+
+<main id="main-content" class="sec-page">
+  <!-- 1. HERO SLIDESHOW (2 SLIDES) -->
+  <section class="sec-hero" aria-label="Security Suite and Threat Report 2026">
+    <div
+      class="sec-hero-slideshow"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Security Suite and Threat Report 2026"
+      tabindex="0"
+      (pointerenter)="onHeroPointerEnter($event)"
+      (pointerleave)="onHeroPointerLeave($event)"
+      (keydown)="onHeroKeydown($event)"
+      (touchstart)="onTouchStart($event)"
+      (touchend)="onTouchEnd($event)"
+    >
+      <ul class="sec-hero-slideshow-items">
+        <!-- Slide 1: Threat Report 2026 -->
+        <li
+          class="sec-slide"
+          [class.is-active]="activeSlide() === 0"
+          [attr.aria-hidden]="activeSlide() !== 0"
+          [attr.inert]="activeSlide() !== 0 ? '' : null"
+        >
+          <img
+            class="sec-slide-bg"
+            src="/img/trustcenter-banner.webp"
+            alt="Angola Cables Threat Report 2026"
+            width="1920"
+            height="440"
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+          />
+          <div class="sec-slide-overlay sec-slide-overlay--report" aria-hidden="true"></div>
+
+          <div class="uk-container sec-slide-content">
+            <div class="sec-slide-inner">
+              <div class="sec-brand-lockup">
+                <img
+                  class="sec-hero-logo"
+                  src="/img/logo-acangolacables-2025-branco.png"
+                  alt="Angola Cables"
+                  width="152"
+                  height="44"
+                  decoding="sync"
+                />
+                <span class="sec-brand-sep" aria-hidden="true"></span>
+                <img
+                  class="sec-shield-logo"
+                  src="/img/shields2africa_logo.png"
+                  alt="Shields2Africa"
+                  width="96"
+                  height="54"
+                  decoding="sync"
+                />
+              </div>
+
+              <p class="sec-eyebrow">Threat Intelligence 2026</p>
+
+              <h1 class="sec-hero-title">
+                DDoS Attacks in 2026 Are Faster, Larger &amp;
+                <span class="sec-hero-accent">Multi-Vector</span>
+              </h1>
+
+              <p class="sec-hero-lead">
+                Explore real backbone telemetry from Africa and the Atlantic. Understand emerging volumetric,
+                protocol, and Layer 7 attack trends — and how to keep critical digital services resilient.
+              </p>
+
+              <div class="sec-hero-actions">
+                <a routerLink="/security/report" class="sec-btn sec-btn-cyan">
+                  <span>Read the Threat Report</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+
+                <div class="sec-report-shortcuts" role="group" aria-label="Get the Report">
+                  <span class="sec-shortcut-label">Get the Report:</span>
+                  <button
+                    type="button"
+                    class="sec-lang-btn sec-lang-btn--active"
+                    (click)="openThreatReportPopup('hero_slide_pt', 'pt')"
+                  >
+                    PT
+                  </button>
+                  <button
+                    type="button"
+                    class="sec-lang-btn sec-lang-btn--active"
+                    (click)="openThreatReportPopup('hero_slide_en', 'en')"
+                  >
+                    EN
+                  </button>
+                </div>
+              </div>
+
+              <ul class="sec-trust-list">
+                @for (point of reportTrustPoints; track point) {
+                  <li>
+                    <span class="sec-trust-check" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                    <span>{{ point }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <!-- Slide 2: Security Suite -->
+        <li
+          class="sec-slide"
+          [class.is-active]="activeSlide() === 1"
+          [attr.aria-hidden]="activeSlide() !== 1"
+          [attr.inert]="activeSlide() !== 1 ? '' : null"
+        >
+          <img
+            class="sec-slide-bg"
+            src="/img/produtos/seguranca-banner.webp"
+            alt="Angola Cables Multi-Layer Security Suite"
+            width="1920"
+            height="1080"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="sec-slide-overlay sec-slide-overlay--suite" aria-hidden="true"></div>
+
+          <div class="uk-container sec-slide-content">
+            <div class="sec-slide-inner">
+              <div class="sec-brand-lockup">
+                <img
+                  class="sec-hero-logo"
+                  src="/img/logo-acangolacables-2025-branco.png"
+                  alt="Angola Cables"
+                  width="152"
+                  height="44"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="sec-brand-sep" aria-hidden="true"></span>
+                <img
+                  class="sec-shield-logo"
+                  src="/img/shields2africa_logo.png"
+                  alt="Shields2Africa"
+                  width="96"
+                  height="54"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <p class="sec-eyebrow">Carrier-Grade Security Suite</p>
+
+              <p class="sec-hero-title">
+                Multi-Layer Security for Networks, Origins,
+                <span class="sec-hero-accent">Applications &amp; DNS</span>
+              </p>
+
+              <p class="sec-hero-lead">
+                Protect networks, origin servers, web portals, APIs, and authoritative DNS with always-on
+                backbone scrubbing and 24/7/365 SOC expertise engineered for business continuity.
+              </p>
+
+              <div class="sec-hero-actions">
+                <a href="#security-services" class="sec-btn sec-btn-cyan">
+                  <span>Explore Security Suite</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+
+                <a routerLink="/service-contact" class="sec-btn sec-btn-ghost">
+                  <span>Talk to a Security Specialist</span>
+                </a>
+              </div>
+
+              <ul class="sec-trust-list">
+                @for (point of suiteTrustPoints; track point) {
+                  <li>
+                    <span class="sec-trust-check" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                    <span>{{ point }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Always-visible Circular Dark Frosted Arrows -->
+      <button
+        type="button"
+        class="sec-slide-arrow sec-slide-prev"
+        aria-label="Previous slide"
+        (click)="prevSlide()"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="sec-slide-arrow sec-slide-next"
+        aria-label="Next slide"
+        (click)="nextSlide()"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+
+      <!-- Centered Frosted Dots Capsule -->
+      <div class="sec-slide-dots" role="tablist" aria-label="Choose slide">
+        @for (idx of slideIndices; track idx) {
+          <button
+            type="button"
+            class="sec-dot"
+            role="tab"
+            [class.is-active]="activeSlide() === idx"
+            [attr.aria-selected]="activeSlide() === idx"
+            [attr.aria-label]="'Slide ' + (idx + 1) + ': ' + slideLabels[idx]"
+            (click)="goToSlide(idx)"
+          ></button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KEY METRICS BAND -->
+  <section class="sec-metrics-band" aria-label="Security suite highlights">
+    <div class="uk-container">
+      <div class="sec-metrics-grid">
+        @for (metric of metrics; track metric.value) {
+          <div class="sec-metric-card">
+            <p class="sec-metric-value">{{ metric.value }}</p>
+            <p class="sec-metric-label">{{ metric.label }}</p>
+            <p class="sec-metric-detail">{{ metric.detail }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SECURITY SERVICES PORTFOLIO (2x2 GRID) -->
+  <section id="security-services" class="sec-section sec-section--light">
+    <div class="uk-container">
+      <div class="sec-section-head">
+        <p class="sec-kicker">End-to-End Protection Portfolio</p>
+        <h2 class="sec-h2">Four Specialized Layers of Managed Cyber Defense</h2>
+        <p class="sec-section-sub">
+          Deploy individual protection modules or combine all four layers into a unified carrier-grade
+          security posture monitored 24/7.
+        </p>
+      </div>
+
+      <div class="uk-child-width-1-1 uk-child-width-1-2@m uk-grid-medium uk-grid-match sec-services-grid" uk-grid>
+        @for (service of securityServices; track service.id) {
+          <div>
+            <article class="sec-service-card">
+              <div class="sec-card-top">
+                <span class="sec-card-icon" aria-hidden="true">
+                  @switch (service.icon) {
+                    @case ('cleanpipe') {
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="M9 12l2 2 4-4" />
+                      </svg>
+                    }
+                    @case ('origin') {
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="7" rx="2" />
+                        <rect x="2" y="14" width="20" height="7" rx="2" />
+                        <line x1="6" y1="6.5" x2="6.01" y2="6.5" />
+                        <line x1="6" y1="17.5" x2="6.01" y2="17.5" />
+                      </svg>
+                    }
+                    @case ('waf') {
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                        <line x1="14" y1="4" x2="10" y2="20" />
+                      </svg>
+                    }
+                    @case ('dns') {
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                      </svg>
+                    }
+                  }
+                </span>
+
+                <span class="sec-layer-badge">{{ service.layerBadge }}</span>
+              </div>
+
+              <h3 class="sec-card-title">
+                <a [routerLink]="service.route" class="sec-card-title-link">{{ service.title }}</a>
+              </h3>
+              <p class="sec-card-tagline">{{ service.tagline }}</p>
+              <p class="sec-card-desc">{{ service.description }}</p>
+
+              <ul class="sec-cap-list">
+                @for (cap of service.capabilities; track cap) {
+                  <li>
+                    <span class="sec-cap-check" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                    <span>{{ cap }}</span>
+                  </li>
+                }
+              </ul>
+
+              <div class="sec-ideal-wrap">
+                <span class="sec-ideal-label">Ideal for</span>
+                <div class="sec-ideal-tags">
+                  @for (tag of service.idealFor; track tag) {
+                    <span class="sec-ideal-tag">{{ tag }}</span>
+                  }
+                </div>
+              </div>
+
+              <div class="sec-card-highlight">
+                <p>{{ service.highlight }}</p>
+              </div>
+
+              <div class="sec-card-footer">
+                <a [routerLink]="service.route" class="sec-btn sec-btn-navy">
+                  <span>{{ service.ctaLabel }}</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THREAT REPORT 2026 FEATURED CARD -->
+  <section id="threat-report" class="sec-section sec-section--report">
+    <div class="uk-container">
+      <div class="sec-report-card">
+        <img
+          class="sec-report-bg"
+          src="/img/servicos/seguranca.jpeg"
+          alt=""
+          width="300"
+          height="300"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="sec-report-overlay" aria-hidden="true"></div>
+
+        <div class="sec-report-content">
+          <div class="sec-report-copy">
+            <div class="sec-brand-lockup">
+              <img
+                class="sec-report-logo"
+                src="/img/logo-acangolacables-2025-branco.png"
+                alt="Angola Cables"
+                width="144"
+                height="41"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="sec-brand-sep" aria-hidden="true"></span>
+              <img
+                class="sec-shield-logo"
+                src="/img/shields2africa_logo.png"
+                alt="Shields2Africa"
+                width="92"
+                height="52"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <p class="sec-eyebrow">Annual Research · Threat Report 2026</p>
+            <h2 class="sec-h2">Stay Ahead of Evolving DDoS &amp; Cyber Threats in 2026</h2>
+
+            <ul class="sec-report-points">
+              @for (item of reportHighlights; track item) {
+                <li>
+                  <span class="sec-trust-check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span>{{ item }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="sec-report-actions-panel">
+            <p class="sec-report-panel-label">Get the Report</p>
+
+            <div class="sec-report-btn-stack">
+              <button
+                type="button"
+                class="sec-btn sec-btn-cyan sec-btn-full"
+                (click)="openThreatReportPopup('threat_report_card_pt', 'pt')"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Get the Report (PT)</span>
+              </button>
+
+              <button
+                type="button"
+                class="sec-btn sec-btn-ghost sec-btn-full"
+                (click)="openThreatReportPopup('threat_report_card_en', 'en')"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Get the Report (EN)</span>
+              </button>
+
+              <a routerLink="/security/report" class="sec-report-teaser-link">
+                <span>Read the Threat Report Overview</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DEFENSE-IN-DEPTH 4-STEP FLOW -->
+  <section class="sec-section sec-section--depth" aria-labelledby="defense-depth-heading">
+    <div class="uk-container">
+      <div class="sec-section-head">
+        <p class="sec-kicker">Layered Architecture</p>
+        <h2 id="defense-depth-heading" class="sec-h2">Defense-in-Depth Flow</h2>
+        <p class="sec-section-sub">
+          Every packet passes through four coordinated inspection checkpoints from DNS resolution to
+          Layer 7 application delivery.
+        </p>
+      </div>
+
+      <ol class="sec-depth-grid">
+        @for (item of defenseSteps; track item.step; let last = $last) {
+          <li class="sec-depth-item">
+            <a [routerLink]="item.route" class="sec-depth-card">
+              <div class="sec-depth-top">
+                <span class="sec-depth-num">{{ item.step }}</span>
+                <span class="sec-depth-layer">{{ item.layer }}</span>
+              </div>
+              <h3 class="sec-depth-title">{{ item.title }}</h3>
+              <p class="sec-depth-summary">{{ item.summary }}</p>
+              <span class="sec-depth-link">
+                <span>View solution</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </span>
+            </a>
+
+            @if (!last) {
+              <span class="sec-depth-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </span>
+            }
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+</main>
+
+<app-rodape></app-rodape>
+<app-threat-report-popup page="/security"></app-threat-report-popup>

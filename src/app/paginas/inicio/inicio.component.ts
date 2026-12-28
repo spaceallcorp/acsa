@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MenuComponent } from '../../layout/menu/menu.component';
 import { AngolacablesComponent } from '../../layout/angolacables/angolacables.component';
@@ -13,6 +13,10 @@ import { TelcablesComponent } from '../../layout/telcables/telcables.component';
 import { AdComponent } from '../../layout/ad/ad.component';
 import { Ad2Component } from '../../layout/ad2/ad2.component';
 import { CertificacoesComponent } from '../../layout/certificacoes/certificacoes.component';
+import {
+  ThreatReportLang,
+  ThreatReportPopupComponent,
+} from '../../layout/threat-report-popup/threat-report-popup.component';
 
 @Component({
   selector: 'app-inicio',
@@ -31,9 +35,16 @@ import { CertificacoesComponent } from '../../layout/certificacoes/certificacoes
     BlogComponent,
     Ad2Component,
     RodapeComponent,
+    ThreatReportPopupComponent,
   ],
   templateUrl: './inicio.component.html',
   styleUrl: './inicio.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class InicioComponent {}
+export class InicioComponent {
+  @ViewChild('threatReportPopup') threatReportPopup?: ThreatReportPopupComponent;
+
+  openThreatReport(source = 'home_cta', lang?: ThreatReportLang): void {
+    this.threatReportPopup?.open(source, lang);
+  }
+}
