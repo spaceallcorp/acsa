@@ -93,8 +93,8 @@ export class ThreatReportPopupComponent implements OnInit, OnDestroy {
   readonly form = this.fb.nonNullable.group({
     fullName: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email, Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/)]],
-    company: ['', [Validators.required, Validators.minLength(2)]],
-    role: ['', [Validators.required, Validators.minLength(2)]],
+    company: [''],
+    role: [''],
     country: ['', [Validators.required, Validators.minLength(2)]],
     phone: [''],
     consent: [false, [Validators.requiredTrue]],

@@ -233,12 +233,11 @@
               </div>
 
               <div class="tr-field">
-                <label class="tr-label" for="tr-company">{{ 'threatReport.company' | translate }} *</label>
+                <label class="tr-label" for="tr-company">{{ 'threatReport.company' | translate }}</label>
                 <input
                   id="tr-company"
                   type="text"
                   class="tr-input"
-                  [class.is-invalid]="hasFieldError('company')"
                   formControlName="company"
                   autocomplete="organization"
                   [placeholder]="'threatReport.companyPlaceholder' | translate"
@@ -246,12 +245,11 @@
               </div>
 
               <div class="tr-field">
-                <label class="tr-label" for="tr-role">{{ 'threatReport.role' | translate }} *</label>
+                <label class="tr-label" for="tr-role">{{ 'threatReport.role' | translate }}</label>
                 <input
                   id="tr-role"
                   type="text"
                   class="tr-input"
-                  [class.is-invalid]="hasFieldError('role')"
                   formControlName="role"
                   autocomplete="organization-title"
                   [placeholder]="'threatReport.rolePlaceholder' | translate"
