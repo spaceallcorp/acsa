@@ -65,6 +65,13 @@ const routes = [
     'service',
     { priority: '0.95', changefreq: 'daily', image: `${SITE_URL}/img/produtos/seguranca-hero.jpg` },
   ),
+  page(
+    '/security/report',
+    'Relatório CiberSegurança África 2026 | Angola Cables',
+    'Nigéria, Angola e África do Sul: os ataques DDoS, as leis e o que vimos na rede Shields2Africa da Angola Cables em 2026. Descarregue o relatório completo em PT ou EN.',
+    'article',
+    { priority: '0.95', changefreq: 'weekly', image: `${SITE_URL}/img/produtos/seguranca-banner.webp` },
+  ),
 
   // Infra-estrutura & Data Centers
   page(

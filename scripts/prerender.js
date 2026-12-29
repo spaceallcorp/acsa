@@ -63,6 +63,8 @@ function buildBreadcrumbs(route, url) {
     items.push({ name: 'Conectividade & Soluções', item: `${SITE_URL}/conectividade` });
   } else if (route.path.startsWith('/artigos/')) {
     items.push({ name: 'Blog', item: `${SITE_URL}/blog` });
+  } else if (route.path === '/security/report') {
+    items.push({ name: 'Cibersegurança', item: `${SITE_URL}/seguranca` });
   }
   items.push({ name: cleanLabel, item: url });
 
@@ -224,7 +226,9 @@ const ROUTE_HERO_PRELOADS = {
   '/data-center':
     '<link rel="preload" as="image" href="/img/servicos/datacenter.webp" imagesrcset="/img/servicos/datacenter-800.webp 800w, /img/servicos/datacenter.webp 1600w" imagesizes="100vw" fetchpriority="high">',
   '/seguranca':
-    '<link rel="preload" as="image" href="/img/produtos/seguranca-hero.webp" imagesrcset="/img/produtos/seguranca-hero-800.webp 800w, /img/produtos/seguranca-hero-1280.webp 1280w, /img/produtos/seguranca-hero.webp 1920w" imagesizes="100vw" fetchpriority="high">',
+    '<link rel="preload" as="image" href="/img/trustcenter-banner.webp" fetchpriority="high">',
+  '/security/report':
+    '<link rel="preload" as="image" href="/img/produtos/seguranca-banner.webp" fetchpriority="high">',
 };
 
 /** Mantém o preload do mapa apenas na homepage; aplica preload dedicado nas categorias e remove nas restantes. */
