@@ -15,7 +15,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const { SITE_URL, SITE_NAME, DEFAULT_IMAGE, routes } = require('./seo.routes');
+const { SITE_URL, SITE_NAME, DEFAULT_IMAGE, getResolvedSeoConfig } = require('./seo.routes');
+const { routes, parsed } = getResolvedSeoConfig();
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist', 'part', 'browser');
@@ -298,6 +299,70 @@ function buildRobots() {
     `Sitemap: ${SITE_URL}/sitemap.xml\n`;
 }
 
+function escapeRegex(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function buildHtaccessRedirectBlock(redirects) {
+  const lines = redirects.map(
+    ({ from, to }) => `  RewriteRule ^${escapeRegex(from)}/?$ ${to} [R=301,L]`,
+  );
+  return [
+    '  # AUTO-REDIRECTS:START (sincronizado automaticamente a partir de src/app/app.routes.ts)',
+    ...lines,
+    '  # AUTO-REDIRECTS:END',
+  ].join('\n');
+}
+
+function buildHtaccessSpaBlock(parsedRoutes) {
+  const dynamicList = [...new Set(parsedRoutes.dynamicPrefixes)].sort();
+  const exactRoutes = [
+    ...parsedRoutes.publicStatic.map((r) => r.cleanPath).filter(Boolean),
+    ...parsedRoutes.noindexStatic.map((r) => r.cleanPath).filter(Boolean),
+  ];
+  const uniqueExact = [...new Set(exactRoutes)];
+
+  const lines = [
+    '  # AUTO-SPA-ROUTES:START (sincronizado automaticamente a partir de src/app/app.routes.ts)',
+  ];
+  if (dynamicList.length > 0) {
+    lines.push(`  RewriteRule ^(${dynamicList.map(escapeRegex).join('|')})(/|$) index.html [L]`);
+  }
+  if (uniqueExact.length > 0) {
+    lines.push(`  RewriteRule ^(${uniqueExact.map(escapeRegex).join('|')})$ index.html [L]`);
+  }
+  lines.push('  # AUTO-SPA-ROUTES:END');
+  return lines.join('\n');
+}
+
+function syncHtaccess(parsedRoutes) {
+  const publicHtaccessPath = path.join(PUBLIC, '.htaccess');
+  const distHtaccessPath = path.join(DIST, '.htaccess');
+
+  if (!fs.existsSync(publicHtaccessPath)) {
+    throw new Error(`Ficheiro .htaccess não encontrado em ${publicHtaccessPath}`);
+  }
+
+  let content = fs.readFileSync(publicHtaccessPath, 'utf8');
+  const redirectPattern = /[ \t]*# AUTO-REDIRECTS:START[\s\S]*?# AUTO-REDIRECTS:END/;
+  const spaPattern = /[ \t]*# AUTO-SPA-ROUTES:START[\s\S]*?# AUTO-SPA-ROUTES:END/;
+
+  if (!redirectPattern.test(content) || !spaPattern.test(content)) {
+    throw new Error(
+      'public/.htaccess deve conter os marcadores AUTO-REDIRECTS:START/END e AUTO-SPA-ROUTES:START/END.',
+    );
+  }
+
+  const nextContent = content
+    .replace(redirectPattern, buildHtaccessRedirectBlock(parsedRoutes.redirects))
+    .replace(spaPattern, buildHtaccessSpaBlock(parsedRoutes));
+
+  if (nextContent !== content) {
+    fs.writeFileSync(publicHtaccessPath, nextContent, 'utf8');
+  }
+  fs.writeFileSync(distHtaccessPath, nextContent, 'utf8');
+}
+
 function main() {
   if (!fs.existsSync(SOURCE_HTML)) {
     throw new Error(`Build não encontrado em ${SOURCE_HTML}. Corre "ng build" primeiro.`);
@@ -309,13 +374,15 @@ function main() {
 
   const written = routes.map((route) => writeHtml(route, template));
 
-  // Mantém também os ficheiros de origem alinhados com o domínio principal.
+  // Mantém também os ficheiros de origem e de distribuição sincronizados com app.routes.ts
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap, 'utf8');
   fs.writeFileSync(path.join(DIST, 'robots.txt'), robots, 'utf8');
   fs.writeFileSync(path.join(PUBLIC, 'sitemap.xml'), sitemap, 'utf8');
   fs.writeFileSync(path.join(PUBLIC, 'robots.txt'), robots, 'utf8');
+  syncHtaccess(parsed);
 
-  console.log(`Pré-render: ${written.length} páginas HTML estáticas geradas.`);
+  console.log(`Pré-render: ${written.length} páginas HTML estáticas geradas automaticamente (app.routes.ts + catálogo).`);
+  console.log(`.htaccess sincronizado: ${parsed.redirects.length} redirects 301, ${parsed.dynamicPrefixes.length} prefixos dinâmicos, ${parsed.publicStatic.length + parsed.noindexStatic.length - 1} rotas SPA.`);
   console.log(`Canonical/og:url/sitemap/robots: ${SITE_URL}`);
   console.log(`Exemplos: ${written.slice(0, 5).join(', ')}`);
 }

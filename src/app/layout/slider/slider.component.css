@@ -208,18 +208,22 @@
   padding: 0;
   border: 0;
   background: transparent;
-  width: auto;
+  width: fit-content;
+  height: fit-content;
   max-width: calc(100vw - 24px);
   max-height: min(90dvh, 860px);
+  inset: 0;
   margin: auto !important;
   overflow: visible;
 }
+.sl-dlg:not([open]) { display: none; }
 .sl-dlg::backdrop { background: rgba(2, 6, 23, .8); backdrop-filter: blur(8px); }
 
 .sl-modal {
   position: relative;
   width: min(760px, calc(100vw - 24px));
   max-height: min(88dvh, 840px);
+  margin-inline: auto;
   border-radius: 24px;
   background: var(--panel);
   border: 1px solid rgba(40, 193, 253, .28);

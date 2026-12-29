@@ -166,7 +166,12 @@ jobs:
           test -s dist/part/browser/robots.txt || { echo "❌ ERROR: robots.txt is empty!"; exit 1; }
           echo "✅ robots.txt verified ($(wc -c < dist/part/browser/robots.txt) bytes)"
 
+          test -f dist/part/browser/.htaccess || { echo "❌ ERROR: .htaccess missing in build output!"; exit 1; }
+          grep -q "AUTO-SPA-ROUTES:START" dist/part/browser/.htaccess || { echo "❌ ERROR: .htaccess SPA routes not synced!"; exit 1; }
+          echo "✅ .htaccess verified ($(wc -c < dist/part/browser/.htaccess) bytes)"
+
           test -f dist/part/browser/sobre/index.html || { echo "❌ ERROR: prerendered /sobre/index.html missing!"; exit 1; }
+          test -f dist/part/browser/security/report/index.html || { echo "❌ ERROR: prerendered /security/report/index.html missing!"; exit 1; }
           test -f dist/part/browser/product/ip_transit/index.html || { echo "❌ ERROR: nested prerendered /product/ip_transit/index.html missing!"; exit 1; }
           echo "✅ Prerendered static routes verified ($(find dist/part/browser -name 'index.html' | wc -l) HTML entrypoints)"
 
